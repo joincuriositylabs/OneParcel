@@ -2,11 +2,13 @@
 
 Track parcels from many couriers on one page. Available in English, Hindi and Bengali.
 
-**Version 1.4**
+**Version 1.4.2**
 
 OneParcel is a small web tool for people who order online and track shipments often. You choose the courier, type or paste the tracking number, and it opens that courier's own tracking page in a new tab. It does not fetch or show tracking status itself. It saves you from finding the right courier site and the right input box each time.
 
 **Live site:** [oneparcel.vercel.app](https://oneparcel.vercel.app)
+
+## Supported couriers
 
 | Courier | Number it asks for | Opens |
 | --- | --- | --- |
@@ -26,15 +28,12 @@ OneParcel puts your number into each courier's tracking link. If a courier chang
 ## What's new in 1.4
 
 - **Three languages:** English, Hindi and Bengali, with a language button in the header.
-- **Clean URLs:** the tracking page is now `/track` instead of `/track.html`, for example `/track?courier=valmo`. The old `.html` links still work and redirect.
-- **Recent list fixes:**
-  - Tapping a saved shipment now only opens its tracking page. It no longer fills the entry form.
-  - Names you give shipments are saved separately, so they survive reloads, stay visible when a shipment is pinned, and come back if you track the same number again.
-  - Remove now works on pinned shipments, and the saved list shows as soon as the page opens.
+- **Support page:** an optional page where people can contribute by UPI.
+- **Clean URLs:** pages are served as `/track` and `/support` instead of `/track.html` and `/support.html`. The old `.html` links still work and redirect.
+- **Recent list fixes:** tapping a saved shipment only opens its tracking page, names you give shipments are saved separately and stay visible when pinned, and Remove works on pinned shipments.
 - **Courier notices:** BlueDart shows a note that its website can be unavailable (with DHL as an alternative), and Xpressbees shows its captcha note.
 - **Smoother home page:** the courier name and colours now change together, calmly, and the header no longer jumps or flashes when the page loads.
 - **Branding:** a favicon (the OneParcel logo) and the tab title "OneParcel by CuriosityLabs".
-- A GitHub link in the footer of both pages.
 
 ## Features
 
@@ -63,8 +62,19 @@ OneParcel puts your number into each courier's tracking link. If a courier chang
 
 **Interface**
 - Light and dark theme, remembered between visits.
-- Layout for both phones and desktop. The header stays on one row and scales down to fit small screens.
+- Layout for both phones and desktop. On the main page the header stays on one row and scales down to fit small screens.
 - On the main page, the headline name and colours move through the couriers, in order of colour, every few seconds. The page stays still if the device is set to reduce motion.
+
+## Support the project
+
+OneParcel is free and has no ads, and it will stay that way. Nothing in the tool is locked behind a payment.
+
+If it saved you time, the **Support** page (`/support`) lets you contribute by UPI. The money goes towards a custom domain and proper hosting.
+
+- Choose ₹20, ₹50, ₹100 or ₹200, or type your own whole-rupee amount from ₹1 to ₹1,00,000.
+- On a phone, "Pay" opens your UPI app with the amount filled in.
+- On a computer, scan the QR code with a UPI app on your phone (it includes the amount), or copy the UPI ID.
+- Payments go straight to the developer's UPI account. OneParcel never sees or stores any payment details.
 
 ## Privacy
 
@@ -80,16 +90,18 @@ OneParcel puts your number into each courier's tracking link. If a courier chang
 - **Bulk mode** opens many tabs at once, so your browser may block some of them. Allow pop-ups for the site if that happens.
 - **Xpressbees** may ask you to solve a captcha on its own website. OneParcel shows a short note about this when you select it.
 - **BlueDart's website** can occasionally be unavailable. OneParcel shows a short note suggesting you try the DHL website instead.
+- **UPI payments** only open from a phone that has a UPI app. If nothing opens, scan the QR code from another device or copy the UPI ID.
 
 ## Built with
 
-Plain HTML, CSS and JavaScript. There is no framework and no build step. Fonts (Syne, DM Sans, DM Mono, and Noto Sans for Hindi and Bengali) load from Google Fonts.
+Plain HTML, CSS and JavaScript. There is no framework and no build step. Fonts (Syne, DM Sans, DM Mono, and Noto Sans for Hindi and Bengali) load from Google Fonts. The QR code on the Support page is drawn by a small generator in `js/qrgen.js`, so no outside library is needed for it.
 
 ## Project structure
 
 ```
 index.html            main page
 track.html            tracking page (served at /track)
+support.html          support page (served at /support)
 vercel.json           clean URLs for Vercel
 favicon/              site icons (favicon.svg, favicon.ico, apple-touch-icon.png)
 css/
@@ -100,13 +112,16 @@ css/
   tracker.css         tracking card and courier buttons
   recent.css          recent and pinned list
   modals.css          rename dialog, scanner, install banner
-  features.css        feature cards and footer
+  features.css        feature cards, support card and footer
+  support.css         support page
 js/
   couriers.js         courier list, tracking links and colours
   i18n.js             translations (English, Hindi, Bengali) and the language menu
   tracker.js          tracking page logic
   recent.js           recent and pinned shipments, and their names
   qr.js               barcode and QR scanner
+  qrgen.js            QR code generator for the support page
+  support.js          support page logic (amounts, UPI link, QR code, copy)
   theme.js            light and dark theme
   landing.js          main page logic and headline animation
   pwa.js              install prompt code
@@ -114,7 +129,7 @@ js/
 
 ## Run it locally
 
-The pages link to each other without `.html` (for example `/track`), so use a local server that understands clean URLs. Python's `http.server` does not, and `/track` will give a 404 there.
+The pages link to each other without `.html` (for example `/track`), so use a local server that understands clean URLs. Python's `http.server` does not, and `/track` and `/support` will give a 404 there.
 
 ```
 npx serve
@@ -127,10 +142,12 @@ Then open the address it prints. `npx vercel dev` also works. The camera scanner
 OneParcel is a static site, so any static host works. It is hosted on Vercel and redeploys automatically when you push to this repository.
 
 - If your files sit in a subfolder, set that folder as the **Root Directory** in the Vercel project settings, and keep `vercel.json` in that same folder.
-- `vercel.json` turns on clean URLs (`/track` instead of `/track.html`) and removes trailing slashes.
+- `vercel.json` turns on clean URLs and removes trailing slashes.
 - To use Vercel Web Analytics, enable it in the project's Analytics tab.
 
-## Add a courier
+## Customise
+
+### Add a courier
 
 1. Open `js/couriers.js` and copy an existing entry. Give it a new key and change its details:
 
@@ -167,24 +184,31 @@ Older entries also have `sub`, `label` and `btnLabel` fields. The page no longer
 </button>
 ```
 
-3. Optional: add a link to the courier's website in the footer of `index.html` and `track.html`.
+3. Optional: add a link to the courier's website in the footer of `index.html`, `track.html` and `support.html`.
 4. Optional: new couriers join the end of the main page's colour cycle automatically. To place one by colour, add its key to the `ORDER` list in `js/landing.js`.
 
 The courier list on the main page builds itself from `couriers.js`, so it needs no change.
 
-## Add a courier notice
+### Add a courier notice
 
 1. In `track.html`, copy the `bluedartWarning` block, give it a new id, and set a new `data-i18n` key.
 2. In `js/i18n.js`, add that key with the text in English, Hindi and Bengali.
 3. In `js/tracker.js`, add the courier and the block's id to the `notices` list.
 
-## Add a language
+### Add a language
 
 1. In `js/i18n.js`, add the language to the `LANGS` list, for example `{ code: 'ta', label: 'தமிழ்' }`.
-2. Copy the whole `en` block inside `I18N`, rename it to the new code, and translate each value. Keep the `{name}` and `{x}` markers and the `<span>` and `<strong>` tags as they are.
-3. If the language uses a script that the page fonts don't cover, add a matching Noto Sans font to the Google Fonts link in `index.html` and `track.html` and to the font variables in `css/base.css`. If its letters join together like Hindi and Bengali, add its code to the `html:lang(...)` rules at the bottom of `css/base.css`.
+2. Copy the whole `en` block inside `I18N`, rename it to the new code, and translate each value. Keep the `{name}`, `{x}` and `{amt}` markers and the `<span>` and `<strong>` tags as they are.
+3. If the language uses a script that the page fonts don't cover, add a matching Noto Sans font to the Google Fonts link in each page and to the font variables in `css/base.css`. If its letters join together like Hindi and Bengali, add its code to the `html:lang(...)` rules at the bottom of `css/base.css`.
 
-## Adjust the home page animation
+### Change the support page
+
+- **UPI ID, name and payment note:** `UPI_ID`, `PAYEE` and `NOTE` at the top of `js/support.js`. Send yourself ₹1 to check the ID before sharing the site.
+- **Maximum amount:** `MAX_AMOUNT` in `js/support.js`.
+- **Amount buttons:** the buttons in `support.html`. Each one has a `data-amount` value, and its small caption comes from `js/i18n.js`.
+- **Text:** the intro, the story and the messages are in `js/i18n.js`.
+
+### Adjust the home page animation
 
 - **How long each courier stays:** `HOLD` in `js/landing.js`, in milliseconds. It is `5000`.
 - **How long colours take to change:** `--glide` at the top of `css/landing.css`. It is `1s`.
@@ -202,4 +226,4 @@ OneParcel is an independent project. It is not affiliated with or endorsed by an
 
 ## Author
 
-Built by [Tausique](https://tr.ee/profiles). Powered by Curiosity.
+Built by [Tausique](https://github.com/sheikhtausique). Powered by Curiosity.
