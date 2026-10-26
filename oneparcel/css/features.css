@@ -61,6 +61,66 @@
 
 .feat-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
 
+/* TIP JAR */
+.tip-section { padding: 0 1.25rem 3.5rem; }
+
+.tip-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin: 1.25rem auto 0;
+  padding: 14px 16px;
+  background: var(--feat-card-bg, var(--bg2));
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.tip-section .tip-card { margin-top: 0; }
+
+.tip-icon {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(245,165,36,0.14);
+  color: #f5a524;
+}
+
+.tip-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text2);
+}
+
+.tip-btn {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #f5a524;
+  color: #1a1205;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.tip-btn:hover { filter: brightness(0.92); }
+.tip-btn:active { transform: scale(0.97); }
+
+@media (max-width: 560px) {
+  .tip-card { flex-wrap: wrap; }
+  .tip-text { flex-basis: calc(100% - 52px); }
+  .tip-btn { flex-basis: 100%; text-align: center; padding: 11px 14px; }
+}
+
 /* FOOTER */
 footer {
   padding: 2.5rem 2rem;
