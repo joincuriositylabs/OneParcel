@@ -13,7 +13,7 @@
    the page) hidden until the right language and sizes are applied, so nothing flashes or jumps on load. */
 (function () {
   var d = document.documentElement;
-  d.classList.add('js');
+  d.classList.add('js', 'at-top');
   try {
     // saved theme: apply it now so a light-theme visitor never sees a dark flash
     if (localStorage.getItem('oneparcel_theme') === 'light') {
@@ -79,6 +79,7 @@
       <a class="nav-link" href="#how" data-i18n="navHow">How it works</a>
     </div>
     <a class="nav-cta" href="track" data-i18n="navTrack">Track a parcel</a>
+    <span class="nav-cta-ghost" aria-hidden="true" data-i18n="navTrack">Track a parcel</span>
     <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language" data-i18n-title="langTitle">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.7 3.9 2.7 6.2S9.8 12.3 8 14.2C6.2 12.3 5.3 10.3 5.3 8S6.2 3.7 8 1.8z"/></svg>
     </button>
@@ -244,6 +245,8 @@
     <a href="https://www.aramex.com" target="_blank">Aramex</a>
     <a href="https://www.ups.com" target="_blank">UPS</a>
     <a href="https://track.amazon.in" target="_blank">Amazon Shipping</a>
+    <a href="https://www.shadowfax.in" target="_blank">Shadowfax</a>
+    <a href="https://www.indiapost.gov.in" target="_blank">India Post</a>
   </div>
   <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:0.25rem;" data-i18n="footDisclaimer">This tool redirects to official courier websites. Not affiliated with any courier.</div>
 </footer>

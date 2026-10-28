@@ -2,6 +2,7 @@
 :root { --glide: 1s; }
 
 /* LANDING PAGE */
+.nav-cta-ghost { display: none; }
 .hero.landing { min-height: 92vh; }
 
 .hero-actions {
@@ -207,7 +208,30 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .nav-right { gap: 0; flex-shrink: 0; }
   .nav-links { gap: 0; }
   .nav-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; font-size: 11px; white-space: nowrap; }
-  .nav-cta { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; margin-left: 4px; font-size: 11px; white-space: nowrap; }
+  /* the links use any free space in the header, so there is never a hole where the button will appear */
+  .nav-right { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .nav-links { flex: 1 1 auto; justify-content: space-evenly; }
+
+  /* "Track a parcel": hidden at the top of the page (its space collapses), slides open after scrolling */
+  .nav-cta {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; margin-left: 4px;
+    font-size: 11px; white-space: nowrap; max-width: 150px; overflow: hidden;
+    transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.25s ease, transform 0.25s ease,
+                background-color var(--glide) ease-in-out, color var(--glide) ease-in-out, filter 0.15s;
+  }
+  html.at-top .nav-cta {
+    max-width: 0; padding-left: 0; padding-right: 0; margin-left: 0;
+    opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none;
+    transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.2s ease, transform 0.2s ease,
+                visibility 0s linear 0.3s, background-color var(--glide) ease-in-out, color var(--glide) ease-in-out;
+  }
+  html:not(.ready) .nav-cta { transition: none; }   /* no movement while the page is still loading */
+
+  /* invisible copy that tells the page how wide the real button will be (see landing.js) */
+  .nav-cta-ghost {
+    display: inline-flex; position: absolute; visibility: hidden; pointer-events: none;
+    padding: 0 10px; margin-left: 4px; font-size: 11px; white-space: nowrap; font-weight: 500;
+  }
   .theme-toggle { padding: 7px 0; margin-left: 4px; flex-shrink: 0; zoom: 0.75; }
   .lang-btn { width: 26px; height: 26px; margin-left: 2px; }
   .lang-btn svg { width: 13px; height: 13px; }

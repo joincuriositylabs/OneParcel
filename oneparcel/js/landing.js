@@ -22,7 +22,7 @@
   const word = document.getElementById('heroAccent');
   const glows = [...document.querySelectorAll('.glow-layer')];
   // Ordered by colour (blue, purple, red, orange, yellow, tan, green), so each change is a small step
-  const ORDER = ['bluedart', 'fedex', 'valmo', 'delhivery', 'aramex', 'xpressbees', 'amazon', 'dhl', 'ups', 'ekart'];
+  const ORDER = ['bluedart', 'fedex', 'valmo', 'delhivery', 'indiapost', 'aramex', 'xpressbees', 'amazon', 'dhl', 'ups', 'ekart', 'shadowfax'];
   const keys = ORDER.filter(k => couriers[k]).concat(Object.keys(couriers).filter(k => !ORDER.includes(k)));
   const root = document.documentElement;
   let i = 0;
@@ -133,11 +133,26 @@
   const logo  = nav.querySelector('.nav-logo');
   const right = nav.querySelector('.nav-right');
 
+  const links = right.querySelector('.nav-links');
+  const cta   = right.querySelector('.nav-cta');
+  const ghost = right.querySelector('.nav-cta-ghost');
+
   function fit() {
     logo.style.zoom = right.style.zoom = '';
     const cs    = getComputedStyle(nav);
     const avail = nav.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
-    const need  = logo.offsetWidth + right.offsetWidth;
+
+    // natural width of the right-hand side (the free-space stretching is switched off for a moment)
+    right.style.flex = links.style.flex = 'none';
+    let rightWidth = right.offsetWidth;
+    if (ghost && getComputedStyle(ghost).display !== 'none') {
+      // phones: count the button at its full width, even while it is collapsed
+      const ctaNow = cta.offsetWidth + parseFloat(getComputedStyle(cta).marginLeft || 0);
+      rightWidth += ghost.offsetWidth + parseFloat(getComputedStyle(ghost).marginLeft || 0) - ctaNow;
+    }
+    right.style.flex = links.style.flex = '';
+
+    const need = logo.offsetWidth + rightWidth;
     if (need > avail) logo.style.zoom = right.style.zoom = Math.max(0.6, avail / need);
   }
 
@@ -162,4 +177,28 @@
   fit();
   window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+
+// Phones: the header's "Track a parcel" button stays hidden at the top of the page
+// and fades in after about two or three lines of scrolling (CSS applies this on small screens only).
+(function ctaOnScroll() {
+  const root = document.documentElement;
+  const SHOW = 60;   // px scrolled before the button appears
+  const HIDE = 30;   // px at which it hides again (a gap, so it doesn't flicker near the limit)
+  let waiting = false;
+
+  function update() {
+    waiting = false;
+    const y = window.scrollY || root.scrollTop || 0;
+    const atTop = root.classList.contains('at-top');
+    if (atTop && y > SHOW) root.classList.remove('at-top');
+    else if (!atTop && y < HIDE) root.classList.add('at-top');
+  }
+
+  root.classList.add('at-top');
+  update();   // also handles a page that opens already scrolled (refresh, back button)
+  window.addEventListener('scroll', () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('pageshow', update);
 })();

@@ -95,6 +95,10 @@ function selectCourier(c, preserveInput = false) {
   // Restore card if it was in empty state
   document.getElementById('trackerCard').classList.remove('idle');
 
+  // couriers that open their own website (no number box here)
+  document.getElementById('trackerCard').classList.toggle('redirect-only', !!cfg.redirectOnly);
+  if (cfg.redirectOnly) document.getElementById('redirectNoteText').textContent = t(cfg.note, { name: cfg.name });
+
   // courier-specific notices (shown only for that courier)
   const notices = { xpressbees: 'captchaWarning', bluedart: 'bluedartWarning' };
   Object.entries(notices).forEach(([key, id]) => {
@@ -153,6 +157,11 @@ function shareTracking() {
 
 // ── TRACK ──
 function track() {
+  // these couriers have no number box: the button just opens their website
+  if (hasCourier && couriers[activeCourier].redirectOnly) {
+    window.open(couriers[activeCourier].url(), '_blank');
+    return;
+  }
   const val = input.value.trim();
   if (!val) {
     err.textContent = t('errEmpty');
@@ -185,6 +194,7 @@ function initEmpty() {
   root.style.setProperty('--card-border-color',  'rgba(100,100,120,0.2)');
 
   hasCourier = false;
+  document.getElementById('trackerCard').classList.remove('redirect-only');
   document.getElementById('trackerCard').classList.add('idle');
   document.getElementById('heroAccent').textContent = t('courierWord');
   document.getElementById('tagText').textContent = t('tagBegin');

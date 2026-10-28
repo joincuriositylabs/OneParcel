@@ -388,3 +388,26 @@
   .courier-btn { padding: 10px 16px; font-size: 11.5px; white-space: normal; line-height: 1.2; }
   .courier-dot { width: 6px; height: 6px; left: 8px; }
 }
+
+/* COURIERS THAT OPEN THEIR OWN WEBSITE (Shadowfax, India Post): no number box, just a note and the button */
+.redirect-note { display: none; }
+.tracker-card.redirect-only .redirect-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 1rem;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--text2);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+.redirect-note svg { flex-shrink: 0; margin-top: 2px; color: var(--tag-color); }
+.tracker-card.redirect-only #entryHead,
+.tracker-card.redirect-only #bulkSection,
+.tracker-card.redirect-only #singleInputWrap,
+.tracker-card.redirect-only .kbd-hint,
+.tracker-card.redirect-only .share-row { display: none !important; }
