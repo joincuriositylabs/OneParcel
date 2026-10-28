@@ -2,7 +2,7 @@
 
 Track parcels from many couriers on one page. Available in English, Hindi and Bengali.
 
-**Version 1.4.2**
+**Version 1.4.3**
 
 OneParcel is a small web tool for people who order online and track shipments often. You choose the courier, type or paste the tracking number, and it opens that courier's own tracking page in a new tab. It does not fetch or show tracking status itself. It saves you from finding the right courier site and the right input box each time.
 
@@ -22,6 +22,8 @@ OneParcel is a small web tool for people who order online and track shipments of
 | Aramex | Shipment number | aramex.com |
 | UPS | Tracking number | ups.com |
 | Amazon Shipping | Tracking number | track.amazon.in |
+| Shadowfax | Tracking number | shadowfax.in |
+| India Post | Consignemt number | indiapost.gov.in |
 
 OneParcel puts your number into each courier's tracking link. If a courier changes its link format, that courier will need updating in `js/couriers.js`.
 
