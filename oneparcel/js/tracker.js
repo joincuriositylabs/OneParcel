@@ -82,7 +82,8 @@ function selectCourier(c, preserveInput = false) {
   document.getElementById('btnLabel').textContent   = t(cfg.i18n.btn, { name: cfg.name });
 
   const inp = document.getElementById('awb');
-  inp.placeholder = t('eg', { x: cfg.placeholder.replace(/^e\.g\.\s*/, '') });
+  inp.placeholder = cfg.redirectOnly ? t('scanPlaceholder') : t('eg', { x: cfg.placeholder.replace(/^e\.g\.\s*/, '') });
+  inp.readOnly = !!cfg.redirectOnly;   // these couriers: the number can only come from the scanner
   if (!preserveInput) {
     inp.value = '';
     clearBtn.style.display = 'none';
@@ -142,6 +143,34 @@ function trackBulk() {
   document.getElementById('bulkInput').value = '';
 }
 
+// ── COPY NUMBER (Shadowfax, India Post: scan or type the number here, copy it, paste it on their site) ──
+let copiedTimer = null;
+
+function renderCopyBtn() {
+  document.getElementById('copyNumLabel').textContent = copiedTimer ? t('copiedNumber') : t('copyNumber');
+  document.getElementById('copyNumBtn').classList.toggle('done', !!copiedTimer);
+}
+
+async function copyNumber() {
+  const val = input.value.trim();
+  if (!val) { err.textContent = t('errCopyEmpty'); input.focus(); return; }
+  err.textContent = '';
+  try {
+    await navigator.clipboard.writeText(val);
+  } catch {
+    input.select();
+    try { document.execCommand('copy'); } catch {}
+  }
+  clearTimeout(copiedTimer);
+  copiedTimer = setTimeout(() => { copiedTimer = null; renderCopyBtn(); }, 1800);
+  renderCopyBtn();
+}
+
+document.getElementById('copyNumBtn').addEventListener('click', copyNumber);
+// tapping the empty read-only box opens the scanner
+input.addEventListener('click', () => { if (input.readOnly && !input.value) openQRScanner(); });
+onLangChange(renderCopyBtn);
+
 // ── SHARE ──
 function shareTracking() {
   const val = input.value.trim();
@@ -195,6 +224,7 @@ function initEmpty() {
 
   hasCourier = false;
   document.getElementById('trackerCard').classList.remove('redirect-only');
+  document.getElementById('awb').readOnly = false;
   document.getElementById('trackerCard').classList.add('idle');
   document.getElementById('heroAccent').textContent = t('courierWord');
   document.getElementById('tagText').textContent = t('tagBegin');

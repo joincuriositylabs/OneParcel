@@ -165,7 +165,7 @@ const couriers = {
   },
   indiapost: {
     name: 'India Post',
-    i18n: { label: 'labelAwb', sub: 'subRedirectConsignment', btn: 'btnOpen' },
+    i18n: { label: 'labelConsignment', sub: 'subRedirectConsignment', btn: 'btnOpen' },
     note: 'redirectNoteConsignment',
     redirectOnly: true,
     placeholder: 'e.g. EE123456789IN',
