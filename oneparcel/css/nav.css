@@ -206,4 +206,15 @@ html.js:not(.ready) .nav-right { opacity: 0; }
   nav { padding: 0 1rem; }
   .nav-badge { display: none; }
   .nav-hide-sm { display: none; }
+
+  /* header on phones: larger text, and controls sized for fingers */
+  .nav-logo-text { font-size: 15px; }
+  .nav-link { font-size: 14px; }
+  .lang-btn { width: 36px; height: 36px; position: relative; }
+  .lang-btn svg { width: 18px; height: 18px; }
+  .lang-btn::after { content: ''; position: absolute; inset: -4px; }   /* touch area of 44px around the 36px circle */
+}
+
+@media (min-width: 390px) and (max-width: 600px) {
+  .nav-logo-text { font-size: 16px; }
 }

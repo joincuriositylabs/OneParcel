@@ -138,22 +138,34 @@
   const ghost = right.querySelector('.nav-cta-ghost');
 
   function fit() {
-    logo.style.zoom = right.style.zoom = '';
+    logo.style.zoom = right.style.zoom = links.style.zoom = cta.style.zoom = '';
     const cs    = getComputedStyle(nav);
     const avail = nav.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 8;
+    const phone = ghost && getComputedStyle(ghost).display !== 'none';
 
-    // natural width of the right-hand side (the free-space stretching is switched off for a moment)
-    right.style.flex = links.style.flex = 'none';
-    let rightWidth = right.offsetWidth;
-    if (ghost && getComputedStyle(ghost).display !== 'none') {
-      // phones: count the button at its full width, even while it is collapsed
-      const ctaNow = cta.offsetWidth + parseFloat(getComputedStyle(cta).marginLeft || 0);
-      rightWidth += ghost.offsetWidth + parseFloat(getComputedStyle(ghost).marginLeft || 0) - ctaNow;
+    if (!phone) {
+      // wider screens: shrink the whole row if it ever gets too wide
+      const need = logo.offsetWidth + right.offsetWidth;
+      if (need > avail) logo.style.zoom = right.style.zoom = Math.max(0.6, avail / need);
+      return;
     }
-    right.style.flex = links.style.flex = '';
 
-    const need = logo.offsetWidth + rightWidth;
-    if (need > avail) logo.style.zoom = right.style.zoom = Math.max(0.6, avail / need);
+    // phones: the links and the button take turns, so reserve room for whichever is wider
+    const linksNat = [...links.children].reduce((n, a) => n + a.offsetWidth, 0);
+    const ctaNat   = ghost.offsetWidth + parseFloat(getComputedStyle(ghost).marginLeft || 0);
+    const showing  = links.offsetWidth + cta.offsetWidth + parseFloat(getComputedStyle(cta).marginLeft || 0);
+    const fixed    = right.offsetWidth - showing;          // language button + theme toggle (never scaled)
+    const text     = logo.offsetWidth + Math.max(linksNat, ctaNat);
+
+    // the open width of each, so the links and the button trade space exactly while they swap
+    nav.style.setProperty('--links-w', Math.ceil(linksNat) + 2 + 'px');
+    nav.style.setProperty('--cta-w', Math.ceil(ghost.offsetWidth) + 2 + 'px');   // widths include padding on this site
+
+    // the header keeps the sizes set in the stylesheet; only if a screen is too narrow do the text parts shrink
+    if (fixed + text > avail) {
+      const z = Math.max(0.6, (avail - fixed) / text);
+      logo.style.zoom = links.style.zoom = cta.style.zoom = z;
+    }
   }
 
   fit();
