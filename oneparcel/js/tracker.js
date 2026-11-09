@@ -101,7 +101,7 @@ function selectCourier(c, preserveInput = false) {
   if (cfg.redirectOnly) document.getElementById('redirectNoteText').textContent = t(cfg.note, { name: cfg.name });
 
   // courier-specific notices (shown only for that courier)
-  const notices = { xpressbees: 'captchaWarning', bluedart: 'bluedartWarning' };
+  const notices = { xpressbees: 'captchaWarning', bluedart: 'bluedartWarning', shiprocket: 'shiprocketWarning' };
   Object.entries(notices).forEach(([key, id]) => {
     document.getElementById(id).style.display = (c === key) ? 'flex' : 'none';
   });

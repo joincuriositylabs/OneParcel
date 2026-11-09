@@ -114,6 +114,27 @@
 
   <p class="hero-sub" id="heroSub">Choose your courier below to get started.</p>
 
+  <!-- AUTO DETECTION 2.0 (separate from the tracker below) -->
+  <div class="auto-card" id="autoCard">
+    <div class="auto-head">
+      <span class="auto-badge" data-i18n="detBadge">Auto Detection 2.0</span>
+    </div>
+    <h2 class="auto-title" data-i18n="autoTitle">Not sure which courier?</h2>
+    <p class="auto-sub" data-i18n="autoSub">Paste a tracking number, a tracking link or the SMS you received. We'll find the courier for you.</p>
+    <div class="auto-input-wrap">
+      <input id="autoIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a number, link or SMS" data-i18n-placeholder="detPlaceholder"/>
+      <button type="button" class="auto-icon" id="autoScan" title="Scan QR / barcode" data-i18n-title="scanTitle" aria-label="Scan QR / barcode">
+        <svg width="14" height="14" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="4" height="4" rx="0.8"/><rect x="8" y="1" width="4" height="4" rx="0.8"/><rect x="1" y="8" width="4" height="4" rx="0.8"/><line x1="8.5" y1="10.5" x2="12" y2="10.5"/><line x1="10.5" y1="8.5" x2="10.5" y2="12"/></svg>
+      </button>
+      <button type="button" class="auto-icon" id="autoPaste" title="Paste from clipboard" data-i18n-title="pasteTitle" aria-label="Paste from clipboard">
+        <svg width="14" height="14" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="7" height="9" rx="1.5"/><path d="M4 4.5H3a1 1 0 01-1-1V2a1 1 0 011-1h4a1 1 0 011 1v1"/></svg>
+      </button>
+    </div>
+    <button type="button" class="auto-btn" id="autoBtn" data-i18n="autoBtn">Detect courier</button>
+    <p class="auto-err" id="autoErr" role="alert"></p>
+    <div class="auto-result" id="autoResult" role="status" aria-live="polite" hidden></div>
+  </div>
+
   <!-- COURIER SELECTOR -->
   <div class="courier-selector">
     <button class="courier-btn" id="btn-bluedart" onclick="selectCourierAnimated('bluedart')">
@@ -145,6 +166,12 @@
     </button>
     <button class="courier-btn" id="btn-amazon" onclick="selectCourierAnimated('amazon')">
       <span class="courier-dot" style="background:#FF9900;"></span>Amazon Shipping
+    </button>
+    <button class="courier-btn" id="btn-picoxpress" onclick="selectCourierAnimated('picoxpress')">
+      <span class="courier-dot" style="background:#C41E5A;"></span>Pico Xpress
+    </button>
+    <button class="courier-btn" id="btn-shiprocket" onclick="selectCourierAnimated('shiprocket')">
+      <span class="courier-dot" style="background:#6D4AFF;"></span>Shiprocket
     </button>
     <button class="courier-btn" id="btn-shadowfax" onclick="selectCourierAnimated('shadowfax')">
       <span class="courier-dot" style="background:#14B8A6;"></span>Shadowfax
@@ -269,6 +296,15 @@
       <span style="font-family:var(--mono);font-size:11px;color:#fba572;line-height:1.5;" data-i18n="bluedartNote">The Blue Dart website may occasionally be unavailable due to server issues. If it doesn’t load, try tracking your AWB on the DHL website instead.</span>
     </div>
 
+    <div id="shiprocketWarning" style="display:none;margin-top:0.75rem;background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.25);border-radius:10px;padding:10px 14px;align-items:center;gap:9px;">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+        <path d="M7.5 1.5L13.5 12H1.5L7.5 1.5Z"/>
+        <line x1="7.5" y1="5.5" x2="7.5" y2="8.5"/>
+        <circle cx="7.5" cy="10.5" r="0.5" fill="#F97316"/>
+      </svg>
+      <span style="font-family:var(--mono);font-size:11px;color:#fba572;line-height:1.5;" data-i18n="shiprocketNote">Tracking through Shiprocket is optional. You can also copy your AWB number and track it directly on the courier's own website. Shiprocket isn't required.</span>
+    </div>
+
     <hr class="card-divider"/>
 
     <div class="steps">
@@ -357,6 +393,8 @@
     <a href="https://www.aramex.com" target="_blank">Aramex</a>
     <a href="https://www.ups.com" target="_blank">UPS</a>
     <a href="https://track.amazon.in" target="_blank">Amazon Shipping</a>
+    <a href="https://picoxpress.com" target="_blank">Pico Xpress</a>
+    <a href="https://www.shiprocket.in" target="_blank">Shiprocket</a>
     <a href="https://www.shadowfax.in" target="_blank">Shadowfax</a>
     <a href="https://www.indiapost.gov.in" target="_blank">India Post</a>
   </div>
@@ -373,7 +411,9 @@
 <script src="js/i18n.js"></script>
 <script src="js/couriers.js"></script>
 <script src="js/recent.js"></script>
+<script src="js/detect.js"></script>
 <script src="js/tracker.js"></script>
+<script src="js/autodetect.js"></script>
 <script src="js/theme.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/pwa.js"></script>

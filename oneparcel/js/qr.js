@@ -1,7 +1,9 @@
 let qrStream   = null;
 let qrInterval = null;
+let qrTarget   = 'awb';   // which box a scan fills: the tracker's, or the Auto Detect card's
 
-async function openQRScanner() {
+async function openQRScanner(target) {
+  qrTarget = (typeof target === 'string') ? target : 'awb';
   document.getElementById('qrModalOverlay').classList.add('visible');
   try {
     qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
@@ -10,7 +12,7 @@ async function openQRScanner() {
     startQRDetection(video);
   } catch {
     closeQRScanner();
-    document.getElementById('err').textContent = t('qrDenied');
+    (document.getElementById(qrTarget === 'autoIn' ? 'autoErr' : 'err')).textContent = t('qrDenied');
   }
 }
 
@@ -22,6 +24,11 @@ function closeQRScanner() {
 
 function onQRDetected(val) {
   closeQRScanner();
+  if (qrTarget === 'autoIn') {
+    document.getElementById('autoIn').value = val.trim();
+    if (typeof autoDetect === 'function') autoDetect();
+    return;
+  }
   const input = document.getElementById('awb');
   input.value = val.trim();
   document.getElementById('clearBtn').style.display = 'flex';
