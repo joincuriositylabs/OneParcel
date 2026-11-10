@@ -170,7 +170,52 @@ const Detect = (function () {
     return boost;
   }
 
-  // ── Main entry ──
+  // ── Learning ──
+// Plain-digit numbers can't be told apart by rules alone, so the detector also learns the "shape"
+// of a number: its length and first two digits (e.g. 12 digits starting 37).
+//  • SEEDS: shapes confirmed from real shipments.
+//  • Learned: every time a visitor opens a courier's page for a number, or sends it to the tracker,
+//    that shape is remembered on their own device, and the next similar number ranks that courier first.
+const SEEDS = {
+  'D12:37': 'amazon',        // Amazon Shipping
+  'D15:35': 'delhivery',
+  'D15:15': 'xpressbees',
+  'D11:82': 'bluedart',
+  'D12:14': 'picoxpress',
+};
+const LEARN_KEY = 'op_learn';
+
+function shapeOf(num) { return /^\d{9,}$/.test(num) ? 'D' + num.length + ':' + num.slice(0, 2) : null; }
+
+function loadLearn() {
+  try { return JSON.parse(localStorage.getItem(LEARN_KEY)) || {}; } catch { return {}; }
+}
+
+function learn(number, courier) {
+  const shape = shapeOf(clean(number));
+  if (!shape || !courier) return;
+  try {
+    const all = loadLearn();
+    all[shape] = all[shape] || {};
+    all[shape][courier] = (all[shape][courier] || 0) + 1;
+    localStorage.setItem(LEARN_KEY, JSON.stringify(all));
+  } catch {}
+}
+
+function shapeBoost(num) {
+  const shape = shapeOf(num);
+  const boost = {};
+  if (!shape) return boost;
+  if (SEEDS[shape]) boost[SEEDS[shape]] = { add: 0.12, learned: false };
+  const mine = loadLearn()[shape] || {};
+  for (const id in mine) {
+    const add = Math.min(0.3, 0.1 * mine[id]);          // 1 time +0.1, 2 times +0.2, 3 or more +0.3
+    boost[id] = { add: (boost[id] ? boost[id].add : 0) + add, learned: true };
+  }
+  return boost;
+}
+
+// ── Main entry ──
   // analyze(text) → { number, source, results: [{ id, score, reason }], top, confident, changed }
   //   source: 'url' | 'text' | 'number'
   //   confident: true when the top courier is backed by strong evidence
@@ -207,6 +252,13 @@ const Detect = (function () {
         reason: source === 'url' ? 'courier link' : 'courier named in text' };
     }
 
+    const sb = shapeBoost(number);
+    Object.keys(sb).forEach(id => {
+      if (byId[id]) { if (byId[id].score < 0.85) byId[id].score = Math.min(0.84, byId[id].score + sb[id].add); }   // learning never makes a guess 'certain'
+      else byId[id] = { id, score: Math.min(0.84, 0.3 + sb[id].add), reason: 'known number shape' };
+      if (sb[id].learned) byId[id].learned = true;
+    });
+
     const boost = historyBoost(number);
     Object.keys(boost).forEach(id => {
       if (byId[id]) { byId[id].score = Math.min(0.97, byId[id].score + boost[id]); byId[id].reason += ' · matches your history'; }
@@ -222,5 +274,5 @@ const Detect = (function () {
     return res;
   }
 
-  return { analyze, clean };
+  return { analyze, clean, learn };
 })();

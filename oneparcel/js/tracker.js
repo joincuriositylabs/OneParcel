@@ -198,6 +198,7 @@ function track() {
     return;
   }
   err.textContent = '';
+  if (typeof Detect !== 'undefined') Detect.learn(val, activeCourier);
   saveRecent(activeCourier, val);
   window.open(couriers[activeCourier].url(val), '_blank');
 }

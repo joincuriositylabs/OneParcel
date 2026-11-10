@@ -21,7 +21,7 @@
       const c = couriers[r.id];
       const best = i === 0 && last.confident;
       return `<div class="auto-row${best ? ' best' : ''}" style="--dot:${c.hex};--on:${textOn(c.hex)}">` +
-        `<span class="auto-name"><i></i>${esc(c.name)}${best ? `<em>${esc(t('autoBest'))}</em>` : ''}</span>` +
+        `<span class="auto-name"><i></i>${esc(c.name)}${best ? `<em>${esc(t('autoBest'))}</em>` : (r.learned ? `<em>${esc(t('autoLearned'))}</em>` : '')}</span>` +
         `<span class="auto-acts">` +
         (c.redirectOnly ? '' : `<button type="button" class="auto-act main" data-track="${r.id}">${esc(t('autoTrack'))}</button>`) +
         `<button type="button" class="auto-act" data-use="${r.id}">${esc(t('autoUse'))}</button></span></div>`;
@@ -56,9 +56,11 @@
     const tr = e.target.closest('[data-track]');
     const use = e.target.closest('[data-use]');
     if (tr && last) {
+      Detect.learn(last.number, tr.dataset.track);
       saveRecent(tr.dataset.track, last.number);
       window.open(couriers[tr.dataset.track].url(last.number), '_blank');
     } else if (use && last) {
+      Detect.learn(last.number, use.dataset.use);
       selectCourier(use.dataset.use);                // fills the tracker below with this courier and number
       const inp = document.getElementById('awb');
       if (!couriers[use.dataset.use].redirectOnly) {
