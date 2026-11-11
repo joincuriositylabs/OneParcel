@@ -530,3 +530,16 @@
 @media (max-width: 360px) {
   .auto-row:has(.auto-act.main) .auto-acts { grid-template-columns: 1fr; }
 }
+
+/* Track / open button: the icon and label always sit together in the middle, and long names never push the icon away */
+.track-btn { height: auto; min-height: 52px; padding: 8px 16px; line-height: 1.2; text-align: center; }
+.track-btn-in { display: block; text-align: center; position: relative; z-index: 1; }
+.track-btn-in svg { display: inline-block; vertical-align: -3px; margin-right: 8px; flex-shrink: 0; }
+.tracker-card.redirect-only .track-btn .icon-redirect { display: inline-block; }
+.input-wrap input::placeholder { font-size: 14px; }   /* long examples fit beside the scan and paste buttons */
+@media (max-width: 600px) { .track-btn { font-size: 13px; padding: 8px 8px; } .track-btn-in svg { margin-right: 6px; } }
+.track-btn-in { text-wrap: balance; }
+
+/* Notes under the button read left to right, with the icon at the start */
+.courier-warning, [id$="Warning"] { text-align: left; }
+.courier-warning span, [id$="Warning"] span { text-align: left; }

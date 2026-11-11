@@ -151,7 +151,7 @@ const couriers = {
   },
   picoxpress: {
     name: 'Pico Xpress',
-    i18n: { label: 'labelAwb', sub: 'subAwb', btn: 'btnTrack' },
+    i18n: { label: 'labelAwb', sub: 'subAwb', btn: 'btnTrackName' },
     sub: 'Enter your Pico Xpress AWB number below and get redirected to live shipment status on the official Pico Xpress website.',
     placeholder: 'e.g. 140101169130',
     label: 'Airway Bill (AWB) number',
@@ -194,9 +194,9 @@ const couriers = {
   },
   shiprocket: {
     name: 'Shiprocket',
-    i18n: { label: 'labelAwb', sub: 'subAwb', btn: 'btnTrack' },
+    i18n: { label: 'labelAwb', sub: 'subAwb', btn: 'btnTrackName' },
     sub: 'Enter your Shiprocket AWB number below and get redirected to live shipment status on the official Shiprocket website.',
-    placeholder: 'e.g. 14327860370083',
+    placeholder: 'e.g. 143278603700',
     label: 'Airway Bill (AWB) number',
     btnLabel: 'Track Shiprocket shipment',
     url: (v) => `https://shiprocket.co/tracking/${encodeURIComponent(String(v).replace(/\s+/g, ''))}`,
