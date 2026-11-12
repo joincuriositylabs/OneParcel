@@ -1,0 +1,58 @@
+/* Suggestions page (the card, heading and back link reuse support.css) */
+.sug-form { display: flex; flex-direction: column; gap: 1.15rem; }
+.sug-field { display: flex; flex-direction: column; gap: 0.45rem; margin: 0; }
+.sug-field .field-title { margin-bottom: 0; }
+.sug-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 560px) { .sug-row { grid-template-columns: 1fr; } }
+
+.sug-form input[type="text"],
+.sug-form input[type="email"],
+.sug-form select,
+.sug-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;            /* 16px stops iPhones zooming in when a field is tapped */
+  line-height: 1.5;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.sug-form textarea { min-height: 150px; resize: vertical; }
+.sug-form ::placeholder { color: var(--text3); opacity: 1; }
+.sug-form input:focus,
+.sug-form select:focus,
+.sug-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-color, var(--blue));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color, var(--blue)) 18%, transparent);
+}
+.sug-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.sug-count { align-self: flex-end; font-family: var(--mono); font-size: 11px; color: var(--text3); }
+
+/* spam trap: invisible to people, tempting to bots */
+.sug-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.sug-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-left-width: 4px;
+}
+.sug-status[hidden] { display: none; }
+.sug-status.ok  { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); }
+.sug-status.err { background: rgba(229, 72, 77, 0.12);  border-color: rgba(229, 72, 77, 0.5); }

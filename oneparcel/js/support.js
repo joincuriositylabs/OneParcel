@@ -1,7 +1,7 @@
 // Support page: pick an amount, then pay with a UPI app (phones) or by scanning the QR code / copying the UPI ID.
 // iPhone: Safari ignores the generic upi:// link, so the pay button shows a list of apps (GPay, PhonePe, Paytm, BHIM, CRED, other) that each open with their own link.
 (function () {
-  const UPI_ID = 'stausique@sbi';
+  const UPI_ID = 'tausique@slc';
   const PAYEE = 'Tausique';
   const NOTE = 'OneParcel support';
   const MAX_AMOUNT = 100000;

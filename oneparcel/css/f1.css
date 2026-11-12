@@ -63,9 +63,12 @@ nav::after {
   opacity: 0.9;
   pointer-events: none;
 }
-.nav-logo-text { font-style: italic; letter-spacing: -0.03em; }
-.nav-logo-icon { border-radius: 4px !important; transform: skewX(-8deg); }
-.nav-logo-icon svg { transform: skewX(8deg); }
+/* Logo: the OP mark with the OneParcel wordmark under it (header and footer) */
+.op-lockup { display: block; width: auto; color: var(--text); }
+.nav-lockup { height: 48px; transition: filter 0.2s, transform 0.2s; }
+.nav-logo:hover .nav-lockup { filter: brightness(1.1); transform: translateX(2px); }
+@media (max-width: 480px) { .nav-lockup { height: 40px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Start lights (desktop): five lights come on one by one, then go out */
 .f1-lights {
@@ -187,3 +190,7 @@ footer::before {
   .btn { padding-left: 14px; padding-right: 14px; white-space: nowrap; }
   .hero-tag { letter-spacing: 0.06em; font-size: 10.5px; }
 }
+
+/* Logo lockup in the footer (mark with the OneParcel wordmark under it) */
+.footer-brand { display: flex; justify-content: center; color: var(--text); }
+.footer-brand .op-lockup { height: 76px; }
