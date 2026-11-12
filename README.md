@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="oneparcel/logo/oneparcel-logo.svg" alt="OneParcel" width="260"/>
+<img src="oneparcel/logo/oneparcel-logo-white.svg" alt="OneParcel" width="260"/>
 
 ### One page for every courier.
 
