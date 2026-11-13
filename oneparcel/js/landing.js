@@ -2,10 +2,11 @@
 (function buildLedger() {
   const wrap = document.getElementById('ledger');
   const chevron = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,3 9,7 5,11"/></svg>';
-  wrap.innerHTML = Object.entries(couriers).map(([key, c]) => {
+  wrap.innerHTML = Object.entries(couriers).map(([key, c], n) => {
     let site = '';
     try { site = new URL(c.url('x')).hostname.replace(/^www\./, ''); } catch {}
     return `<a class="ledger-row" href="track?courier=${key}" style="--c:${c.hex};">
+      <span class="ledger-pos">P${n + 1}</span>
       <span class="ledger-dot"></span>
       <span class="ledger-name">${c.name}</span>
       <span class="ledger-site">${site}</span>
@@ -57,13 +58,22 @@
   // The headline font is wider than the fallback, so measure each name and shrink it if needed
   function fitWord(el) {
     el.style.fontSize = '';
-    const hero = word.closest('.hero');
+    const hero = word.closest('.hero-copy') || word.closest('.hero');
     const cs = getComputedStyle(hero);
     const avail = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const w = el.getBoundingClientRect().width;
     if (w > avail) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * avail / w * 0.97) + 'px';
   }
-  function fitAll() { word.querySelectorAll('.word').forEach(fitWord); }
+  // the two fixed lines ("Track your", "Shipment") must also fit their column, whatever the font
+  function fitLines() {
+    const h1 = word.closest('h1'), box = word.closest('.hero-copy') || word.closest('.hero');
+    h1.style.fontSize = '';
+    const cs = getComputedStyle(box);
+    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const widest = Math.max(...[...h1.children].filter(el => el.tagName === 'SPAN' && el !== word).map(el => el.getBoundingClientRect().width));
+    if (widest > avail) h1.style.fontSize = (parseFloat(getComputedStyle(h1).fontSize) * avail / widest * 0.97) + 'px';
+  }
+  function fitAll() { fitLines(); word.querySelectorAll('.word').forEach(fitWord); }
   window.addEventListener('resize', fitAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 
@@ -74,7 +84,13 @@
     return el;
   }
 
+  function markBoard(cfg) {
+    const key = Object.keys(couriers).find(k => couriers[k] === cfg);
+    document.querySelectorAll('.board-row').forEach(r => r.classList.toggle('active', r.dataset.key === key));
+  }
+
   function show(cfg, animate) {
+    markBoard(cfg);
     const next = makeWord(cfg.name);
     const prev = word.querySelector('.word:not(.leave)');
     setColours(cfg, !animate);
@@ -111,6 +127,54 @@
     i = (i + 1) % keys.length;
     show(couriers[keys[i]], true);
   }, HOLD);
+})();
+
+// The timing board in the hero and the ticker under it: both built from couriers.js
+(function buildBoardAndTicker() {
+  const list = document.getElementById('boardList');
+  const track = document.getElementById('tickerTrack');
+  const entries = Object.entries(couriers);
+  const code = n => n.replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
+
+  function board() {
+    if (!list) return;
+    const cur = ((document.querySelector('#heroAccent .word:not(.leave)') || {}).textContent || '').trim();
+    list.innerHTML = entries.map(([key, c], i) =>
+      `<li class="board-row${c.name === cur ? ' active' : ''}" data-key="${key}" style="--c:${c.hex}"><span class="bp">${i + 1}</span><span class="bbar"></span>` +
+      `<span class="bcode">${code(c.name)}</span><span class="bname">${c.name}</span><span class="bstat">${t('boardReady')}</span></li>`
+    ).join('');
+  }
+  board();
+  onLangChange(() => list && list.querySelectorAll('.bstat').forEach(el => { el.textContent = t('boardReady'); }));
+
+  if (track) {
+    const item = ([, c]) => `<span class="tick" style="--c:${c.hex}"><i></i>${c.name}</span>`;
+    const run = entries.map(item).join('');
+    track.innerHTML = run + run;                 // twice, so the loop has no gap
+  }
+  const n = document.getElementById('statCouriers');
+  if (n) n.dataset.count = entries.length;
+})();
+
+// Telemetry numbers count up when they scroll into view
+(function counters() {
+  const els = [...document.querySelectorAll('.stat b[data-count]')];
+  if (!els.length) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (el, v) => { el.textContent = v; };
+  els.forEach(el => show(el, el.dataset.count));          // correct number even without animation
+  if (still || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const to = +e.target.dataset.count, t0 = performance.now(), dur = 900;
+    (function tick(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      show(e.target, Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }), { threshold: 0.6 });
+  els.forEach(el => { show(el, 0); io.observe(el); });
 })();
 
 // Reveal feature cards on scroll

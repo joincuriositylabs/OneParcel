@@ -32,15 +32,24 @@ files = {
 }
 for p, s in files.items(): open(p, 'w', encoding=E).write(s)
 
+ICON_VERSION = '3'      # bump this when the icon changes so Safari fetches it again
+ICON_LINKS = (f'<link rel="icon" type="image/png" sizes="32x32" href="favicon/op-32.png?v={ICON_VERSION}"/>\n'
+              f'<link rel="icon" type="image/png" sizes="16x16" href="favicon/op-16.png?v={ICON_VERSION}"/>\n'
+              f'<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v={ICON_VERSION}"/>\n'
+              f'<link rel="shortcut icon" href="/favicon.ico?v={ICON_VERSION}"/>\n'
+              f'<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v={ICON_VERSION}"/>\n'
+              f'<link rel="mask-icon" href="favicon/safari-pinned-tab.svg" color="#e10600"/>')
+
 # pages: header mark + footer lockup (they follow the theme red and the page text colour)
 RED = 'var(--f1-red, #e10600)'
 foot = (f'<svg class="op-lockup" viewBox="{LOCK_VB}" role="img" aria-label="OneParcel">' + INNER % RED +
         f'<path transform="translate(25 164) scale({SCALE})" fill="currentColor" d="{D}"/></svg>')
-for p in ['index.html', 'track.html', 'support.html']:
+for p in ['index.html', 'track.html', 'support.html', 'suggest.html']:
     h = open(p, encoding=E).read()
     # header: the lockup inside the logo link; footer: the same lockup, larger
     h = re.sub(r'(<a class="nav-logo"[^>]*>\s*)<svg.*?</svg>', lambda m: m.group(1) + foot.replace('class="op-lockup"', 'class="op-lockup nav-lockup"', 1), h, count=1, flags=re.S)
     h = re.sub(r'(<div class="footer-brand">)<svg.*?</svg>', lambda m: m.group(1) + foot, h, count=1, flags=re.S)
+    h = re.sub(r'(?:<link rel="(?:icon|shortcut icon|apple-touch-icon|mask-icon)"[^>]*/>\s*)+', lambda m: ICON_LINKS + '\n', h, count=1)
     open(p, 'w', encoding=E).write(h)
 
 # favicon: the OP mark filling a dark square. Touch icon: the full lockup
@@ -65,7 +74,13 @@ def render(svg, w, h, path, transparent=True):
 for name, (w, h) in {'oneparcel-logo': (1560, 978), 'oneparcel-logo-white': (1560, 978), 'oneparcel-mark': (1464, 606)}.items():
     render(sized(open(f'logo/{name}.svg', encoding=E).read(), w, h), w, h, f'logo/{name}.png')
 render(sized(fav, 512, 512), 512, 512, '/tmp/fav512.png', False)
-Image.open('/tmp/fav512.png').convert('RGBA').save('favicon/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+fav_img = Image.open('/tmp/fav512.png').convert('RGBA')
+fav_img.save('favicon/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+fav_img.save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])          # Safari asks for /favicon.ico by default
+for n in (16, 32, 192):
+    fav_img.resize((n, n), Image.LANCZOS).save(f'favicon/op-{n}.png')
+# Safari pinned tab: single-colour mark
+open('favicon/safari-pinned-tab.svg', 'w', encoding=E).write(mark('#000000').replace(' role="img" aria-label="OneParcel"', ''))
 render(sized(touch, 540, 540), 540, 540, '/tmp/touch540.png', False)
 Image.open('/tmp/touch540.png').convert('RGB').resize((180, 180), Image.LANCZOS).save('favicon/apple-touch-icon.png')
 print('logo files, favicon and pages updated')
