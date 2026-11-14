@@ -17,6 +17,8 @@ const SAMPLES = [
   ['VL0085896797618',                 'valmo',      true],
   ['358993141799813',                 'delhivery',  false],
   ['152980560228496',                 'xpressbees', false],
+  ['7D118600963',                     'dtdc',       true],
+  ['https://www.dtdc.com/track-your-shipment/?awb=7D118600963', 'dtdc', true],
   ['SF3638113634NWM',                 'shadowfax',  true],
   ['140101169130',                    'picoxpress', false],
   ['1401 0116 9130',                  'picoxpress', false],

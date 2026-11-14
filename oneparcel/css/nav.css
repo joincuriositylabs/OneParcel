@@ -218,3 +218,66 @@ html.js:not(.ready) .nav-right { opacity: 0; }
 @media (min-width: 390px) and (max-width: 600px) {
   .nav-logo-text { font-size: 16px; }
 }
+
+
+/* ── Header behaviour shared by every page: copied unchanged from landing.css so all pages match ── */
+/* LANDING PAGE */
+.nav-cta-ghost { display: none; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 600px) {
+  /* same header as desktop: logo + name, page links, track button, theme toggle.
+  Sizes are compact here and landing.js scales the row down further if a phone is narrower. */
+  nav { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .nav-logo { gap: 6px; flex-shrink: 0; }
+  .nav-right { gap: 0; flex-shrink: 0; }
+  .nav-links { gap: 0; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; white-space: nowrap; }
+  /* at the top the page links sit on the right; after scrolling they slide away and the button takes their place */
+  .nav-right { flex: 0 0 auto; }
+  .nav-links {
+  flex: 0 0 auto; justify-content: flex-end; max-width: var(--links-w, 320px); overflow: hidden;
+  transition: max-width 0.3s ease, opacity 0.25s ease, visibility 0s;
+  }
+  .nav-link { flex-shrink: 0; }
+  html:not(.at-top) .nav-links {
+  max-width: 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: max-width 0.3s ease, opacity 0.2s ease, visibility 0s linear 0.3s;
+  }
+  html:not(.ready) .nav-links { transition: none; }
+  /* no movement while the page is still loading */
+  /* "Track a parcel": hidden at the top of the page (its space collapses), slides open after scrolling */
+  .nav-cta {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; margin-left: 4px;
+  font-size: 14px; white-space: nowrap; max-width: var(--cta-w, 150px); overflow: hidden;
+  transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.25s ease, transform 0.25s ease,
+  background-color var(--glide) ease-in-out, color var(--glide) ease-in-out, filter 0.15s;
+  }
+  html.at-top .nav-cta {
+  max-width: 0; padding-left: 0; padding-right: 0; margin-left: 0;
+  opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none;
+  transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.2s ease, transform 0.2s ease,
+  visibility 0s linear 0.3s, background-color var(--glide) ease-in-out, color var(--glide) ease-in-out;
+  }
+  html:not(.ready) .nav-cta { transition: none; }
+  /* no movement while the page is still loading */
+  /* invisible copy that tells the page how wide the real button will be (see landing.js) */
+  .nav-cta-ghost {
+  display: inline-flex; position: absolute; visibility: hidden; pointer-events: none;
+  padding: 0 13px; margin-left: 4px; font-size: 14px; white-space: nowrap; font-weight: 500;
+  }
+  .theme-toggle { padding: 7px 0; margin-left: 5px; flex-shrink: 0; }
+  /* full size: 56 x 30 with a 44px touch area */
+  .lang-btn { margin-left: 2px; }
+}
+@media (max-width: 389px) {
+  .nav-link { padding: 0 5px; }
+}
+@media (max-width: 340px) {
+  .nav-link { padding: 0 3px; font-size: 13px; }
+  .nav-cta, .nav-cta-ghost { font-size: 13px; padding-left: 10px; padding-right: 10px; }
+  .nav-logo { gap: 5px; }
+  .lang-btn { width: 32px; height: 32px; }
+  .lang-btn svg { width: 16px; height: 16px; }
+  .lang-btn::after { inset: -6px; }
+  .theme-toggle { zoom: 0.88; padding: 9px 0; }
+}

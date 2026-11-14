@@ -68,8 +68,12 @@
     <span class="sr-only">OneParcel</span>
   </a>
   <div class="nav-right">
-    <a class="nav-link" href="./" data-i18n="navHome">Home</a>
-    <div class="nav-badge">by CuriosityLabs</div>
+    <div class="nav-links">
+      <a class="nav-link" href="./#couriers" data-i18n="navCouriers">Couriers</a>
+      <a class="nav-link" href="./#how" data-i18n="navHow">How it works</a>
+    </div>
+    <a class="nav-cta" href="track" data-i18n="navTrack">Track a parcel</a>
+    <span class="nav-cta-ghost" aria-hidden="true" data-i18n="navTrack">Track a parcel</span>
     <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language" title="Language" data-i18n-title="langTitle">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.7 3.9 2.7 6.2S9.8 12.3 8 14.2C6.2 12.3 5.3 10.3 5.3 8S6.2 3.7 8 1.8z"/></svg>
     </button>
@@ -110,6 +114,7 @@
   <p class="hero-sub" id="heroSub">Choose your courier below to get started.</p>
 
   <!-- AUTO DETECTION 2.0 (separate from the tracker below) -->
+  <div class="sector sector-page"><span class="sector-num"><span data-i18n="secWord">Sector</span> 01</span><span class="sector-name" data-i18n="secAuto">Auto detection</span></div>
   <div class="auto-card" id="autoCard">
     <div class="auto-head">
       <span class="auto-badge" data-i18n="detBadge">Auto Detection 2.0</span>
@@ -131,52 +136,57 @@
   </div>
 
   <!-- COURIER SELECTOR -->
+  <div class="sector sector-page"><span class="sector-num"><span data-i18n="secWord">Sector</span> 02</span><span class="sector-name" data-i18n="secGrid">The Grid</span></div>
   <div class="courier-selector">
-    <button class="courier-btn" id="btn-bluedart" onclick="selectCourierAnimated('bluedart')">
+    <button class="courier-btn" style="--c:#0066CC" id="btn-bluedart" onclick="selectCourierAnimated('bluedart')">
       <span class="courier-dot" style="background:#0066CC;"></span>BlueDart
     </button>
-    <button class="courier-btn" id="btn-delhivery" onclick="selectCourierAnimated('delhivery')">
+    <button class="courier-btn" style="--c:#0EA5E9" id="btn-dtdc" onclick="selectCourierAnimated('dtdc')">
+      <span class="courier-dot" style="background:#0EA5E9;"></span>DTDC
+    </button>
+    <button class="courier-btn" style="--c:#E31837" id="btn-delhivery" onclick="selectCourierAnimated('delhivery')">
       <span class="courier-dot" style="background:#E31837;"></span>Delhivery
     </button>
-    <button class="courier-btn" id="btn-ekart" onclick="selectCourierAnimated('ekart')">
+    <button class="courier-btn" style="--c:#0f9d58" id="btn-ekart" onclick="selectCourierAnimated('ekart')">
       <span class="courier-dot" style="background:#0f9d58;"></span>Ekart
     </button>
-    <button class="courier-btn" id="btn-dhl" onclick="selectCourierAnimated('dhl')">
+    <button class="courier-btn" style="--c:#FFCC00" id="btn-dhl" onclick="selectCourierAnimated('dhl')">
       <span class="courier-dot" style="background:#FFCC00;"></span>DHL
     </button>
-    <button class="courier-btn" id="btn-xpressbees" onclick="selectCourierAnimated('xpressbees')">
+    <button class="courier-btn" style="--c:#F97316" id="btn-xpressbees" onclick="selectCourierAnimated('xpressbees')">
       <span class="courier-dot" style="background:#F97316;"></span>Xpressbees
     </button>
-    <button class="courier-btn" id="btn-valmo" onclick="selectCourierAnimated('valmo')">
+    <button class="courier-btn" style="--c:#9F2089" id="btn-valmo" onclick="selectCourierAnimated('valmo')">
       <span class="courier-dot" style="background:#9F2089;"></span>Valmo
     </button>
-    <button class="courier-btn" id="btn-fedex" onclick="selectCourierAnimated('fedex')">
+    <button class="courier-btn" style="--c:#4D148C" id="btn-fedex" onclick="selectCourierAnimated('fedex')">
       <span class="courier-dot" style="background:#4D148C;"></span>FedEx
     </button>
-    <button class="courier-btn" id="btn-aramex" onclick="selectCourierAnimated('aramex')">
+    <button class="courier-btn" style="--c:#E31837" id="btn-aramex" onclick="selectCourierAnimated('aramex')">
       <span class="courier-dot" style="background:#E31837;"></span>Aramex
     </button>
-    <button class="courier-btn" id="btn-ups" onclick="selectCourierAnimated('ups')">
+    <button class="courier-btn" style="--c:#C79A60" id="btn-ups" onclick="selectCourierAnimated('ups')">
       <span class="courier-dot" style="background:#C79A60;"></span>UPS
     </button>
-    <button class="courier-btn" id="btn-amazon" onclick="selectCourierAnimated('amazon')">
+    <button class="courier-btn" style="--c:#FF9900" id="btn-amazon" onclick="selectCourierAnimated('amazon')">
       <span class="courier-dot" style="background:#FF9900;"></span>Amazon Shipping
     </button>
-    <button class="courier-btn" id="btn-picoxpress" onclick="selectCourierAnimated('picoxpress')">
+    <button class="courier-btn" style="--c:#C41E5A" id="btn-picoxpress" onclick="selectCourierAnimated('picoxpress')">
       <span class="courier-dot" style="background:#C41E5A;"></span>Pico Xpress
     </button>
-    <button class="courier-btn" id="btn-shadowfax" onclick="selectCourierAnimated('shadowfax')">
+    <button class="courier-btn" style="--c:#14B8A6" id="btn-shadowfax" onclick="selectCourierAnimated('shadowfax')">
       <span class="courier-dot" style="background:#14B8A6;"></span>Shadowfax
     </button>
-    <button class="courier-btn" id="btn-indiapost" onclick="selectCourierAnimated('indiapost')">
+    <button class="courier-btn" style="--c:#C1272D" id="btn-indiapost" onclick="selectCourierAnimated('indiapost')">
       <span class="courier-dot" style="background:#C1272D;"></span>India Post
     </button>
-    <button class="courier-btn" id="btn-shiprocket" onclick="selectCourierAnimated('shiprocket')">
+    <button class="courier-btn" style="--c:#6D4AFF" id="btn-shiprocket" onclick="selectCourierAnimated('shiprocket')">
       <span class="courier-dot" style="background:#6D4AFF;"></span>Shiprocket
     </button>
   </div>
 
   <!-- TRACKER CARD -->
+  <div class="sector sector-page"><span class="sector-num"><span data-i18n="secWord">Sector</span> 03</span><span class="sector-name" data-i18n="secWall">Pit wall</span></div>
   <div class="tracker-card" id="trackerCard">
     <div class="active-courier-chip" id="activeChip">
       <span class="chip-dot" id="chipDot"></span>
@@ -302,6 +312,15 @@
       <span style="font-family:var(--mono);font-size:11px;color:#fba572;line-height:1.5;" data-i18n="shiprocketNote">Tracking through Shiprocket is optional. You can also copy your AWB number and track it directly on the courier's own website. Shiprocket isn't required.</span>
     </div>
 
+    <div id="dtdcWarning" style="display:none;margin-top:0.75rem;background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.25);border-radius:10px;padding:10px 14px;align-items:center;gap:9px;">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+        <path d="M7.5 1.5L13.5 12H1.5L7.5 1.5Z"/>
+        <line x1="7.5" y1="5.5" x2="7.5" y2="8.5"/>
+        <circle cx="7.5" cy="10.5" r="0.5" fill="#F97316"/>
+      </svg>
+      <span style="font-family:var(--mono);font-size:11px;color:#fba572;line-height:1.5;" data-i18n="dtdcNote">DTDC asks you to enter a CAPTCHA on their website before it shows your shipment status.</span>
+    </div>
+
     <hr class="card-divider"/>
 
     <div class="steps">
@@ -375,6 +394,7 @@
   <div class="footer-credits" data-i18n-html="footCredits">Created by <span>Tausique</span> &nbsp;·&nbsp; Powered by <span>CuriosityLabs</span></div>
   <div class="footer-links">
     <a href="https://www.bluedart.com" target="_blank">BlueDart</a>
+    <a href="https://www.dtdc.com" target="_blank">DTDC</a>
     <a href="https://www.delhivery.com" target="_blank">Delhivery</a>
     <a href="https://ekartlogistics.com" target="_blank">Ekart</a>
     <a href="https://www.dhl.com/in-en/home/tracking.html" target="_blank">DHL</a>
@@ -406,6 +426,7 @@
 <script src="js/tracker.js"></script>
 <script src="js/autodetect.js"></script>
 <script src="js/theme.js"></script>
+<script src="js/nav.js"></script>
 <script src="js/qr.js"></script>
 <script src="js/pwa.js"></script>
 

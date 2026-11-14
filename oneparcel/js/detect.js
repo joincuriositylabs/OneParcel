@@ -13,6 +13,7 @@ const Detect = (function () {
   // ── Hostnames → courier (pasted links) ──
   const HOSTS = [
     [/(^|\.)bluedart\.com$/, 'bluedart'],
+    [/(^|\.)dtdc\.(com|in)$/, 'dtdc'],
     [/(^|\.)delhivery\.com$/, 'delhivery'],
     [/(^|\.)ekartlogistics\.com$/, 'ekart'],
     [/(^|\.)dhl\.com$/, 'dhl'],
@@ -31,6 +32,7 @@ const Detect = (function () {
   // ── Courier names mentioned in text (SMS, e-mails) ──
   const NAMES = [
     [/blue\s*dart/i, 'bluedart'],
+    [/\bdtdc\b/i, 'dtdc'],
     [/delhivery/i, 'delhivery'],
     [/ekart/i, 'ekart'],
     [/\bdhl\b/i, 'dhl'],
@@ -62,6 +64,8 @@ const Detect = (function () {
     { c: 'indiapost',  re: /^[A-Z]{2}\d{9}IN$/,              s: 0.97, why: 'postal format ending in IN' },
     { c: 'amazon',     re: /^TBA\d{12,15}$/,                 s: 0.97, why: 'TBA + digits' },
     { c: 'dhl',        re: /^(JD|JJD|GM)\d{16,20}$/,         s: 0.95, why: 'DHL eCommerce prefix' },
+    { c: 'dtdc',       re: /^\d[A-Z]\d{9}$/,                s: 0.9,  why: 'DTDC format (digit, letter, 9 digits)' },
+    { c: 'dtdc',       re: /^D\d{8,9}$/,                    s: 0.7,  why: 'D + digits (DTDC)' },
     { c: 'ekart',      re: /^(FMP[A-Z]|FMPP|FMPC|MYPP|MYPC|FM[A-Z]{2})\d{8,14}$/, s: 0.93, why: 'Ekart / Flipkart prefix' },
     { c: 'valmo',      re: /^VL[0-9A-Z]{8,14}$/,             s: 0.93, why: 'Valmo VL prefix' },
     { c: 'shadowfax',  re: /^SF\d{9,12}[A-Z]{2,4}$/,         s: 0.93, why: 'Shadowfax SF + digits + letters' },
