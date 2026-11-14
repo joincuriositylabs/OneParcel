@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="oneparcel/logo/oneparcel-logo-white.svg" alt="OneParcel" width="260"/>
+<img src="logo/oneparcel-logo.svg" alt="OneParcel" width="260"/>
 
 ### One page for every courier.
 
@@ -8,7 +8,7 @@ Enter your tracking number. OneParcel opens the official tracking page of the ri
 
 <br/>
 
-![Courier count](https://img.shields.io/badge/couriers-14-e10600?style=flat-square)
+![Courier count](https://img.shields.io/badge/couriers-15-e10600?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20%E0%A4%B9%E0%A4%BF%20%C2%B7%20%E0%A6%AC%E0%A6%BE-111111?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-111111?style=flat-square)
 ![Build step](https://img.shields.io/badge/build%20step-none-111111?style=flat-square)
@@ -35,14 +35,15 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 ## Features
 
 **Tracking**
-- 14 couriers in one place, each with its own colour, number format and tracking link.
+- 15 couriers in one place, each with its own colour, number format and tracking link.
 - **Auto Detection 2.0:** works out the courier from a number, a pasted link or a pasted SMS, and shows the likely options when it is not sure. See [how it works](#auto-detection-20).
+- **Detect & track on the homepage:** paste a number, link or SMS in the hero. A clear match opens the courier's page straight away; otherwise you pick from the likely couriers.
 - **Bulk tracking:** paste many numbers, one per line, and open them all at once.
 - **QR and barcode scanner:** scan the label on the parcel with the phone camera.
 - **Recent shipments:** the last five numbers, with pinning and your own labels, kept on your device.
 - **Share a tracking link:** copy the courier's direct tracking link for a number, ready to send to someone.
 - **Deep links:** `/track?courier=delhivery` opens the tracker with that courier already selected.
-- **Courier-specific help:** clear notes where a courier needs extra steps (a CAPTCHA on Xpressbees, BlueDart's site being occasionally unavailable, couriers that must be tracked on their own site).
+- **Courier-specific help:** clear notes where a courier needs extra steps (a CAPTCHA on Xpressbees and DTDC, BlueDart's site being occasionally unavailable, couriers that must be tracked on their own site).
 
 **Support the project**
 - A Support page with UPI payment: app deep links on Android, a list of UPI apps on iPhone (GPay, PhonePe, Paytm, BHIM, CRED, other), and a QR code with a copy-able UPI ID everywhere else.
@@ -51,15 +52,16 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 **Experience**
 - **Three languages:** English, Hindi (हिन्दी) and Bengali (বাংলা), chosen automatically from the browser and switchable in one tap.
 - **Dark and light themes**, remembered between visits.
-- **Racing-inspired design:** red accent, chequered strip, timing-tower style courier lists and an animated start-lights header on desktop.
+- **Racing-inspired design:** bold italic headlines, a red accent, chequered strips, cut-corner buttons, a live-style courier timing board and a scrolling courier ticker.
 - **Mobile first:** large tap targets, 16px inputs (no iOS zoom), layouts designed for screens from 320px wide.
-- **Accessibility basics:** labelled controls, live status messages for forms and results, and the start-lights animation respects the reduced-motion setting.
+- **Accessibility basics:** labelled controls, live status messages for forms and results, and keyboard-friendly forms.
 
 ## Supported couriers
 
 | Courier | Number box | Notes |
 |---|:---:|---|
 | BlueDart | Yes | Notice: their site is sometimes unavailable; the same AWB can be tried on DHL |
+| DTDC | Yes | Their site asks for a CAPTCHA; a notice explains it |
 | Delhivery | Yes | |
 | Ekart | Yes | |
 | DHL | Yes | |
@@ -125,17 +127,19 @@ oneparcel/
 │   ├── base.css          Design tokens, resets, page background
 │   ├── nav.css           Header and footer
 │   ├── hero.css          Hero headline
-│   ├── landing.css       Landing page sections
+│   ├── landing.css       Landing page base styles
+│   ├── home.css          Landing page redesign: hero, timing board, ticker, grid, steps, cards
 │   ├── tracker.css       Tracker card, Auto Detection card
 │   ├── recent.css        Recent shipments
 │   ├── modals.css        Scanner and dialogs
 │   ├── features.css      Shared components
 │   ├── support.css       Support page
 │   ├── suggest.css       Suggestions form
-│   └── f1.css            Racing theme (loaded last, overrides tokens)
+│   └── f1.css            Racing theme shared by every page (overrides tokens)
 ├── js/
 │   ├── i18n.js           Translations (EN, HI, BN) and language menu
 │   ├── theme.js          Dark / light theme
+│   ├── nav.js            Header behaviour shared by every page (fit, button on scroll)
 │   ├── couriers.js       The courier catalogue (names, colours, tracking links)
 │   ├── detect.js         Auto Detection engine and learning
 │   ├── autodetect.js     The Auto Detection card
@@ -143,7 +147,8 @@ oneparcel/
 │   ├── recent.js         Recent, pinned and labelled shipments
 │   ├── qr.js             Camera scanner
 │   ├── qrgen.js          QR code generator (UPI QR)
-│   ├── landing.js        Landing page behaviour
+│   ├── landing.js        Landing page: headline word, courier grid, timing board, ticker, counters
+│   ├── quick.js          Homepage "Detect & track" box
 │   ├── support.js        UPI payment flow
 │   ├── suggest.js        Suggestions form
 │   └── pwa.js            Install prompt helper
@@ -212,7 +217,7 @@ Every push to the main branch then deploys automatically.
 1. **`js/couriers.js`**: add an entry (copy a similar courier). Set `name`, the i18n keys, the `url(v)` function that builds the tracking link, and the colour tokens. Use `redirectOnly: true` if the courier's site cannot take a number from the link.
 2. **`track.html`**: add a `courier-btn` button in the courier picker (`id="btn-<key>"`, `onclick="selectCourierAnimated('<key>')"`).
 3. **Footers**: add the courier's link to the footer list in `index.html`, `track.html`, `support.html` and `suggest.html`.
-4. **`js/landing.js`**: add the key to `ORDER` to place it in the landing list and the changing headline.
+4. **`js/landing.js`**: add the key to `ORDER` to place it in the landing grid and the changing headline. The timing board and ticker are built from `couriers.js` automatically.
 5. **`js/detect.js`**: teach Auto Detection about it: its website in `HOSTS`, its name in `NAMES`, and its number format in `RULES`.
 6. **`tests/detect.test.js`**: add a real number with its courier, then run the tests.
 

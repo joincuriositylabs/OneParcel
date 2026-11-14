@@ -64,3 +64,31 @@ The speed upgrade (src/ build, self-hosted fonts, service worker) was rolled bac
 
 ## README
 - Rewrote `README.md` as full project documentation: features, couriers, Auto Detection, structure, setup, deployment, how to extend, privacy and contributing.
+
+## Header and icons
+- Removed the start-lights (the row of red LED-style lights) from the header on every page.
+- Safari favicon fix: new icon file names (`favicon/op-16.png`, `op-32.png`, `op-192.png`), a `/favicon.ico` at the site root,
+  versioned links (`?v=3`), a Safari pinned-tab icon and a sized home-screen icon. Safari caches icons by file name and
+  ignores SVG icons, so it kept showing the old one. To change the icon again, bump `ICON_VERSION` in `tools/make-logo.py` and rerun it.
+
+## Big redesign: bolder F1 style
+- Homepage rebuilt: a two-column hero with a "Detect & track" box (paste a number, link or SMS), a courier timing board that follows the
+  headline, and a track with a car lapping behind it; a scrolling courier ticker; telemetry-style numbers; the courier list as a staggered
+  starting grid (P1, P2 ...); a three-step "pit stop" section; six feature cards; a bold red closing band with a chequered edge.
+- Whole site: bolder italic uppercase headlines (English), kerb and chequer details, cut-corner buttons with a light sweep, sharper panels,
+  sector labels ("SECTOR 01 · THE GRID"). Hindi and Bengali keep upright, normal-case text.
+- Tracker page: shorter headline so the Auto Detection card and courier picker are on screen straight away; subtitle updated.
+- "How it works" now describes Auto Detection. New text added in English, Hindi and Bengali.
+- Lighter to draw: removed the full-screen noise layer, a softer header blur, and the header now appears when the page is built (not after the
+  whole load event). The analytics script loads without blocking.
+- New files: `css/home.css`, `js/quick.js`. `css/f1.css` was rewritten.
+
+## DTDC, team stat, one design on every page
+- **DTDC** added after BlueDart (15 couriers). Link: `dtdc.com/track-your-shipment/?awb=<AWB>`. A notice on its tracker card says DTDC
+  asks for a CAPTCHA on their website (English, Hindi, Bengali). Auto Detection knows DTDC links, the name "DTDC" and the number format
+  (digit + letter + 9 digits, e.g. `7D118600963`).
+- **Homepage numbers:** "0 Sign-ups needed" is now **4 Team members**. The counters start the moment the numbers scroll into view,
+  ease out over 1.5 seconds and give a small pop when they land.
+- **One design everywhere:** the Tracker, Support and Suggestions pages now use the homepage's header, sector labels, headline style,
+  panels, buttons, starting-grid courier picker and racing-red palette (Support and Suggestions no longer use amber).
+  The header is identical on every page (`js/nav.js` and the header rules in `css/nav.css`).
