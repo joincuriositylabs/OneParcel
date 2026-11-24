@@ -10,7 +10,10 @@
   --blue-dim: rgba(225, 6, 0, 0.12);
   --tag-bg: rgba(225, 6, 0, 0.12);
   --tag-border: rgba(225, 6, 0, 0.4);
-  --tag-color: #ff6b63;
+  --f1-red-text: #ff5a52;      /* racing red as TEXT on dark: 5.9:1 (the plain red is only 3.7:1) */
+  --err: #ff6b63;
+  --accent-text: var(--accent-text-d, #ff5a52);
+  --tag-color: var(--accent-text);
   --bg: #0a0a0e;
   --bg2: #12121a;
   --bg3: #1a1a24;
@@ -18,6 +21,7 @@
   --border2: rgba(255, 255, 255, 0.17);
   --text: #f6f4f0;
   --text2: #a2a2ae;
+  --text3: #8c8c98;            /* was #55555e: too faint (2.5:1). Now 5.7:1 on the panels */
   --nav-bg: rgba(10, 10, 14, 0.94);
   --cut: 14px;                 /* the cut corner on filled buttons and panels */
   --kerb: repeating-linear-gradient(-45deg, #e10600 0 9px, #f6f4f0 9px 18px);
@@ -28,10 +32,13 @@
   --bg3: #e6e6ec;
   --text: #111116;
   --text2: #55555f;
+  --text3: #666673;
+  --f1-red-text: #c40500;
+  --err: #c40500;
+  --accent-text: var(--accent-text-l, #c40500);
   --border: rgba(0, 0, 0, 0.09);
   --border2: rgba(0, 0, 0, 0.2);
   --nav-bg: rgba(255, 255, 255, 0.96);
-  --tag-color: #c40500;
 }
 
 ::selection { background: var(--f1-red); color: #fff; }
@@ -209,9 +216,12 @@ footer::before {
 .courier-btn {
   counter-increment: pos;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   justify-content: flex-start;
   text-align: left;
-  padding: 14px 12px 14px 46px;
+  padding: 14px 12px 14px 12px;
   border-radius: 3px !important;
   border: 1px solid var(--border2);
   border-left: 5px solid var(--c, var(--border2));
@@ -220,10 +230,10 @@ footer::before {
   font-size: 14px;
   font-weight: 700;
 }
+/* the position number is a real column (not floated over the name), so P1 and P15 both line up with the names */
 .courier-btn::before {
   content: 'P' counter(pos);
-  position: absolute;
-  left: 11px;
+  flex: 0 0 3ch;
   font-family: var(--display);
   font-style: italic;
   font-weight: 800;
@@ -237,7 +247,7 @@ footer::before {
 .courier-btn.active-courier { background: color-mix(in srgb, var(--c, var(--text)) 18%, var(--bg2)); border-color: var(--c, var(--border2)); box-shadow: none; }
 @media (max-width: 560px) {
   .courier-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .courier-btn { padding-left: 46px; font-size: 13px; }
+  .courier-btn { font-size: 13px; gap: 8px; }
 }
 
 /* Support and Suggestions: same palette, headline and panels as the homepage (the old amber accent becomes racing red) */
@@ -266,6 +276,87 @@ html:not(:lang(en)) .support-back { text-transform: none; letter-spacing: normal
 .tip-btn { background: var(--f1-red); color: #fff; border-radius: 0; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); font-weight: 800; }
 
 /* the header button stays racing red on the tracker page, even while no courier is chosen (the accent is grey then) */
-html:has(#trackerCard) .nav-cta { background: var(--f1-red); }
+html:has(#trackerCard) .nav-cta { background: var(--f1-red); color: #fff; }
 
 .auto-input-wrap input::placeholder { font-size: 13px; }
+
+
+/* ── P-numbers turn racing red on hover (homepage grid and tracker picker) ── */
+.ledger-pos { transition: color 0.18s; }
+.ledger-row:hover .ledger-pos { color: var(--f1-red); }
+.courier-btn::before { transition: color 0.18s; }
+.courier-btn:hover::before, .courier-btn.active-courier::before { color: var(--f1-red); }
+
+/* ── Footer: credit line and the CuriosityLabs card ── */
+.footer-credits { text-align: center; }
+.labs-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 10px 14px 10px 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-left: 4px solid var(--f1-red);
+  border-radius: 3px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.labs-card:hover { border-color: var(--f1-red); background: var(--bg3); transform: translateY(-2px); }
+.labs-mark {
+  flex-shrink: 0;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  background: var(--f1-red);
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.labs-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.labs-by { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+html:not(:lang(en)) .labs-by { text-transform: none; letter-spacing: 0.02em; }
+.labs-name { font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+.labs-join { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 12px; color: var(--f1-red); white-space: nowrap; }
+
+
+/* ═══════════ Phones: polish ═══════════ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, label, select, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body { overflow-x: clip; }                                   /* nothing decorative can ever make the page scroll sideways */
+
+/* iPhones with a notch: content starts below the taller header, footer clears the home bar (on every page) */
+.hero:not(.landing) { padding-top: calc(104px + env(safe-area-inset-top, 0px)); }
+.support { padding-top: calc(64px + 3rem + env(safe-area-inset-top, 0px)); }
+footer { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+
+.labs-text { align-items: flex-start; text-align: left; }
+.footer-credits { padding-top: 0.2rem; }
+
+@media (max-width: 600px) {
+  .support { padding-top: calc(64px + 2rem + env(safe-area-inset-top, 0px)); }
+  .support-head h1 { font-size: clamp(1.25rem, 6.8vw, 3.4rem); }  /* "SUGGESTIONS" is wide: it must fit a 320px screen */
+  .support-lead { font-size: 0.98rem; }
+  .labs-card { max-width: none; }
+  .footer-brand .op-lockup { height: 72px; }
+}
+
+@media (max-width: 380px) {
+  .labs-card { gap: 10px; padding-right: 12px; }
+  .labs-name { font-size: 15px; }
+  .labs-join > span { display: none; }          /* the arrow alone is enough on the narrowest screens */
+}
+
+/* ═══════════ Readable colours (WCAG AA) ═══════════ */
+h1 .accent, .step-num, .lang-check, .nav-link:hover { color: var(--accent-text); }
+.btn-primary, .nav-cta, .track-btn { color: var(--on-accent, #fff); }
+.track-btn svg { stroke: currentColor; }
+.labs-join, .footer-suggest:hover { color: var(--f1-red-text); }
+.auto-err, .quick-err, .err-msg { color: var(--err); }
+.board-row.active .bstat { color: var(--text); }
+.qr-btn.main { color: var(--on-c, #fff); }
+
+/* a button that cannot be used yet (e.g. "Choose an amount") is still easy to read */
+.pay-btn:disabled, .track-btn:disabled { background: var(--bg3); color: var(--text2); opacity: 1; cursor: not-allowed; }
+.pay-btn:disabled::before { display: none; }

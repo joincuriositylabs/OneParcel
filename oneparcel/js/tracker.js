@@ -67,7 +67,7 @@ function selectCourier(c, preserveInput = false) {
   setGlow(cfg.glow);
   root.style.setProperty('--tag-bg',             cfg.tagBg);
   root.style.setProperty('--tag-border',         cfg.tagBorder);
-  root.style.setProperty('--tag-color',          cfg.tagColor);
+  setAccentVars(root, cfg);
   root.style.setProperty('--btn-active-border',  cfg.btnActiveBorder);
   root.style.setProperty('--btn-active-bg',      cfg.btnActiveBg);
   root.style.setProperty('--input-focus-border', cfg.inputFocusBorder);
@@ -138,7 +138,7 @@ function trackBulk() {
   if (!lines.length) return;
   lines.forEach(awb => {
     saveRecent(activeCourier, awb);
-    window.open(couriers[activeCourier].url(awb), '_blank');
+    window.open(couriers[activeCourier].url(awb), '_blank', 'noopener,noreferrer');
   });
   document.getElementById('bulkInput').value = '';
 }
@@ -181,14 +181,14 @@ function shareTracking() {
     const copied = document.getElementById('shareCopied');
     copied.style.display = 'inline';
     setTimeout(() => { copied.style.display = 'none'; }, 2500);
-  } catch { window.open(url, '_blank'); }
+  } catch { window.open(url, '_blank', 'noopener,noreferrer'); }
 }
 
 // ── TRACK ──
 function track() {
   // these couriers have no number box: the button just opens their website
   if (hasCourier && couriers[activeCourier].redirectOnly) {
-    window.open(couriers[activeCourier].url(), '_blank');
+    window.open(couriers[activeCourier].url(), '_blank', 'noopener,noreferrer');
     return;
   }
   const val = input.value.trim();
@@ -200,7 +200,7 @@ function track() {
   err.textContent = '';
   if (typeof Detect !== 'undefined') Detect.learn(val, activeCourier);
   saveRecent(activeCourier, val);
-  window.open(couriers[activeCourier].url(val), '_blank');
+  window.open(couriers[activeCourier].url(val), '_blank', 'noopener,noreferrer');
 }
 
 // ── INIT ──
@@ -216,7 +216,9 @@ function initEmpty() {
   setGlow('rgba(100,100,120,0.06)');
   root.style.setProperty('--tag-bg',             'rgba(100,100,120,0.08)');
   root.style.setProperty('--tag-border',         'rgba(100,100,120,0.2)');
-  root.style.setProperty('--tag-color',          '#8a8a94');
+  root.style.setProperty('--accent-text-d', '#a2a2ae');
+  root.style.setProperty('--accent-text-l', '#55555f');
+  root.style.setProperty('--on-accent', '#ffffff');
   root.style.setProperty('--btn-active-border',  'rgba(100,100,120,0.3)');
   root.style.setProperty('--btn-active-bg',      'rgba(100,100,120,0.06)');
   root.style.setProperty('--input-focus-border', 'rgba(100,100,120,0.4)');

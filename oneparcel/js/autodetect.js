@@ -58,7 +58,7 @@
     if (tr && last) {
       Detect.learn(last.number, tr.dataset.track);
       saveRecent(tr.dataset.track, last.number);
-      window.open(couriers[tr.dataset.track].url(last.number), '_blank');
+      window.open(couriers[tr.dataset.track].url(last.number), '_blank', 'noopener,noreferrer');
     } else if (use && last) {
       Detect.learn(last.number, use.dataset.use);
       selectCourier(use.dataset.use);                // fills the tracker below with this courier and number

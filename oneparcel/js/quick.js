@@ -14,7 +14,7 @@
   function open(id, number) {
     Detect.learn(number, id);
     if (couriers[id].redirectOnly) { location.href = 'track?courier=' + id; return; }
-    window.open(couriers[id].url(number), '_blank', 'noopener');
+    window.open(couriers[id].url(number), '_blank', 'noopener,noreferrer');
   }
 
   function render() {
@@ -25,7 +25,7 @@
       const action = c.redirectOnly
         ? `<a class="qr-btn" href="track?courier=${r.id}">${esc(t('autoUse'))}</a>`
         : `<button type="button" class="qr-btn main" data-track="${r.id}">${esc(t('autoTrack'))}</button>`;
-      return `<div class="qr-row${best ? ' best' : ''}" style="--c:${c.hex}">` +
+      return `<div class="qr-row${best ? ' best' : ''}" style="--c:${c.hex};--on-c:${textOn(c.hex)}">` +
         `<span class="qr-name"><i></i>${esc(c.name)}${best ? `<em>${esc(t('autoBest'))}</em>` : ''}</span>${action}</div>`;
     }).join('');
     out.innerHTML = `<div class="qr-num">${esc(last.number)}</div>` +

@@ -290,3 +290,6 @@
 }
 .app-tile:active { transform: scale(0.97); border-color: var(--app); }
 .app-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--app); flex-shrink: 0; }
+
+.support-legal { margin: 0.6rem 0 0; font-size: 13px; line-height: 1.55; color: var(--text2); }
+.support-legal a { color: var(--accent-text, var(--f1-red-text)); text-underline-offset: 3px; }

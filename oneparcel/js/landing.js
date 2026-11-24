@@ -31,18 +31,12 @@
   let activeGlow = 0;
 
   // dark text on light colours (DHL yellow, Amazon orange), white text on the rest
-  function textOn(hex) {
-    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
-    return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) > 0.3 ? '#111' : '#fff';
-  }
 
   function setColours(cfg, first) {
     root.style.setProperty('--accent-color', cfg.hex);
-    root.style.setProperty('--on-accent',    textOn(cfg.hex));
+    setAccentVars(root, cfg);
     root.style.setProperty('--tag-bg',       cfg.tagBg);
     root.style.setProperty('--tag-border',   cfg.tagBorder);
-    root.style.setProperty('--tag-color',    cfg.tagColor);
     if (first) {
       glows[0].style.setProperty('--c', cfg.glow);
     } else {
@@ -123,6 +117,7 @@
 
   show(couriers[keys[0]], false);
   setInterval(() => {
+    if (window.opMotionPaused && window.opMotionPaused()) return;     // "Pause animations" also stops the changing word
     if (document.hidden) return;
     i = (i + 1) % keys.length;
     show(couriers[keys[i]], true);

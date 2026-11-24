@@ -1,0 +1,283 @@
+"""Builds privacy.html, terms.html, cookies.html and refunds.html.
+
+The pages reuse the header, footer and scripts of suggest.html, so they always match the rest of the site.
+All wording lives in this file. When something changes (a new tool, a new data field, a new contact method),
+edit the text here, bump UPDATED, and run:  python3 tools/make-legal.py
+
+IMPORTANT: these pages describe what the site does TODAY. Keep them true: if the site starts collecting
+something new, change the text first. See LEGAL-NOTES.md for the open points a lawyer should review.
+"""
+import os
+import re
+
+E = 'utf8'
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+os.chdir(ROOT)
+
+UPDATED = '16 November 2026'
+LABS = '<a href="https://joincuriositylabs.vercel.app" target="_blank" rel="noopener noreferrer">CuriosityLabs</a>'
+FORM = '<a href="suggest">Suggestions form</a>'
+
+BIZ = f'''<dl class="biz">
+  <dt>Service</dt><dd>OneParcel, a free tool that opens the official tracking pages of couriers</dd>
+  <dt>Operator</dt><dd>Tausique, powered by {LABS}</dd>
+  <dt>Contact</dt><dd>Through the {FORM}. Start your message with the word &ldquo;Privacy&rdquo;, &ldquo;Legal&rdquo;, &ldquo;Refund&rdquo; or &ldquo;Grievance&rdquo; so it is sorted correctly.</dd>
+  <dt>Grievance contact</dt><dd>Tausique, through the same form. We aim to acknowledge within 3 working days and to resolve within 30 days.</dd>
+</dl>'''
+
+
+def table(head, rows, label='Table'):
+    th = ''.join(f'<th scope="col">{h}</th>' for h in head)
+    body = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
+    return f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label} (scrolls sideways on small screens)"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+# ════════════════════════════════════════════ PRIVACY ════════════════════════════════════════════
+STORAGE_ROWS = [
+    ('<code>oneparcel_lang</code>', 'Your chosen language', 'Until you clear your browser data'),
+    ('<code>oneparcel_theme</code>', 'Dark or light theme', 'Until you clear your browser data'),
+    ('<code>op_motion</code>', 'Whether you paused animations', 'Until you clear your browser data'),
+    ('<code>op_consent</code>', 'Your answer about visit statistics (yes or no) and the time you gave it', 'Until you clear your browser data or change your answer'),
+    ('<code>courier_tracker_recent</code>', 'Your last five tracking numbers with the courier and the time (the &ldquo;recent shipments&rdquo; list)', 'Until you remove them or clear your browser data'),
+    ('<code>courier_tracker_pinned</code>', 'Numbers you pinned (up to five)', 'Until you unpin them or clear your browser data'),
+    ('<code>courier_tracker_labels</code>', 'Names you gave to numbers', 'Until you remove them or clear your browser data'),
+    ('<code>op_learn</code>', 'Number &ldquo;shapes&rdquo; (length and first two digits, never the whole number) with the courier you chose, so Auto Detection ranks the likely courier first', 'Until you clear your browser data'),
+    ('<code>pwa_dismissed</code>', 'That you closed an install prompt', 'Until you clear your browser data'),
+]
+
+PRIVACY = dict(
+    title='Privacy Policy',
+    desc='How OneParcel handles your data: what it collects, why, who it is shared with, how long it is kept, and your rights.',
+    sector=('01', 'Privacy'),
+    lead='OneParcel is built to know as little about you as possible. This page explains exactly what happens to your data, in plain language.',
+    sections=[
+        ('summary', 'The short version', f'''
+<ul>
+  <li><strong>No accounts, no ads, no cookies.</strong> You never have to give us your name or email to use OneParcel.</li>
+  <li><strong>Your tracking numbers stay on your device.</strong> OneParcel works out the courier in your browser. We do not receive, see or store your tracking numbers.</li>
+  <li><strong>When you press Track, you leave OneParcel.</strong> The courier&rsquo;s own website opens and receives the number. Its privacy policy applies there.</li>
+  <li><strong>Visit statistics are off unless you allow them.</strong> You are asked once and can change your mind at any time with &ldquo;Privacy settings&rdquo; in the footer.</li>
+  <li><strong>If you write to us,</strong> the message you send (and the name and email, if you give them) reaches us through a form service called Web3Forms.</li>
+</ul>'''),
+        ('who', 'Who we are', f'''
+<p>OneParcel is created by Tausique and powered by {LABS}. In this policy &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;OneParcel&rdquo; mean the operator of this website. We decide why and how the personal data described below is used (in data-protection terms, we are the &ldquo;data controller&rdquo; or &ldquo;data fiduciary&rdquo;).</p>
+{BIZ}'''),
+        ('data', 'What data is involved', f'''
+<h3 id="tracking">Tracking numbers, links and SMS text you type, paste or scan</h3>
+<p>When you type, paste or scan a tracking number, a tracking link or the text of an SMS, code running in <em>your browser</em> reads it to work out which courier it belongs to. This text is not sent to OneParcel or to any server of ours. When you press a Track button, your browser opens the courier&rsquo;s own website and puts the number into that website&rsquo;s address. From then on the courier&rsquo;s website, not OneParcel, receives the number, your IP address and other technical data. Courier websites are run by other companies and have their own privacy policies and cookies.</p>
+<h3 id="device">Information saved on your device</h3>
+<p>To remember your choices, OneParcel saves small items in your browser&rsquo;s local storage. They stay on your device and are not sent to us. They are listed in full, with their purpose, in our <a href="cookies">Cookie policy</a>.</p>
+<h3 id="camera">Camera (barcode scanner)</h3>
+<p>If you tap the scan button, your browser asks for permission to use your camera. The camera picture is analysed on your device to find a barcode or QR code. It is not recorded, saved or uploaded. If your browser has no built-in barcode reader, the page loads a small QR-reading script that is hosted on this website (jsQR). You can refuse the permission and type the number instead.</p>
+<h3 id="form">Suggestions form</h3>
+<p>If you use the <a href="suggest">Suggestions form</a>, we receive: the type of message you chose, your message, your name and email <em>only if you choose to give them</em>, and a record that you ticked the consent box. When you press Send, your browser sends the form to <strong>Web3Forms</strong> (web3forms.com), a service that delivers form messages to our email inbox. Web3Forms may process technical data such as your IP address to deliver the message and to prevent spam; see the <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms privacy policy</a>. We use what you send only to read and answer your message and to improve OneParcel. Please do not put passwords, payment details or other sensitive information in the form.</p>
+<h3 id="analytics">Visit statistics (only if you allow them)</h3>
+<p>If you press &ldquo;Allow analytics&rdquo;, the site loads <strong>Vercel Web Analytics</strong>, which counts visits. It records things like the page that was opened, the page you came from, your approximate country, and your device type, browser and operating system. Vercel describes this analytics as cookie-free and not tracking you across other websites. Tracking numbers are never part of it, because no page address on OneParcel ever contains one. If you press &ldquo;No thanks&rdquo;, or your browser sends a &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal, analytics is never loaded.</p>
+<h3 id="hosting">Hosting</h3>
+<p>OneParcel is hosted by <strong>Vercel Inc.</strong> Like any web host, Vercel&rsquo;s servers receive your IP address and the details of your request when your browser loads a page, and keep standard server logs for security and to keep the site running. See the <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel privacy policy</a>.</p>
+<h3 id="payments">Voluntary support payments</h3>
+<p>If you support OneParcel with a UPI payment, the payment is handled by your UPI app and your bank, not by this website. OneParcel never sees your bank or card details. The receiving bank account shows us the details of the payment: your name or UPI ID, the amount, the date and the reference number. We keep these only as needed for our accounts, for tax law, and to answer questions about a payment (see the <a href="refunds">Refund policy</a>).</p>
+<h3 id="fonts">Fonts and scripts</h3>
+<p>The fonts and scripts used by the site are hosted on the OneParcel website itself. Your browser does not contact Google or any other font or script provider to show the pages.</p>'''),
+        ('basis', 'Why we use data, and our legal basis', table(
+            ['What', 'Why', 'Legal basis'], label='Legal bases', rows=
+            [
+                ('Server logs at our host (IP address, request details)', 'To deliver the pages, keep the site secure and fix faults', 'Legitimate interests (UK and EU GDPR, Article 6(1)(f))'),
+                ('Items saved on your device (language, theme, recent numbers and so on)', 'To provide features you ask for and remember your choices', 'Needed to provide the feature you asked for; stays on your device'),
+                ('Visit statistics', 'To see which pages are used and improve the site', 'Your consent (Article 6(1)(a)). You can say no and withdraw at any time'),
+                ('Suggestions form (message, optional name and email)', 'To read and answer you and improve OneParcel', 'Your consent (the tick box). You can withdraw it at any time'),
+                ('Payment records', 'Accounts, tax and answering payment questions', 'Legal obligation and legitimate interests'),
+            ]) + '''
+<p>Under India&rsquo;s Digital Personal Data Protection Act, 2023, we process personal data only with your consent, or where you voluntarily give it to us for a stated purpose. You may withdraw consent at any time; withdrawing does not affect what was done before.</p>'''),
+        ('sharing', 'Who we share data with', f'''
+<p>We do <strong>not</strong> sell personal data, do not use it for advertising, and do not build profiles of visitors. Data reaches only these parties, and only for the reasons above:</p>
+<ul>
+  <li><strong>Vercel Inc.</strong>: hosting, and visit statistics if you allow them.</li>
+  <li><strong>Web3Forms</strong>: delivering messages you send through the Suggestions form.</li>
+  <li><strong>Our email provider</strong>: stores the messages that arrive in our inbox.</li>
+  <li><strong>Your UPI app and bank</strong>: if you make a support payment.</li>
+  <li><strong>The courier</strong> whose website you choose to open: it receives the tracking number once you press Track.</li>
+  <li><strong>Authorities</strong>, if the law requires us to share data.</li>
+</ul>'''),
+        ('transfers', 'Transfers to other countries', '''
+<p>Vercel, Web3Forms and our email provider may process data in countries other than your own, including the United States and India. Where the law requires it, these providers rely on recognised safeguards such as standard contractual clauses or equivalent mechanisms. Because OneParcel does not receive your tracking numbers, the data that can travel is limited to what is described above.</p>'''),
+        ('retention', 'How long we keep data', table(
+            ['Data', 'How long'], label='Retention periods', rows=
+            [
+                ('Items on your device', 'Until you clear them or clear your browser data'),
+                ('Messages sent through the Suggestions form', 'Only as long as needed to answer and act on them. We aim to delete them within 12 months'),
+                ('Payment records', 'As long as accounting and tax law require'),
+                ('Visit statistics', 'Held by Vercel under its own retention settings; we use the totals only'),
+                ('Server logs', 'Held by Vercel under its own retention settings'),
+            ])),
+        ('rights', 'Your rights', '''
+<p>Depending on where you live, you can ask us to: tell you what personal data we hold about you; correct it; delete it; restrict or stop our use of it; give you a copy in a usable format; and withdraw a consent you gave. If you are in the EU or UK you also have the right to object to processing based on legitimate interests. Under India&rsquo;s DPDP Act you also have the right to grievance redressal and to nominate another person to exercise your rights if you die or cannot act.</p>
+<p>Because we hold very little, the main places your data lives are your own browser (you can clear it) and the messages you sent us. To use any right, contact us as described in &ldquo;Contact and grievances&rdquo; below. We may need to confirm it is really you, for example by replying to the email address you used. We will not charge a fee for a reasonable request.</p>
+<p><strong>California and other US states:</strong> we do not sell or share personal information for advertising.</p>'''),
+        ('children', 'Children', '''
+<p>OneParcel is not directed at children. We do not knowingly collect personal data from anyone under 18 without a parent or guardian&rsquo;s consent. If you think a child has sent us personal data, contact us and we will delete it.</p>'''),
+        ('security', 'Security', '''
+<p>The site is served over HTTPS. We reduce risk mainly by collecting almost nothing. No system is perfectly secure, so please do not send us sensitive information.</p>'''),
+        ('changes', 'Changes to this policy', f'''
+<p>If our practices change we will update this page and the date at the top (currently {UPDATED}). If a change affects how we use your data in a significant way, we will also show a notice on the site.</p>'''),
+        ('complaints', 'Complaints', '''
+<p>Please contact us first so we can try to put things right. You can also complain to a data-protection authority: if you are in the EU or UK, your local authority (for example the ICO in the UK); in India, the Data Protection Board of India once it is operating.</p>'''),
+        ('contact', 'Contact and grievances', f'''
+<p>For any privacy question, request or complaint, use the {FORM} and start your message with &ldquo;Privacy&rdquo; or &ldquo;Grievance&rdquo;.</p>
+{BIZ}'''),
+    ])
+
+# ════════════════════════════════════════════ COOKIES ════════════════════════════════════════════
+COOKIES = dict(
+    title='Cookie Policy',
+    desc='OneParcel sets no cookies. This page lists the items it saves in your browser and how visit statistics work.',
+    sector=('01', 'Cookies'),
+    lead='OneParcel does not set any cookies. This page explains what it saves in your browser instead, and how you stay in control.',
+    sections=[
+        ('what', 'What cookies are', '''
+<p>Cookies are small text files that websites place on your device. Related technologies, such as the browser&rsquo;s &ldquo;local storage&rdquo;, also let a website save information on your device. Rules such as the EU&rsquo;s ePrivacy Directive and the UK&rsquo;s PECR cover both.</p>'''),
+        ('ours', 'Cookies on OneParcel', '''
+<p><strong>None.</strong> OneParcel does not set cookies of its own, and it does not load advertising or social-media trackers. Fonts and scripts come from this website itself, so no outside provider is contacted to display the pages.</p>
+<p>Our hosting provider, Vercel, may in some cases set a strictly necessary technical cookie (for example to keep you on the same version of the site while it is being updated). If it does, it is used only to deliver the site and holds no personal details about you.</p>'''),
+        ('storage', 'What we save in your browser instead', '<p>These items are saved in your browser&rsquo;s local storage. They stay on your device, are never sent to us, and are used only to provide the features you ask for (language, theme, recent shipments, remembering your choices). We treat them as <em>strictly necessary / functional</em> items.</p>' + table(['Name', 'What it holds', 'How long'], STORAGE_ROWS, 'Items saved in your browser')),
+        ('analytics', 'Visit statistics', '''
+<p>OneParcel can use <strong>Vercel Web Analytics</strong> to count visits. It is <strong>off by default</strong>. It is loaded only if you press &ldquo;Allow analytics&rdquo;. It is cookie-free. If you press &ldquo;No thanks&rdquo;, or your browser sends a &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal, it is never loaded. More detail is in the <a href="privacy#analytics">Privacy policy</a>.</p>'''),
+        ('choices', 'Your choices', '''
+<ul>
+  <li>Change your answer at any time with <strong>Privacy settings</strong> in the footer of every page.</li>
+  <li>Remove everything OneParcel saved by clearing your browser&rsquo;s site data for this website. The next visit will ask the analytics question again.</li>
+  <li>Set your browser to send &ldquo;Global Privacy Control&rdquo; or &ldquo;Do Not Track&rdquo;. We treat either as &ldquo;no&rdquo;.</li>
+</ul>'''),
+        ('others', 'Other websites', '''
+<p>When you press a Track button, the courier&rsquo;s website opens. Those websites are run by other companies and may set their own cookies. Please read their cookie policies.</p>'''),
+        ('changes', 'Changes', f'''
+<p>If we start using a new cookie or tool, we will update this page and ask for your permission where the law requires it. This page was last updated on {UPDATED}.</p>'''),
+        ('contact', 'Contact', f'''
+<p>Questions? Use the {FORM} and start your message with &ldquo;Privacy&rdquo;.</p>
+{BIZ}'''),
+    ])
+
+# ════════════════════════════════════════════ TERMS ════════════════════════════════════════════
+TERMS = dict(
+    title='Terms and Conditions',
+    desc='The rules for using OneParcel: what it is, what it is not, acceptable use, support payments, liability and governing law.',
+    sector=('01', 'Terms'),
+    lead='These terms are the rules for using OneParcel. Please read them. If you do not agree, please do not use the site.',
+    sections=[
+        ('who', 'Who runs OneParcel', f'''
+<p>OneParcel is created by Tausique and powered by {LABS}. By using the site you agree to these terms and to our <a href="privacy">Privacy policy</a> and <a href="cookies">Cookie policy</a>.</p>
+{BIZ}'''),
+        ('what', 'What OneParcel is', '''
+<p>OneParcel is a free tool that helps you find the official tracking page of a courier and opens it for you. It can suggest which courier a tracking number belongs to.</p>
+<p><strong>OneParcel is not a courier, a carrier or a delivery service.</strong> We do not collect, move or deliver parcels, and we do not hold, store or change tracking information. The status of your shipment is shown by the courier on the courier&rsquo;s own website. For questions about a delivery, contact the courier or the seller.</p>'''),
+        ('use', 'Using the site', '''
+<p>You may use OneParcel for your own lawful purposes. You agree not to:</p>
+<ul>
+  <li>use it to break the law or other people&rsquo;s rights;</li>
+  <li>try to disrupt, overload, probe or break into the site or its hosting, or use automated tools to copy it in bulk;</li>
+  <li>use the site, its name or its logo in a way that suggests we are connected with, or endorse, you or any courier;</li>
+  <li>send us harmful, unlawful or abusive messages.</li>
+</ul>
+<p>Some features (such as tracking many numbers at once) open several browser tabs. Please use them responsibly and respect the courier websites you are sent to.</p>'''),
+        ('accuracy', 'No guarantees about accuracy or availability', '''
+<p>OneParcel is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;. Auto Detection works from number formats, links and text, and it can be wrong: always check that the courier shown is the right one. Courier websites can change, be unavailable, or ask you to do extra steps (for example a CAPTCHA). We do not promise that the site will always work, be free of errors, or that links will always lead where you expect.</p>'''),
+        ('third', 'Other websites and trademarks', '''
+<p>OneParcel links to websites run by couriers and others. We do not control them and are not responsible for them. Courier names and brands belong to their owners and are used only to say which courier a link opens. OneParcel is <strong>not affiliated with, endorsed by or sponsored by</strong> any courier.</p>'''),
+        ('content', 'What you send us', '''
+<p>If you send a suggestion, you keep ownership of it. You allow us to use your ideas and feedback to improve OneParcel without payment or credit, because that is the purpose of the form. Please do not send anything you do not have the right to share.</p>'''),
+        ('support', 'Voluntary support', f'''
+<p>OneParcel is free. The Support page lets you give money to help cover costs such as a domain and hosting. Support is <strong>entirely voluntary</strong>. It is a gift, not a purchase: it buys no product or service and unlocks nothing. It is not a charitable donation and it is not tax-deductible. Please read the <a href="refunds">Refund policy</a>.</p>'''),
+        ('ip', 'Ownership', '''
+<p>The OneParcel name, logo, design and code belong to the operator, except for third-party materials that keep their own licences: the fonts (SIL Open Font License) and the jsQR scanner script (Apache License 2.0). You may use the site, but may not copy its logo or design to imply a connection with us.</p>'''),
+        ('liability', 'Limits on our liability', '''
+<p>To the fullest extent the law allows, we are not liable for indirect or consequential loss, lost profits, or losses from a late, lost or damaged parcel, from information shown by a courier, or from anything you do on another website. For any direct loss that is our fault, our total liability is limited to the amount you paid us in the 12 months before the claim (which for most people is nothing).</p>
+<p><strong>Nothing in these terms limits liability that cannot be limited by law</strong>, such as liability for fraud or for death or personal injury caused by negligence, and nothing removes the rights you have as a consumer under the law where you live.</p>'''),
+        ('changes', 'Changes, suspension and ending', f'''
+<p>We may change the site or these terms, and may suspend or stop the site at any time. If we change these terms, we will update the date above (currently {UPDATED}). Using the site after a change means you accept the new terms.</p>'''),
+        ('law', 'Governing law', '''
+<p>These terms are governed by the laws of India, and the courts of India can hear disputes about them, without affecting any rights you may have under the mandatory consumer laws of the place where you live. If any part of these terms is found to be unenforceable, the rest still applies.</p>'''),
+        ('contact', 'Contact', f'''
+<p>Questions about these terms? Use the {FORM} and start your message with &ldquo;Legal&rdquo;.</p>
+{BIZ}'''),
+    ])
+
+# ════════════════════════════════════════════ REFUNDS ════════════════════════════════════════════
+REFUNDS = dict(
+    title='Refund Policy',
+    desc='OneParcel sells nothing. This page explains how voluntary support payments work and when we will return one.',
+    sector=('01', 'Refunds'),
+    lead='OneParcel is free, so there is nothing to buy and nothing to refund for using it. This page covers the voluntary support payments that some people choose to make.',
+    sections=[
+        ('nothing', 'OneParcel does not sell anything', '''
+<p>Tracking, Auto Detection, the scanner and every other feature are free. There are no subscriptions, no paid plans and no hidden charges.</p>'''),
+        ('support', 'Voluntary support payments', '''
+<p>On the Support page you can choose to send money by UPI to help with costs such as a domain and hosting. These payments are gifts. They do not buy a product or service, so they are <strong>generally not refundable</strong>.</p>'''),
+        ('when', 'When we will return a payment', '''
+<p>We will refund a support payment if:</p>
+<ul>
+  <li>you paid <strong>by mistake</strong> (for example the wrong amount, or the same payment twice); or</li>
+  <li>you did not make the payment yourself and tell us promptly (please also contact your bank or UPI app straight away).</li>
+</ul>
+<p>Please tell us as soon as you notice, ideally within 7 days. After that we will still look at your request, but it may be harder to trace the payment.</p>'''),
+        ('how', 'How to ask', f'''
+<p>Use the {FORM}, choose &ldquo;Something else&rdquo;, and start your message with the word &ldquo;Refund&rdquo;. Please include:</p>
+<ul>
+  <li>the amount and the date and time of the payment;</li>
+  <li>the UPI transaction / reference number shown in your app;</li>
+  <li>your name and UPI ID as shown on the payment, and a way to reach you (your email, if you want a reply by email).</li>
+</ul>
+<p>Do not send your PIN, passwords or card details. We will never ask for them.</p>'''),
+        ('time', 'What happens next', '''
+<p>We aim to reply within 7 days. If a refund is approved, we aim to send it within 7 working days, by UPI to the account the payment came from wherever possible. Your bank may take extra time to show it.</p>'''),
+        ('failed', 'Payment failed, pending or stuck', '''
+<p>If money left your account but the payment did not complete, it is normally returned automatically by your bank. If it is not, contact your bank or UPI app and give them the transaction reference. Please do not pay again until it is sorted out. Because these payments are made through your bank, we cannot reverse a failed payment ourselves.</p>'''),
+        ('rights', 'Your legal rights', '''
+<p>This policy does not limit any rights you have under the law where you live.</p>'''),
+        ('contact', 'Contact', f'''
+<p>Questions about a payment? Use the {FORM} and start your message with &ldquo;Refund&rdquo;.</p>
+{BIZ}'''),
+    ])
+
+PAGES = {'privacy': PRIVACY, 'cookies': COOKIES, 'terms': TERMS, 'refunds': REFUNDS}
+
+
+def build(slug, page, skeleton_head, skeleton_tail):
+    secs = page['sections']
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in secs)
+    body = ''.join(f'<h2 id="{i}">{t}</h2>{b}' for i, t, b in secs)
+    n, name = page['sector']
+    main = f'''<main id="main" tabindex="-1" class="support legal" lang="en">
+  <header class="support-head">
+    <div class="sector sector-page"><span class="sector-num"><span lang="en">Sector</span> {n}</span><span class="sector-name">{name}</span></div>
+    <h1>{page['title']}</h1>
+    <p class="support-lead">{page['lead']}</p>
+    <p class="legal-meta">Last updated: {UPDATED}</p>
+  </header>
+  <p class="legal-note" lang="en" data-i18n="legalEnglishOnly">These legal pages are available in English only.</p>
+  <div class="legal-toc" role="navigation" aria-label="On this page"><p>On this page</p><ol>{toc}</ol></div>
+  <section class="legal-card" aria-label="{page['title']}">
+    {body}
+  </section>
+  <a class="support-back" href="./" data-i18n="supBack">Back to tracking</a>
+</main>'''
+    head = skeleton_head.replace('<title>Suggestions · OneParcel</title>', f'<title>{page["title"]} · OneParcel</title>')
+    head = re.sub(r'<meta name="description"[^>]*>\s*', '', head)
+    head = head.replace('</title>', f'</title>\n<meta name="description" content="{page["desc"]}"/>', 1)
+    return head + main + skeleton_tail
+
+
+def main():
+    s = open('suggest.html', encoding=E).read()
+    a = s.index('<main')
+    b = s.index('</main>') + len('</main>')
+    head, tail = s[:a], s[b:]
+    # these pages do not need the form's styles or script
+    head = head.replace('<link rel="stylesheet" href="css/suggest.css"/>\n', '').replace('<link rel="stylesheet" href="css/suggest.css"/>', '')
+    tail = tail.replace('<script src="js/suggest.js"></script>\n', '').replace('<script src="js/suggest.js"></script>', '')
+    for slug, page in PAGES.items():
+        html = build(slug, page, head, tail)
+        open(f'{slug}.html', 'w', encoding=E).write(html)
+        print(slug + '.html', len(html), 'bytes,', len(page['sections']), 'sections')
+
+
+main()

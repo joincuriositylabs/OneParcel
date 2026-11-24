@@ -32,7 +32,7 @@ files = {
 }
 for p, s in files.items(): open(p, 'w', encoding=E).write(s)
 
-ICON_VERSION = '3'      # bump this when the icon changes so Safari fetches it again
+ICON_VERSION = '4'      # bump this when the icon changes so Safari fetches it again
 ICON_LINKS = (f'<link rel="icon" type="image/png" sizes="32x32" href="favicon/op-32.png?v={ICON_VERSION}"/>\n'
               f'<link rel="icon" type="image/png" sizes="16x16" href="favicon/op-16.png?v={ICON_VERSION}"/>\n'
               f'<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v={ICON_VERSION}"/>\n'
@@ -44,7 +44,7 @@ ICON_LINKS = (f'<link rel="icon" type="image/png" sizes="32x32" href="favicon/op
 RED = 'var(--f1-red, #e10600)'
 foot = (f'<svg class="op-lockup" viewBox="{LOCK_VB}" role="img" aria-label="OneParcel">' + INNER % RED +
         f'<path transform="translate(25 164) scale({SCALE})" fill="currentColor" d="{D}"/></svg>')
-for p in ['index.html', 'track.html', 'support.html', 'suggest.html']:
+for p in ['index.html', 'track.html', 'support.html', 'suggest.html', 'privacy.html', 'terms.html', 'cookies.html', 'refunds.html']:
     h = open(p, encoding=E).read()
     # header: the lockup inside the logo link; footer: the same lockup, larger
     h = re.sub(r'(<a class="nav-logo"[^>]*>\s*)<svg.*?</svg>', lambda m: m.group(1) + foot.replace('class="op-lockup"', 'class="op-lockup nav-lockup"', 1), h, count=1, flags=re.S)
@@ -55,7 +55,7 @@ for p in ['index.html', 'track.html', 'support.html', 'suggest.html']:
 # favicon: the OP mark filling a dark square. Touch icon: the full lockup
 sc = 54 / 242
 inner = INNER % '#e10600'
-fav = (f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#0b0b0f"/>'
+fav = (f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0b0b0f"/>'
        f'<g transform="translate(5 {(64 - 101 * sc) / 2:.2f}) scale({sc:.4f}) translate(-28.5 -8)">{inner}</g></svg>')
 open('favicon/favicon.svg', 'w', encoding=E).write(fav)
 touch = (f'<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" fill="#0b0b0f"/>'

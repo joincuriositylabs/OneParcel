@@ -98,7 +98,7 @@ function clearAllRecent() {
 
 // Tapping a saved shipment opens its tracking page. The entry form is left alone.
 function useRecent(courier, awb) {
-  window.open(couriers[courier].url(awb), '_blank');
+  window.open(couriers[courier].url(awb), '_blank', 'noopener,noreferrer');
 }
 
 // ── PIN ──

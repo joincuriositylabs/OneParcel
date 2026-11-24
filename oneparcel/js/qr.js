@@ -49,7 +49,7 @@ function startQRDetection(video) {
     }, 400);
   } else {
     const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+    script.src = 'js/vendor/jsQR.js';
     script.onload = () => {
       const canvas = document.createElement('canvas');
       const ctx    = canvas.getContext('2d');

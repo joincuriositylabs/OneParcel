@@ -223,3 +223,26 @@ const couriers = {
     cardBorder: 'rgba(109,74,255,0.4)',
   },
 };
+
+
+// ── Readable colours from a courier colour (WCAG AA: 4.5:1 for normal text) ──
+function _rgb(hex) { hex = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)); }
+function _lum(rgb) { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]); }
+function _contrast(a, b) { const l1 = _lum(a), l2 = _lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+function _hex(rgb) { return '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); }
+// text colour that is readable ON TOP OF the courier colour (e.g. on a yellow DHL button: dark, on blue BlueDart: white)
+function textOn(hex) { return _contrast(_rgb(hex), [255, 255, 255]) >= 4.5 ? '#ffffff' : '#111116'; }
+// the courier colour used AS TEXT on the page background, nudged lighter (dark theme) or darker (light theme) until it is readable
+function accentText(hex, onLight) {
+  const bg = onLight ? [240, 240, 243] : [18, 18, 26];
+  let rgb = _rgb(hex);
+  const target = onLight ? [0, 0, 0] : [255, 255, 255];
+  for (let i = 0; i < 60 && _contrast(rgb, bg) < 5.4; i++)   // 5.4 leaves room for the tinted backgrounds it sits on
+    rgb = rgb.map((v, k) => v + (target[k] - v) * 0.06);
+  return _hex(rgb);
+}
+function setAccentVars(root, cfg) {
+  root.style.setProperty('--on-accent', textOn(cfg.hex));
+  root.style.setProperty('--accent-text-d', accentText(cfg.hex, false));
+  root.style.setProperty('--accent-text-l', accentText(cfg.hex, true));
+}

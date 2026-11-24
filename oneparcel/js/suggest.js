@@ -22,6 +22,7 @@ const WEB3FORMS_KEY = '89d0e667-f50d-4d9f-8b62-46660c940128';
   function updateCount() { countEl.textContent = msgEl.value.length + ' / 2000'; }
 
   msgEl.addEventListener('input', () => { updateCount(); if (status && status.kind === 'err') clearStatus(); });
+  document.getElementById('sugConsent').addEventListener('change', () => { document.getElementById('sugConsent').removeAttribute('aria-invalid'); if (status && status.kind === 'err') clearStatus(); });
   emailEl.addEventListener('input', () => { if (status && status.kind === 'err') clearStatus(); });
   onLangChange(renderStatus);              // keep the message in the visitor's language
 
@@ -32,6 +33,10 @@ const WEB3FORMS_KEY = '89d0e667-f50d-4d9f-8b62-46660c940128';
     if (msgEl.value.trim().length < 5) { setStatus('err', 'sugShort'); msgEl.focus(); return; }
     const email = emailEl.value.trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus('err', 'sugBadEmail'); emailEl.focus(); return; }
+
+    const consentEl = document.getElementById('sugConsent');
+    if (!consentEl.checked) { consentEl.setAttribute('aria-invalid', 'true'); setStatus('err', 'sugConsentErr'); consentEl.focus(); return; }
+    consentEl.removeAttribute('aria-invalid');
 
     const formData = new FormData(form);
     formData.append('access_key', WEB3FORMS_KEY);

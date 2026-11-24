@@ -56,3 +56,10 @@
 .sug-status[hidden] { display: none; }
 .sug-status.ok  { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); }
 .sug-status.err { background: rgba(229, 72, 77, 0.12);  border-color: rgba(229, 72, 77, 0.5); }
+
+/* consent to send the message (required) */
+.sug-consent { display: flex; align-items: flex-start; gap: 12px; margin: 0.2rem 0 0.2rem; }
+.sug-consent input[type="checkbox"] { flex: 0 0 auto; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--f1-red); cursor: pointer; }
+.sug-consent input[aria-invalid="true"] { outline: 3px solid var(--err); outline-offset: 2px; }
+.sug-consent label { font-size: 14px; line-height: 1.55; color: var(--text2); cursor: pointer; }
+.sug-consent label a { color: var(--accent-text, var(--f1-red-text)); text-underline-offset: 3px; }
