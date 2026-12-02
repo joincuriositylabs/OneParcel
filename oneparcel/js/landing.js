@@ -23,7 +23,7 @@
   const word = document.getElementById('heroAccent');
   const glows = [...document.querySelectorAll('.glow-layer')];
   // Ordered by colour (blue, purple, red, orange, yellow, tan, green), so each change is a small step
-  const ORDER = ['bluedart', 'dtdc', 'fedex', 'valmo', 'picoxpress', 'delhivery', 'indiapost', 'aramex', 'xpressbees', 'amazon', 'dhl', 'ups', 'ekart', 'shadowfax', 'shiprocket'];
+  const ORDER = ['bluedart', 'dtdc', 'fedex', 'valmo', 'picoxpress', 'blitz', 'delhivery', 'indiapost', 'aramex', 'xpressbees', 'amazon', 'dhl', 'ups', 'ekart', 'shadowfax', 'shiprocket'];
   const keys = ORDER.filter(k => couriers[k]).concat(Object.keys(couriers).filter(k => !ORDER.includes(k)));
   const root = document.documentElement;
   let i = 0;

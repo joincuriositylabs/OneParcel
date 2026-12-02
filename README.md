@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="oneparcel/logo/oneparcel-logo.svg" alt="OneParcel" width="260"/>
+<img src="logo/oneparcel-logo.svg" alt="OneParcel" width="260"/>
 
 ### One page for every courier.
 
@@ -35,7 +35,7 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 ## Features
 
 **Tracking**
-- 15 couriers in one place, each with its own colour, number format and tracking link.
+- 16 couriers in one place, each with its own colour, number format and tracking link.
 - **Auto Detection 2.0:** works out the courier from a number, a pasted link or a pasted SMS, and shows the likely options when it is not sure. See [how it works](#auto-detection-20).
 - **Detect & track on the homepage:** paste a number, link or SMS in the hero. A clear match opens the courier's page straight away; otherwise you pick from the likely couriers.
 - **Bulk tracking:** paste many numbers, one per line, and open them all at once.
@@ -45,8 +45,6 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 - **Deep links:** `/track?courier=delhivery` opens the tracker with that courier already selected.
 - **Courier-specific help:** clear notes where a courier needs extra steps (a CAPTCHA on Xpressbees and DTDC, BlueDart's site being occasionally unavailable, couriers that must be tracked on their own site).
 
-**Support the project**
-- A Support page with UPI payment: app deep links on Android, a list of UPI apps on iPhone (GPay, PhonePe, Paytm, BHIM, CRED, other), and a QR code with a copy-able UPI ID everywhere else.
 - A **Suggestions** page: a form that sends ideas, courier requests and bug reports straight to the team via Web3Forms.
 
 **Experience**
@@ -72,6 +70,7 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 | UPS | Yes | |
 | Amazon Shipping | Yes | Amazon Transportation Services numbers |
 | Pico Xpress | Yes | |
+| Blitz | Yes | Link: `https://track.blitznow.in/NSD832654723` |
 | Shadowfax | Redirect only | Opens their site; copy the number there |
 | India Post | Redirect only | Opens their site; copy the number there |
 | Shiprocket | Yes | Optional: the same AWB can be tracked on the courier's own site |
@@ -107,7 +106,7 @@ node tests/detect.test.js
 |---|---|
 | **Front end** | Plain HTML, CSS and JavaScript. No framework, no bundler, no transpiler |
 | **Runtime dependencies** | None. Everything is hosted on this site, including the fonts and the [jsQR](https://github.com/cozmo/jsQR) fallback used by the scanner in browsers without a built-in `BarcodeDetector` (`js/vendor/`) |
-| **Hosting** | Vercel (static), clean URLs (`/track`, `/support`, `/suggest`) |
+| **Hosting** | Vercel (static), clean URLs (`/track`, `/suggest`) |
 | **Forms** | [Web3Forms](https://web3forms.com) |
 | **Analytics** | Vercel Web Analytics, loaded **only after the visitor allows it** (see [Privacy and data](#privacy-and-data)) |
 | **Fonts** | Syne, DM Sans, DM Mono and Noto Sans (Hindi, Bengali), self-hosted in `fonts/` (SIL Open Font License). No request goes to Google |
@@ -121,7 +120,6 @@ No build step means what you see in the repository is exactly what is deployed.
 oneparcel/
 ├── index.html            Landing page
 ├── track.html            Tracker: Auto Detection card, courier picker, tracker card
-├── support.html          Support page (UPI payments)
 ├── suggest.html          Suggestions form
 ├── css/
 │   ├── base.css          Design tokens, resets, page background
@@ -146,7 +144,6 @@ oneparcel/
 │   ├── tracker.js        Tracker logic, bulk tracking, share link
 │   ├── recent.js         Recent, pinned and labelled shipments
 │   ├── qr.js             Camera scanner
-│   ├── qrgen.js          QR code generator (UPI QR)
 │   ├── landing.js        Landing page: headline word, courier grid, timing board, ticker, counters
 │   ├── quick.js          Homepage "Detect & track" box
 │   ├── support.js        UPI payment flow
@@ -197,7 +194,6 @@ node tests/detect.test.js
 
 | What | Where | Notes |
 |---|---|---|
-| UPI ID and payee name | `js/support.js` (`UPI_ID`, `PAYEE`) | Used for the UPI links, QR code and copy button |
 | Suggestions inbox | `js/suggest.js` (`WEB3FORMS_KEY`) | A Web3Forms access key. It is public by design and can only send messages to its owner's inbox |
 | Analytics | `js/consent.js` | Vercel Web Analytics loads only after the visitor presses "Allow analytics". Remove the `consent.js` script tags to disable it completely |
 | Colours and tokens | `css/base.css`, `css/f1.css` | The racing theme overrides the base tokens |
@@ -219,7 +215,6 @@ Every push to the main branch then deploys automatically.
 
 1. **`js/couriers.js`**: add an entry (copy a similar courier). Set `name`, the i18n keys, the `url(v)` function that builds the tracking link, and the colour tokens. Use `redirectOnly: true` if the courier's site cannot take a number from the link.
 2. **`track.html`**: add a `courier-btn` button in the courier picker (`id="btn-<key>"`, `onclick="selectCourierAnimated('<key>')"`).
-3. **Footers**: add the courier's link to the footer list in `index.html`, `track.html`, `support.html` and `suggest.html`.
 4. **`js/landing.js`**: add the key to `ORDER` to place it in the landing grid and the changing headline. The timing board and ticker are built from `couriers.js` automatically.
 5. **`js/detect.js`**: teach Auto Detection about it: its website in `HOSTS`, its name in `NAMES`, and its number format in `RULES`.
 6. **`tests/detect.test.js`**: add a real number with its courier, then run the tests.
@@ -255,7 +250,6 @@ python3 tools/make-logo.py
 
 ## Privacy, legal and accessibility
 
-OneParcel is built to know as little as possible. The site publishes a [Privacy policy](privacy.html), [Terms](terms.html), [Cookie policy](cookies.html) and [Refund policy](refunds.html). They are generated by `tools/make-legal.py`: edit the wording there, never in the HTML, and keep it true to what the site really does. **Read [`LEGAL-NOTES.md`](LEGAL-NOTES.md) before launch:** it lists the assumptions and open points a lawyer should review. It is not legal advice.
 
 - **No accounts, no cookies, no ads.**
 - **Tracking numbers never reach OneParcel servers.** They are used in the browser to open the courier's own website.
@@ -282,7 +276,7 @@ If you add anything new that stores or sends data, update the policies in `tools
 
 ## Browser support
 
-Current versions of Chrome, Edge, Firefox and Safari (desktop, Android and iOS). The camera scanner needs HTTPS and camera permission. UPI payment links open apps installed on the phone, so they only work on a device that has a UPI app.
+Current versions of Chrome, Edge, Firefox and Safari (desktop, Android and iOS). The camera scanner needs HTTPS and camera permission.
 
 ## Contributing
 
@@ -304,7 +298,7 @@ Ground rules for code changes:
 
 - [ ] `node tests/detect.test.js` passes
 - [ ] No new third-party request, cookie or stored data (and the policies still match)
-- [ ] No console errors on any page, including `/privacy`, `/terms`, `/cookies`, `/refunds`
+- [ ] No console errors on any page, including `/privacy`, `/terms`, `/cookies`
 - [ ] New text exists in English, Hindi and Bengali
 - [ ] Looks right in dark and light themes on a phone-sized screen
 - [ ] `CHANGES.md` updated
@@ -324,7 +318,7 @@ See [`CHANGES.md`](CHANGES.md).
 
 ## Credits
 
-Created by **Tausique**. Powered by **[CuriosityLabs](https://joincuriositylabs.vercel.app)** (join us at joincuriositylabs.vercel.app).
+Powered by **[CuriosityLabs](https://joincuriositylabs.vercel.app)** (join us at joincuriositylabs.vercel.app).
 
 Fonts: Syne, DM Sans, DM Mono and Noto Sans (SIL Open Font License, self-hosted). Barcode fallback: jsQR (Apache-2.0). Full notices: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 

@@ -23,7 +23,6 @@
 | Suggestions form | Web3Forms, then your email inbox | Needs the ticked consent box. Sign or accept Web3Forms' data processing agreement (they publish one). Your access key is public by design. |
 | Page requests | Vercel (host) | Standard server logs (IP address). Accept Vercel's data processing addendum (in your Vercel account settings). |
 | Visit statistics | Vercel Web Analytics | Only after consent. Page addresses on OneParcel never contain a tracking number (the only parameter is `?courier=`). |
-| Support payments (UPI) | The visitor's UPI app and bank, then your bank account | You receive the payer's name/UPI ID, amount, date and reference. Keep these only as needed. |
 | Camera | Nobody (analysed on the device) | Permission is requested by the browser. |
 
 ## 3. Laws that may apply (flagged, not exhaustive)
@@ -48,7 +47,7 @@ The site is written for Indian visitors (rupees, UPI, Hindi and Bengali, Indian 
 * **Unsupported claims removed or softened (English, Hindi and Bengali):** "Always accurate, always up-to-date", "pulls tracking information directly from each courier's own system" (not true: it opens the courier's page), "no delays", "never lose your place", "will always be ad-free", "100% free and ad-free forever", "no middlemen", "Live shipment tracking", "Ads, ever". The site now says only what it does: it opens the official courier page, shows no ads today, and keeps tracking numbers in the browser.
 * **Still on the site and true only while they stay true:** "15 couriers" (counted automatically), "3 languages", **"4 team members" (you stated this; keep it accurate)**, "0 ads".
 * **Opinion in the Support text** was reduced to neutral wording (it used to call other tracking sites a "bloated, ad-filled mess").
-* **Business details:** the legal pages name the service, "Tausique, powered by CuriosityLabs", and a contact route (the Suggestions form, which reaches your inbox) with a grievance contact. **Missing and recommended: registered/legal entity name (or "sole proprietor"), a postal address, a public email address.** Add them in `tools/make-legal.py` (the `BIZ` block) and run it. Some laws and payment/app-store rules expect them.
+* **Business details:** the legal pages name the service, "CuriosityLabs", and a contact route (the Suggestions form, which reaches your inbox) with a grievance contact. **Missing and recommended: registered/legal entity name (or "sole proprietor"), a postal address, a public email address.** Add them in `tools/make-legal.py` (the `BIZ` block) and run it. Some laws and payment/app-store rules expect them.
 
 ## 5. Accessibility
 
@@ -64,7 +63,6 @@ Automated checks (axe-core, WCAG 2.0/2.1/2.2 A and AA rules plus best practices)
 * **Images:** the site contains no stock photos or copied images. The logo and icons were drawn for this project.
 * **Fonts:** Syne, DM Sans, DM Mono and Noto Sans, under the SIL Open Font License, which allows self-hosting. Licences are in `fonts/LICENSES.txt`.
 * **jsQR** (barcode fallback): Apache License 2.0; licence kept in `js/vendor/jsQR.LICENSE`.
-* **`js/qrgen.js` (UPI QR generator): origin unknown.** It came with the project, has no author or licence notice, and its structure resembles well-known open-source QR generators. The QR data tables themselves come from the QR standard. **Find out where it came from.** If it was copied from a library, add that library's licence notice, or replace it with a clearly licensed one (for example Nayuki's QR Code generator, MIT).
 * **Courier names:** used only to say which courier a link opens ("nominative use"), with no courier logos, and with a clear "not affiliated" statement in the footer and Terms. Do not add courier logos without permission.
 * **The racing look:** the design is inspired by motorsport graphics but uses no Formula 1 logo, name, font or marks. Keep it that way, and avoid the words "F1" or "Formula 1" on the site.
 * **Your own marks:** "OneParcel" and the OP logo are not registered. Search the trademark registry for conflicts before investing in the brand. The OP logo is an original design; if you ever worry about similarity to another mark, a trademark lawyer can check.
@@ -77,7 +75,6 @@ Automated checks (axe-core, WCAG 2.0/2.1/2.2 A and AA rules plus best practices)
 4. [ ] Accept the data processing terms of Vercel and Web3Forms, and check your email provider's.
 5. [ ] After deploying: confirm there are no cookies (see section 1) and that the analytics script does not load until "Allow analytics" is pressed.
 6. [ ] Talk to an accountant about tax on support payments, and to your bank about using a personal UPI ID for this.
-7. [ ] Find the source of `js/qrgen.js` (section 6).
 8. [ ] Plan Hindi and Bengali versions of the legal pages (needed under India's new law from May 2027).
 9. [ ] Test by hand with a screen reader.
 10. [ ] Have a lawyer read the four policies once.

@@ -28,7 +28,6 @@ The copyright notice and full licence text of each font are in [`fonts/LICENSES.
 
 ## Open point
 
-`js/qrgen.js` (the UPI QR-code generator) has no recorded origin or licence. See section 6 of [`LEGAL-NOTES.md`](LEGAL-NOTES.md).
 
 ## Trademarks
 

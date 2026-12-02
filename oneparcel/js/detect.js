@@ -24,6 +24,7 @@ const Detect = (function () {
     [/(^|\.)ups\.com$/, 'ups'],
     [/(^|\.)track\.amazon\.in$/, 'amazon'],
     [/(^|\.)picoxpress\.com$/, 'picoxpress'],
+    [/(^|\.)blitznow\.in$/, 'blitz'],
     [/(^|\.)shiprocket\.(co|in)$/, 'shiprocket'],
     [/(^|\.)shadowfax\.in$/, 'shadowfax'],
     [/(^|\.)indiapost\.gov\.in$/, 'indiapost'],
@@ -43,6 +44,7 @@ const Detect = (function () {
     [/\bups\b/i, 'ups'],
     [/amazon\s*(shipping|transport|logistics)|\bATS\b/i, 'amazon'],
     [/pico\s*xpress/i, 'picoxpress'],
+    [/blitz\s*now|\bblitz\b/i, 'blitz'],
     [/shadow\s*fax/i, 'shadowfax'],
     [/india\s*post|speed\s*post|indiapost/i, 'indiapost'],
     [/ship\s*rocket/i, 'shiprocket'],     // last: a real courier named in the same text wins
@@ -68,6 +70,7 @@ const Detect = (function () {
     { c: 'dtdc',       re: /^D\d{8,9}$/,                    s: 0.7,  why: 'D + digits (DTDC)' },
     { c: 'ekart',      re: /^(FMP[A-Z]|FMPP|FMPC|MYPP|MYPC|FM[A-Z]{2})\d{8,14}$/, s: 0.93, why: 'Ekart / Flipkart prefix' },
     { c: 'valmo',      re: /^VL[0-9A-Z]{8,14}$/,             s: 0.93, why: 'Valmo VL prefix' },
+    { c: 'blitz',      re: /^NSD\d{9}$/,                    s: 0.95, why: 'Blitz NSD + 9 digits' },
     { c: 'shadowfax',  re: /^SF\d{9,12}[A-Z]{2,4}$/,         s: 0.93, why: 'Shadowfax SF + digits + letters' },
     { c: 'shadowfax',  re: /^SF[0-9A-Z]{8,14}$/,             s: 0.6,  why: 'Shadowfax SF prefix' },
 

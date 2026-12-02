@@ -1,4 +1,4 @@
-"""Builds privacy.html, terms.html, cookies.html and refunds.html.
+"""Builds privacy.html, terms.html and cookies.html.
 
 The pages reuse the header, footer and scripts of suggest.html, so they always match the rest of the site.
 All wording lives in this file. When something changes (a new tool, a new data field, a new contact method),
@@ -20,9 +20,9 @@ FORM = '<a href="suggest">Suggestions form</a>'
 
 BIZ = f'''<dl class="biz">
   <dt>Service</dt><dd>OneParcel, a free tool that opens the official tracking pages of couriers</dd>
-  <dt>Operator</dt><dd>Tausique, powered by {LABS}</dd>
-  <dt>Contact</dt><dd>Through the {FORM}. Start your message with the word &ldquo;Privacy&rdquo;, &ldquo;Legal&rdquo;, &ldquo;Refund&rdquo; or &ldquo;Grievance&rdquo; so it is sorted correctly.</dd>
-  <dt>Grievance contact</dt><dd>Tausique, through the same form. We aim to acknowledge within 3 working days and to resolve within 30 days.</dd>
+  <dt>Operator</dt><dd>{LABS}</dd>
+  <dt>Contact</dt><dd>Through the {FORM}. Start your message with the word &ldquo;Privacy&rdquo;, &ldquo;Legal&rdquo; or &ldquo;Grievance&rdquo; so it is sorted correctly.</dd>
+  <dt>Grievance contact</dt><dd>CuriosityLabs, through the same form. We aim to acknowledge within 3 working days and to resolve within 30 days.</dd>
 </dl>'''
 
 
@@ -60,7 +60,7 @@ PRIVACY = dict(
   <li><strong>If you write to us,</strong> the message you send (and the name and email, if you give them) reaches us through a form service called Web3Forms.</li>
 </ul>'''),
         ('who', 'Who we are', f'''
-<p>OneParcel is created by Tausique and powered by {LABS}. In this policy &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;OneParcel&rdquo; mean the operator of this website. We decide why and how the personal data described below is used (in data-protection terms, we are the &ldquo;data controller&rdquo; or &ldquo;data fiduciary&rdquo;).</p>
+<p>OneParcel is operated by {LABS}. In this policy &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;OneParcel&rdquo; mean the operator of this website. We decide why and how the personal data described below is used (in data-protection terms, we are the &ldquo;data controller&rdquo; or &ldquo;data fiduciary&rdquo;).</p>
 {BIZ}'''),
         ('data', 'What data is involved', f'''
 <h3 id="tracking">Tracking numbers, links and SMS text you type, paste or scan</h3>
@@ -75,8 +75,6 @@ PRIVACY = dict(
 <p>If you press &ldquo;Allow analytics&rdquo;, the site loads <strong>Vercel Web Analytics</strong>, which counts visits. It records things like the page that was opened, the page you came from, your approximate country, and your device type, browser and operating system. Vercel describes this analytics as cookie-free and not tracking you across other websites. Tracking numbers are never part of it, because no page address on OneParcel ever contains one. If you press &ldquo;No thanks&rdquo;, or your browser sends a &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal, analytics is never loaded.</p>
 <h3 id="hosting">Hosting</h3>
 <p>OneParcel is hosted by <strong>Vercel Inc.</strong> Like any web host, Vercel&rsquo;s servers receive your IP address and the details of your request when your browser loads a page, and keep standard server logs for security and to keep the site running. See the <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel privacy policy</a>.</p>
-<h3 id="payments">Voluntary support payments</h3>
-<p>If you support OneParcel with a UPI payment, the payment is handled by your UPI app and your bank, not by this website. OneParcel never sees your bank or card details. The receiving bank account shows us the details of the payment: your name or UPI ID, the amount, the date and the reference number. We keep these only as needed for our accounts, for tax law, and to answer questions about a payment (see the <a href="refunds">Refund policy</a>).</p>
 <h3 id="fonts">Fonts and scripts</h3>
 <p>The fonts and scripts used by the site are hosted on the OneParcel website itself. Your browser does not contact Google or any other font or script provider to show the pages.</p>'''),
         ('basis', 'Why we use data, and our legal basis', table(
@@ -86,7 +84,6 @@ PRIVACY = dict(
                 ('Items saved on your device (language, theme, recent numbers and so on)', 'To provide features you ask for and remember your choices', 'Needed to provide the feature you asked for; stays on your device'),
                 ('Visit statistics', 'To see which pages are used and improve the site', 'Your consent (Article 6(1)(a)). You can say no and withdraw at any time'),
                 ('Suggestions form (message, optional name and email)', 'To read and answer you and improve OneParcel', 'Your consent (the tick box). You can withdraw it at any time'),
-                ('Payment records', 'Accounts, tax and answering payment questions', 'Legal obligation and legitimate interests'),
             ]) + '''
 <p>Under India&rsquo;s Digital Personal Data Protection Act, 2023, we process personal data only with your consent, or where you voluntarily give it to us for a stated purpose. You may withdraw consent at any time; withdrawing does not affect what was done before.</p>'''),
         ('sharing', 'Who we share data with', f'''
@@ -95,7 +92,6 @@ PRIVACY = dict(
   <li><strong>Vercel Inc.</strong>: hosting, and visit statistics if you allow them.</li>
   <li><strong>Web3Forms</strong>: delivering messages you send through the Suggestions form.</li>
   <li><strong>Our email provider</strong>: stores the messages that arrive in our inbox.</li>
-  <li><strong>Your UPI app and bank</strong>: if you make a support payment.</li>
   <li><strong>The courier</strong> whose website you choose to open: it receives the tracking number once you press Track.</li>
   <li><strong>Authorities</strong>, if the law requires us to share data.</li>
 </ul>'''),
@@ -106,7 +102,6 @@ PRIVACY = dict(
             [
                 ('Items on your device', 'Until you clear them or clear your browser data'),
                 ('Messages sent through the Suggestions form', 'Only as long as needed to answer and act on them. We aim to delete them within 12 months'),
-                ('Payment records', 'As long as accounting and tax law require'),
                 ('Visit statistics', 'Held by Vercel under its own retention settings; we use the totals only'),
                 ('Server logs', 'Held by Vercel under its own retention settings'),
             ])),
@@ -141,12 +136,12 @@ COOKIES = dict(
 <p>Our hosting provider, Vercel, may in some cases set a strictly necessary technical cookie (for example to keep you on the same version of the site while it is being updated). If it does, it is used only to deliver the site and holds no personal details about you.</p>'''),
         ('storage', 'What we save in your browser instead', '<p>These items are saved in your browser&rsquo;s local storage. They stay on your device, are never sent to us, and are used only to provide the features you ask for (language, theme, recent shipments, remembering your choices). We treat them as <em>strictly necessary / functional</em> items.</p>' + table(['Name', 'What it holds', 'How long'], STORAGE_ROWS, 'Items saved in your browser')),
         ('analytics', 'Visit statistics', '''
-<p>OneParcel can use <strong>Vercel Web Analytics</strong> to count visits. It is <strong>off by default</strong>. It is loaded only if you press &ldquo;Allow analytics&rdquo;. It is cookie-free. If you press &ldquo;No thanks&rdquo;, or your browser sends a &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal, it is never loaded. More detail is in the <a href="privacy#analytics">Privacy policy</a>.</p>'''),
+<p>OneParcel can use <strong>Vercel Web Analytics</strong> to count visits. It is <strong>off by default</strong>. It is loaded only if you press &ldquo;Allow analytics&rdquo;. It is cookie-free. If you press &ldquo;No thanks&rdquo;, it is never loaded. The question appears automatically on your first visit, also when your browser sends a &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal; such a signal never switches analytics on. More detail is in the <a href="privacy#analytics">Privacy policy</a>.</p>'''),
         ('choices', 'Your choices', '''
 <ul>
   <li>Change your answer at any time with <strong>Privacy settings</strong> in the footer of every page.</li>
   <li>Remove everything OneParcel saved by clearing your browser&rsquo;s site data for this website. The next visit will ask the analytics question again.</li>
-  <li>Set your browser to send &ldquo;Global Privacy Control&rdquo; or &ldquo;Do Not Track&rdquo;. We treat either as &ldquo;no&rdquo;.</li>
+  <li>Set your browser to send &ldquo;Global Privacy Control&rdquo; or &ldquo;Do Not Track&rdquo;. Analytics then stays off unless you press &ldquo;Allow analytics&rdquo; yourself.</li>
 </ul>'''),
         ('others', 'Other websites', '''
 <p>When you press a Track button, the courier&rsquo;s website opens. Those websites are run by other companies and may set their own cookies. Please read their cookie policies.</p>'''),
@@ -160,12 +155,12 @@ COOKIES = dict(
 # ════════════════════════════════════════════ TERMS ════════════════════════════════════════════
 TERMS = dict(
     title='Terms and Conditions',
-    desc='The rules for using OneParcel: what it is, what it is not, acceptable use, support payments, liability and governing law.',
+    desc='The rules for using OneParcel: what it is, what it is not, acceptable use, liability and governing law.',
     sector=('01', 'Terms'),
     lead='These terms are the rules for using OneParcel. Please read them. If you do not agree, please do not use the site.',
     sections=[
         ('who', 'Who runs OneParcel', f'''
-<p>OneParcel is created by Tausique and powered by {LABS}. By using the site you agree to these terms and to our <a href="privacy">Privacy policy</a> and <a href="cookies">Cookie policy</a>.</p>
+<p>OneParcel is operated by {LABS}. By using the site you agree to these terms and to our <a href="privacy">Privacy policy</a> and <a href="cookies">Cookie policy</a>.</p>
 {BIZ}'''),
         ('what', 'What OneParcel is', '''
 <p>OneParcel is a free tool that helps you find the official tracking page of a courier and opens it for you. It can suggest which courier a tracking number belongs to.</p>
@@ -185,12 +180,10 @@ TERMS = dict(
 <p>OneParcel links to websites run by couriers and others. We do not control them and are not responsible for them. Courier names and brands belong to their owners and are used only to say which courier a link opens. OneParcel is <strong>not affiliated with, endorsed by or sponsored by</strong> any courier.</p>'''),
         ('content', 'What you send us', '''
 <p>If you send a suggestion, you keep ownership of it. You allow us to use your ideas and feedback to improve OneParcel without payment or credit, because that is the purpose of the form. Please do not send anything you do not have the right to share.</p>'''),
-        ('support', 'Voluntary support', f'''
-<p>OneParcel is free. The Support page lets you give money to help cover costs such as a domain and hosting. Support is <strong>entirely voluntary</strong>. It is a gift, not a purchase: it buys no product or service and unlocks nothing. It is not a charitable donation and it is not tax-deductible. Please read the <a href="refunds">Refund policy</a>.</p>'''),
         ('ip', 'Ownership', '''
 <p>The OneParcel name, logo, design and code belong to the operator, except for third-party materials that keep their own licences: the fonts (SIL Open Font License) and the jsQR scanner script (Apache License 2.0). You may use the site, but may not copy its logo or design to imply a connection with us.</p>'''),
         ('liability', 'Limits on our liability', '''
-<p>To the fullest extent the law allows, we are not liable for indirect or consequential loss, lost profits, or losses from a late, lost or damaged parcel, from information shown by a courier, or from anything you do on another website. For any direct loss that is our fault, our total liability is limited to the amount you paid us in the 12 months before the claim (which for most people is nothing).</p>
+<p>To the fullest extent the law allows, we are not liable for indirect or consequential loss, lost profits, or losses from a late, lost or damaged parcel, from information shown by a courier, or from anything you do on another website. For any direct loss that is our fault, our total liability is limited to the amount you paid us in the 12 months before the claim (which is nothing, because OneParcel is free).</p>
 <p><strong>Nothing in these terms limits liability that cannot be limited by law</strong>, such as liability for fraud or for death or personal injury caused by negligence, and nothing removes the rights you have as a consumer under the law where you live.</p>'''),
         ('changes', 'Changes, suspension and ending', f'''
 <p>We may change the site or these terms, and may suspend or stop the site at any time. If we change these terms, we will update the date above (currently {UPDATED}). Using the site after a change means you accept the new terms.</p>'''),
@@ -201,44 +194,7 @@ TERMS = dict(
 {BIZ}'''),
     ])
 
-# ════════════════════════════════════════════ REFUNDS ════════════════════════════════════════════
-REFUNDS = dict(
-    title='Refund Policy',
-    desc='OneParcel sells nothing. This page explains how voluntary support payments work and when we will return one.',
-    sector=('01', 'Refunds'),
-    lead='OneParcel is free, so there is nothing to buy and nothing to refund for using it. This page covers the voluntary support payments that some people choose to make.',
-    sections=[
-        ('nothing', 'OneParcel does not sell anything', '''
-<p>Tracking, Auto Detection, the scanner and every other feature are free. There are no subscriptions, no paid plans and no hidden charges.</p>'''),
-        ('support', 'Voluntary support payments', '''
-<p>On the Support page you can choose to send money by UPI to help with costs such as a domain and hosting. These payments are gifts. They do not buy a product or service, so they are <strong>generally not refundable</strong>.</p>'''),
-        ('when', 'When we will return a payment', '''
-<p>We will refund a support payment if:</p>
-<ul>
-  <li>you paid <strong>by mistake</strong> (for example the wrong amount, or the same payment twice); or</li>
-  <li>you did not make the payment yourself and tell us promptly (please also contact your bank or UPI app straight away).</li>
-</ul>
-<p>Please tell us as soon as you notice, ideally within 7 days. After that we will still look at your request, but it may be harder to trace the payment.</p>'''),
-        ('how', 'How to ask', f'''
-<p>Use the {FORM}, choose &ldquo;Something else&rdquo;, and start your message with the word &ldquo;Refund&rdquo;. Please include:</p>
-<ul>
-  <li>the amount and the date and time of the payment;</li>
-  <li>the UPI transaction / reference number shown in your app;</li>
-  <li>your name and UPI ID as shown on the payment, and a way to reach you (your email, if you want a reply by email).</li>
-</ul>
-<p>Do not send your PIN, passwords or card details. We will never ask for them.</p>'''),
-        ('time', 'What happens next', '''
-<p>We aim to reply within 7 days. If a refund is approved, we aim to send it within 7 working days, by UPI to the account the payment came from wherever possible. Your bank may take extra time to show it.</p>'''),
-        ('failed', 'Payment failed, pending or stuck', '''
-<p>If money left your account but the payment did not complete, it is normally returned automatically by your bank. If it is not, contact your bank or UPI app and give them the transaction reference. Please do not pay again until it is sorted out. Because these payments are made through your bank, we cannot reverse a failed payment ourselves.</p>'''),
-        ('rights', 'Your legal rights', '''
-<p>This policy does not limit any rights you have under the law where you live.</p>'''),
-        ('contact', 'Contact', f'''
-<p>Questions about a payment? Use the {FORM} and start your message with &ldquo;Refund&rdquo;.</p>
-{BIZ}'''),
-    ])
-
-PAGES = {'privacy': PRIVACY, 'cookies': COOKIES, 'terms': TERMS, 'refunds': REFUNDS}
+PAGES = {'privacy': PRIVACY, 'cookies': COOKIES, 'terms': TERMS}
 
 
 def build(slug, page, skeleton_head, skeleton_tail):

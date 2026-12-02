@@ -1,11 +1,11 @@
 // Analytics consent. Vercel Web Analytics is the only analytics on the site and it is OFF until the visitor says yes.
 // It sets no cookies. The choice is saved in this browser (localStorage key "op_consent") so we do not ask again.
-// "Do Not Track" and "Global Privacy Control" signals are treated as a "no". "Privacy settings" in the footer reopens the choice.
+// The banner opens by itself on the first visit. "Do Not Track" / "Global Privacy Control" signals never switch analytics on,
+// but they do not hide the question either. "Privacy settings" in the footer reopens the choice.
 (function () {
   const KEY = 'op_consent';
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v.analytics === 'boolean' ? v : null; } catch { return null; } };
   const save = analytics => { try { localStorage.setItem(KEY, JSON.stringify({ analytics, t: Date.now(), v: 1 })); } catch {} };
-  const browserSaysNo = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
 
   let loaded = false;
   function loadAnalytics() {
@@ -66,9 +66,12 @@
   }
 
   const saved = read();
-  if (browserSaysNo()) { /* the browser already said no: no banner, no analytics */ }
-  else if (saved) { if (saved.analytics) loadAnalytics(); }
-  else show(false);
+  function start() {
+    if (saved) { if (saved.analytics) loadAnalytics(); }
+    else show(false);                                   // first visit: show the banner automatically
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 
   document.addEventListener('click', e => {
     if (e.target.closest('#opPrivacyBtn')) { show(true); }

@@ -1,11 +1,11 @@
-# OneParcel: what changed
+# Latest
 
-## UPI payment on iPhone (support page)
-- Safari on iOS ignores the generic `upi://` link, so the pay button now opens a list of apps
-  (Google Pay, PhonePe, Paytm, BHIM, CRED, other). Each tile has its own link with the amount filled in.
-- Android keeps the standard UPI link. Desktop keeps the QR code.
-- Opened from inside Instagram / WhatsApp etc.: a hint explains that those browsers block app links.
-- Code: `js/support.js` (IOS_APPS list), `support.html`, `css/support.css`.
+- Removed the creator name from every page, the legal pages and the language files. Legal pages now name CuriosityLabs as operator.
+- Removed the Support page, UPI payment code, QR generator, Support card on home and tracker pages, and the Refund policy page.
+- Footer: new CuriosityLabs logo (`logo/curiositylabs-mark.svg`, swap the file to change it).
+- Cookie banner opens by itself on the first visit, also when the browser sends Do Not Track / Global Privacy Control. Analytics stays off until "Allow analytics".
+
+# OneParcel: what changed
 
 ## Auto Detection 2.0 (track page, its own card)
 - Paste a number, a tracking link or an SMS. Shows the likely couriers; Track opens the courier's page,
@@ -94,7 +94,6 @@ The speed upgrade (src/ build, self-hosted fonts, service worker) was rolled bac
   The header is identical on every page (`js/nav.js` and the header rules in `css/nav.css`).
 
 ## Footer, favicon and phone polish
-- Footer: "Created by Tausique" is its own line; a CuriosityLabs card (icon, name, "Join us") links to https://joincuriositylabs.vercel.app
   on every page. On the narrowest phones only the arrow shows beside the name.
 - The P1, P2 ... numbers turn racing red on hover (homepage grid and tracker picker).
 - Favicon: the icon is now a full square with no rounded corners. The old PNG icons had white corners baked in, which showed as a white
