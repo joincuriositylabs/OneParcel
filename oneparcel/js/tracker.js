@@ -118,6 +118,11 @@ function selectCourierAnimated(c, preserveInput = false) {
     selectCourier(c, preserveInput);
     card.style.opacity   = '1';
     card.style.transform = 'scale(1)';
+    // one-column layout: bring the entry box into view after picking a courier
+    if (!preserveInput && window.matchMedia('(max-width: 999px)').matches) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
   }, 150);
 }
 

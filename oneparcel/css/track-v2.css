@@ -1,0 +1,131 @@
+/* ═══════════ Tracking page v2: two-column desk, compact hero, clean courier grid ═══════════ */
+
+/* compact hero: the tools show without scrolling */
+.hero:not(.landing) { padding-top: calc(88px + env(safe-area-inset-top, 0px)); padding-bottom: 3rem; }
+.hero:not(.landing) .hero-tag { margin-bottom: 1rem; }
+.hero:not(.landing) h1 { font-size: clamp(2.06rem, 4.11vw, 3.27rem); line-height: 1.05; text-wrap: balance; margin-bottom: 0.7rem; }
+.hero:not(.landing) h1 br { display: none; }
+.hero:not(.landing) h1 > span { display: inline-block; margin: 0 0.14em; }
+.hero:not(.landing) .hero-sub { min-height: 0; margin-bottom: 0.4rem; font-size: 1rem; }
+
+/* layout */
+.track-cols { width: 100%; max-width: 1160px; margin: 0 auto; text-align: left; display: block; }
+.track-left, .track-right { min-width: 0; }
+.track-cols .sector-page { max-width: none; margin: 1.6rem 0 0.9rem; }
+.track-cols .auto-card, .track-cols .tracker-card { max-width: none; width: 100%; margin: 0; }
+.track-cols .courier-selector { max-width: none; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
+.track-cols .courier-btn:last-child:nth-child(3n+1) { grid-column: auto; }
+
+@media (min-width: 640px) { .track-cols .courier-selector { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+
+@media (min-width: 1000px) {
+  .track-cols { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 0 36px; align-items: start; }
+  .track-right { position: sticky; top: calc(76px + env(safe-area-inset-top, 0px)); }
+  .track-cols .courier-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the entry box has room to breathe, and a long form (bulk, notices) scrolls inside the sticky column */
+  .track-right { max-height: calc(100vh - 92px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px; }
+}
+@media (min-width: 1180px) { .track-cols .courier-selector { grid-template-columns: repeat(3, minmax(0, 1fr)); } .track-cols .courier-btn:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+@media (min-width: 1380px) { .track-cols { max-width: 1240px; } .track-cols .courier-selector { grid-template-columns: repeat(4, minmax(0, 1fr)); } .track-cols .courier-btn:last-child:nth-child(3n+1) { grid-column: auto; } }
+
+/* courier tiles: names may wrap, the chosen one is obvious */
+.track-cols .courier-btn { white-space: normal; line-height: 1.2; min-height: 52px; padding: 12px 28px 12px 12px; }
+.track-cols .courier-btn::after {
+  display: block; content: ''; position: absolute; right: 10px; top: 50%;
+  width: 8px; height: 8px; margin-top: -4px; border-radius: 50%;
+  background: var(--c, var(--f1-red)); opacity: 0; transform: scale(0.4); transition: opacity 0.18s, transform 0.18s;
+}
+.track-cols .courier-btn.active-courier::after { opacity: 1; transform: scale(1); }
+.track-cols .courier-btn.active-courier { box-shadow: 0 0 0 1px var(--c, var(--border2)) inset; }
+
+/* entry box */
+.track-cols .tracker-card { padding: 1.6rem; }
+.track-cols .input-wrap input { font-size: 20px; padding-top: 18px; padding-bottom: 18px; }
+.track-cols .track-btn { height: 56px; }
+.track-cols .tracker-card:not(.idle) { box-shadow: inset 5px 0 0 var(--accent-color, var(--f1-red)), 0 18px 50px rgba(0, 0, 0, 0.35); }
+
+/* the steps strip is redundant next to a visible form: keep it small */
+.track-cols .steps { gap: 8px; }
+.track-cols .step { padding: 9px 6px; }
+
+#trackerCard { scroll-margin-top: 84px; }
+
+/* cookie card: slimmer on phones so it does not hide the page */
+@media (max-width: 560px) {
+  html body .consent { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  html body .consent .consent-in { padding: 12px 14px; }
+  html body .consent .consent-title { font-size: 14px; margin-bottom: 4px; }
+  html body .consent .consent-text { font-size: 12.5px; line-height: 1.5; margin-bottom: 10px; }
+  html body .consent .consent-btn { min-height: 40px; padding: 0 12px; font-size: 12.5px; }
+  html body .consent .consent-link { width: 100%; margin-left: 0; }
+}
+
+/* ── polish pass ── */
+.track-cols .tracker-card { background: linear-gradient(180deg, color-mix(in srgb, var(--accent-color, #7a7a85) 9%, var(--bg3, #15151a)) 0, var(--bg3, #15151a) 190px); }
+.track-cols .active-courier-chip { font-size: 12px; padding: 6px 14px; letter-spacing: 0.04em; }
+.track-cols .auto-card { background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 120px), var(--bg3, #15151a); }
+.track-cols .courier-btn.active-courier::before { color: var(--c, var(--f1-red)); }
+.track-cols .input-wrap input:focus { transform: translateY(-1px); }
+.track-cols .input-wrap input { transition: border-color 0.3s, box-shadow 0.3s, transform 0.25s var(--ease-out, ease); }
+:root.light .track-cols .tracker-card, :root.light .track-cols .auto-card { background: var(--bg2, #fff); }
+
+/* ═══════════ PIT WALL v2: live progress bar, timeline steps, bigger entry ═══════════ */
+.track-cols .tracker-card { overflow: hidden; padding: 1.7rem 1.6rem 1.4rem; }
+/* telemetry bar along the top edge: fills as you go (courier → number → track) */
+.track-cols .tracker-card::after {
+  content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, var(--accent-color, var(--f1-red)), color-mix(in srgb, var(--accent-color, var(--f1-red)) 55%, #fff));
+  box-shadow: 0 0 14px var(--accent-color, var(--f1-red));
+  transition: width 0.6s var(--ease-out, ease), background 0.45s;
+}
+.track-cols .tracker-card[data-stage="1"]::after { width: 34%; }
+.track-cols .tracker-card[data-stage="2"]::after { width: 68%; }
+.track-cols .tracker-card[data-stage="3"]::after { width: 100%; }
+
+/* chip becomes a live status pill */
+.track-cols .active-courier-chip { margin-bottom: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 11px; }
+.track-cols .chip-dot { width: 7px; height: 7px; box-shadow: 0 0 0 0 var(--accent-color, var(--f1-red)); animation: pitPing 1.8s ease-out infinite; }
+.track-cols .tracker-card.idle .chip-dot { animation: none; opacity: 0.5; }
+@keyframes pitPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color, #e10600) 65%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
+
+/* entry: label, field and button read as one block */
+.track-cols .input-label { font-size: 11px; letter-spacing: 0.14em; color: var(--text2); }
+.track-cols .input-wrap { margin-bottom: 0.9rem; }
+.track-cols .input-wrap input { background: color-mix(in srgb, var(--bg, #0a0a0b) 55%, var(--bg3, #15151a)); border-width: 1px; border-bottom: 2px solid var(--accent-color, var(--border2)); border-radius: 3px; font-size: 21px; letter-spacing: 0.08em; }
+.track-cols .input-wrap input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color, #e10600) 22%, transparent), 0 10px 30px -14px var(--accent-color, #e10600); }
+.track-cols .input-icon-btn { width: 32px; height: 32px; border-radius: 3px; }
+.track-cols .kbd-hint, .track-cols .share-row { margin-top: 0.75rem; }
+
+/* steps: connected timeline that lights up */
+.track-cols .card-divider { margin: 1.3rem 0 1.1rem; opacity: 0.6; }
+.track-cols .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.track-cols .step { position: relative; background: none; border: none; padding: 0 4px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.track-cols .step-num {
+  position: relative; z-index: 1; width: 30px; height: 30px; display: grid; place-items: center; margin: 0;
+  border-radius: 50%; border: 1.5px solid var(--border2); background: var(--bg3, #15151a);
+  font-size: 11px; color: var(--text3) !important; transition: all 0.45s var(--ease-out, ease) !important;
+}
+.track-cols .step:not(:last-child)::after {
+  content: ''; position: absolute; top: 14px; left: calc(50% + 20px); width: calc(100% - 40px); height: 2px;
+  background: var(--border2); transition: background 0.5s var(--ease-out, ease);
+}
+.track-cols .step-name { font-size: 11px; color: var(--text3); text-align: center; transition: color 0.4s; }
+
+/* step states from data-stage: done = filled, next = pulsing ring */
+.track-cols .tracker-card[data-stage="0"] .step:nth-child(1) .step-num,
+.track-cols .tracker-card[data-stage="1"] .step:nth-child(2) .step-num,
+.track-cols .tracker-card[data-stage="2"] .step:nth-child(3) .step-num { border-color: var(--accent-color, var(--f1-red)); color: var(--text) !important; animation: pitRing 1.8s ease-out infinite; }
+.track-cols .tracker-card[data-stage="1"] .step:nth-child(1) .step-num,
+.track-cols .tracker-card[data-stage="2"] .step:nth-child(-n+2) .step-num,
+.track-cols .tracker-card[data-stage="3"] .step .step-num { background: var(--accent-color, var(--f1-red)); border-color: var(--accent-color, var(--f1-red)); color: #0a0a0b !important; animation: none; }
+.track-cols .tracker-card[data-stage="1"] .step:nth-child(1)::after,
+.track-cols .tracker-card[data-stage="2"] .step:nth-child(-n+2)::after,
+.track-cols .tracker-card[data-stage="3"] .step::after { background: var(--accent-color, var(--f1-red)); }
+.track-cols .tracker-card[data-stage="1"] .step:nth-child(-n+2) .step-name,
+.track-cols .tracker-card[data-stage="2"] .step .step-name,
+.track-cols .tracker-card[data-stage="3"] .step .step-name,
+.track-cols .tracker-card[data-stage="0"] .step:nth-child(1) .step-name { color: var(--text); }
+@keyframes pitRing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color, #e10600) 55%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
+.track-cols .tracker-card.idle .steps { opacity: 1; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .track-cols .chip-dot, .track-cols .step-num { animation: none !important; } }
+html.motion-paused .track-cols .chip-dot, html.motion-paused .track-cols .step-num { animation: none !important; }

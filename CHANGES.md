@@ -1,3 +1,9 @@
+# Latest (motion and polish)
+
+- Page loader: the OP mark draws itself, then the page fades in (`css/motion.css`, `js/motion.js`). Shorter after the first page of a visit. Skipped for reduced-motion and "Pause animations".
+- Smoother animations: shared easing, exact transition properties instead of `all`, scroll reveal, scroll progress line, back-to-top button, soft fade between pages, courier tile lift and glow.
+- Tracking page polish: courier-colour gradient on the entry box, bigger courier chip, button light sweep.
+
 # Latest
 
 - Removed the creator name from every page, the legal pages and the language files. Legal pages now name CuriosityLabs as operator.
@@ -118,3 +124,5 @@ The speed upgrade (src/ build, self-hosted fonts, service worker) was rolled bac
   one column on very narrow phones; the closing-band headline fits a 320px screen.
 - **Other:** Support page says payments are voluntary and links the Refund policy and Terms; new `LEGAL-NOTES.md` (risk register and launch
   checklist) and `THIRD-PARTY-NOTICES.md`.
+
+- Tracking page: headline +10% again. Pit wall redesigned: live progress bar on top, pulsing status pill, bigger entry field, timeline steps that light up (`js/pitwall.js`).
