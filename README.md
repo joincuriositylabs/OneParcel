@@ -8,7 +8,7 @@ Enter your tracking number. OneParcel opens the official tracking page of the ri
 
 <br/>
 
-![Courier count](https://img.shields.io/badge/couriers-15-e10600?style=flat-square)
+![Courier count](https://img.shields.io/badge/couriers-16-e10600?style=flat-square)
 ![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20%E0%A4%B9%E0%A4%BF%20%C2%B7%20%E0%A6%AC%E0%A6%BE-111111?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-111111?style=flat-square)
 ![Build step](https://img.shields.io/badge/build%20step-none-111111?style=flat-square)

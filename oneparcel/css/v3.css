@@ -1,0 +1,154 @@
+/* ═══════════ OneParcel v3: modern F1 broadcast look ═══════════
+   Same racing identity (team red, timing screens, courier colours as teams) with the noise removed:
+   flat deep black, one red glow, upright type, rounded panels, hairline borders, timing-tower rows.
+   Loaded last on every page; it restyles the existing markup. */
+
+:root, :root.light { --cut: 0px; --r: 14px; --r-sm: 10px; }
+:root:not(.light) {
+  --bg: #08080b; --bg2: #0f0f14; --bg3: #16161d;
+  --border: rgba(255, 255, 255, 0.07); --border2: rgba(255, 255, 255, 0.13);
+  --text: #f5f5f7; --text2: #a6a6b2; --text3: #80808d;
+  --nav-bg: rgba(8, 8, 11, 0.72);
+}
+:root.light { --nav-bg: rgba(255, 255, 255, 0.78); }
+
+/* ── canvas: flat black, one red light from above ── */
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(1100px 540px at 50% -200px, rgba(225, 6, 0, 0.16), transparent 70%);
+  background-size: auto; background-position: 0 0; background-repeat: no-repeat;
+}
+:root.light body { background-image: radial-gradient(1100px 540px at 50% -200px, rgba(225, 6, 0, 0.07), transparent 70%); }
+html { scrollbar-color: #2b2b34 var(--bg); }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2b2b34; border: 2px solid var(--bg); border-radius: 8px; }
+
+/* ── NAV: quiet glass bar, no stripes ── */
+nav { background: var(--nav-bg); border-bottom: 1px solid var(--border); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+nav::after, footer::before, .land-cta::before { display: none !important; }
+.nav-link { letter-spacing: 0.1em; font-size: 11.5px; color: var(--text2); transition: color 0.25s; }
+.nav-link:hover { color: var(--text); }
+.nav-link::after { transform: scaleX(0); transform-origin: 0 50%; left: 8px; right: 8px; bottom: 4px; transition: transform 0.35s var(--ease-out, ease); }
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ── TYPE: upright, tight, still uppercase for headlines ── */
+html:lang(en) h1, html:lang(en) .land-section h2, html:lang(en) .features h2, html:lang(en) .land-cta h2,
+html:lang(en) .support-title, html:lang(en) .support-head h1 { font-style: normal; text-transform: uppercase; font-weight: 700; letter-spacing: -0.035em; }
+.stat b, .how-num, .tick, .ledger-pos { font-style: normal !important; }
+h1 .accent { text-shadow: 0 0 40px color-mix(in srgb, var(--accent-color, var(--f1-red)) 45%, transparent); }
+.hero-sub, .land-lead { color: var(--text2); }
+
+.hero-tag { border-radius: 999px; padding: 6px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border2); color: var(--text2); letter-spacing: 0.1em; }
+
+/* ── SECTOR LABELS: red square + mono caption + hairline ── */
+.sector { gap: 14px; font-size: 11.5px; letter-spacing: 0.16em; }
+.sector-num { background: none; clip-path: none; padding: 0; color: var(--f1-red-text); display: inline-block; white-space: nowrap; }
+.sector-num::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--f1-red); border-radius: 2px; vertical-align: 0.04em; }
+.sector::after { height: 1px; background: linear-gradient(90deg, var(--border2), transparent); }
+
+/* ── BUTTONS: rounded, confident, no cut corners ── */
+.btn, .nav-cta, .track-btn, .auto-btn, .pay-btn, .quick-go { clip-path: none !important; border-radius: var(--r-sm) !important; text-transform: none; letter-spacing: 0; font-weight: 700; }
+.btn-primary, .nav-cta, .auto-btn, .quick-go { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%); box-shadow: 0 10px 30px -14px rgba(225, 6, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+.btn-ghost { border: 1px solid var(--border2); background: rgba(255, 255, 255, 0.03); }
+.btn-ghost:hover { border-color: var(--text2); background: rgba(255, 255, 255, 0.06); }
+.nav-cta { padding-left: 18px; padding-right: 18px; }
+.auto-btn { background-color: var(--text); color: var(--bg); box-shadow: none; background-image: none; }
+html:lang(en) .auto-btn { text-transform: none; }
+
+/* ── PANELS: one rounded, hairline surface ── */
+.tracker-card, .auto-card, .support-card, .feat-card, .how-step, .stat, .quick-box, .board, .ledger-row, .app-picker, .labs-card, .consent-in { border-radius: var(--r) !important; }
+.tracker-card, .auto-card, .quick-box { box-shadow: none; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 45%); }
+.quick-box, .auto-card { border: 1px solid var(--border2); }
+.quick-box { background-color: var(--bg2); padding: 3px; }
+.quick-box:focus-within { border-color: var(--f1-red); box-shadow: 0 0 0 4px rgba(225, 6, 0, 0.16); }
+.quick-box input { border-radius: 10px; }
+.input-wrap input, .auto-input-wrap input, .bulk-textarea, .auto-icon, .step, .courier-warning, .auto-row, .qr-box { border-radius: var(--r-sm) !important; }
+.active-courier-chip, .auto-badge { border-radius: 999px; }
+.qr-row, .qr-btn { border-radius: var(--r-sm); border-left-width: 1px; }
+.qr-row { border-left: 3px solid var(--c); }
+
+/* ── HERO ── */
+.hero-grid { opacity: 0.5; }
+.board { background: var(--bg2); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7); }
+.board-head { background: var(--bg3); color: var(--text2); border-bottom: 1px solid var(--border); }
+.board-flag { display: none; }
+.board-row { border-bottom-color: var(--border); }
+.bbar { width: 4px; height: 16px; border-radius: 2px; }
+
+/* ── TICKER: a slim timing strip ── */
+.ticker { background: transparent; color: var(--text2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 13px 0; }
+.tick { font-weight: 600; font-size: 12.5px; letter-spacing: 0.16em; }
+.tick i { width: 8px; height: 8px; border: 0; border-radius: 50%; transform: none; }
+
+/* ── STATS ── */
+.stat { border-top: 1px solid var(--border2); clip-path: none; background-color: var(--bg2); overflow: hidden; }
+.stat::after { content: ''; position: absolute; left: 0; top: 0; width: 38px; height: 3px; background: var(--f1-red); border-radius: 0 0 3px 0; transition: width 0.45s var(--ease-out, ease); }
+.stat:hover::after { width: 100%; }
+.stat b { font-weight: 700; letter-spacing: -0.05em; }
+
+/* ── THE GRID (home): clean timing-tower rows, no stagger ── */
+.ledger { gap: 10px 18px; padding-bottom: 8px; }
+.ledger-row { border-left: 1px solid var(--border2); background-color: var(--bg2); padding: 16px 16px; }
+.ledger-row:nth-child(even), .ledger-row:nth-child(even):hover { transform: none; }
+.ledger-row::before { content: ''; flex: 0 0 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+.ledger-row:hover, .ledger-row:nth-child(even):hover { transform: translateY(-2px); background-color: var(--bg3); border-color: color-mix(in srgb, var(--c) 70%, transparent); }
+.ledger-pos { flex: 0 0 3ch; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; color: var(--text3); }
+@media (min-width: 700px) { .ledger-pos { font-size: 12px; flex-basis: 3.4ch; } .ledger-row { padding: 18px 20px; } }
+
+/* ── HOW IT WORKS ── */
+.how-step, .how-step + .how-step { border: 1px solid var(--border2); background-color: var(--bg2); }
+.how-step::before { content: ''; position: absolute; top: -1px; left: 22px; width: 38px; height: 3px; background: var(--f1-red); border-radius: 0 0 3px 3px; }
+.how-num { -webkit-text-stroke: 1.5px color-mix(in srgb, var(--f1-red) 85%, transparent); font-weight: 700; font-size: 4rem; }
+.how-title { font-weight: 700; }
+@media (min-width: 820px) {
+  .how-step:not(:last-child)::after { right: -22px; border-left: 8px solid var(--border2); border-top-width: 6px; border-bottom-width: 6px; }
+}
+
+/* ── FEATURES ── */
+.feat-card { border: 1px solid var(--border2); background-color: var(--bg2); }
+.feat-card:hover { border-color: rgba(225, 6, 0, 0.45); }
+.feat-icon { clip-path: none; border-radius: 12px; background: rgba(225, 6, 0, 0.14); color: var(--f1-red-text); border: 1px solid rgba(225, 6, 0, 0.28); }
+.feat-title { font-weight: 700; }
+
+/* ── CLOSING BAND: a rounded red panel instead of a slanted strip ── */
+.land-cta { clip-path: none; border-radius: 28px; width: calc(100% - 2.5rem); max-width: 1100px; margin: 3.5rem auto 2.5rem; padding: 4.5rem 1.5rem; background: radial-gradient(900px 300px at 85% -20%, rgba(255, 255, 255, 0.22), transparent 60%), linear-gradient(120deg, #a80400 0%, #e10600 60%, #ff3a2d 100%); box-shadow: 0 40px 90px -40px rgba(225, 6, 0, 0.7); }
+.land-cta .btn-primary { background: #fff; background-image: none; color: #111; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.5); }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid var(--border); }
+.footer-links a:hover { color: var(--text); }
+.labs-card { border: 1px solid var(--border2); background-color: var(--bg2); }
+.labs-mark { border-radius: 8px; }
+
+/* ═══════════ TRACKER PAGE ═══════════ */
+.courier-btn { border: 1px solid var(--border2) !important; border-left-width: 1px !important; border-radius: 12px !important; background: var(--bg2); padding: 14px 16px; font-weight: 600; font-size: 14px; }
+.courier-btn::before { content: '' !important; flex: 0 0 9px !important; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); font-size: 0; }
+.track-cols .courier-btn::after { display: none !important; }
+.courier-btn:hover { background: var(--bg3); border-color: color-mix(in srgb, var(--c) 60%, transparent) !important; }
+.courier-btn.active-courier { background: color-mix(in srgb, var(--c) 14%, var(--bg2)); border-color: var(--c) !important; box-shadow: 0 0 0 1px var(--c) inset, 0 12px 30px -16px var(--c); }
+.courier-btn.active-courier::before, .courier-btn:hover::before { color: inherit; }
+.track-cols .tracker-card:not(.idle) { box-shadow: 0 30px 70px -36px color-mix(in srgb, var(--accent-color, #e10600) 70%, transparent); }
+.track-cols .tracker-card { overflow: hidden; }
+.track-cols .input-wrap input { border-radius: var(--r-sm); border: 1px solid var(--border2); border-bottom: 2px solid var(--accent-color, var(--border2)); }
+.track-cols .input-icon-btn { border-radius: 8px; }
+.track-btn { box-shadow: 0 14px 34px -16px var(--accent-color, #e10600); }
+
+/* ═══════════ LEGAL / SUGGEST ═══════════ */
+.table-wrap { border-radius: var(--r-sm); border: 1px solid var(--border2); background: var(--bg2); }
+.legal h3, .support-card h2 { letter-spacing: -0.02em; }
+.consent-in { background-color: color-mix(in srgb, var(--bg2) 94%, transparent); border: 1px solid var(--border2); box-shadow: 0 30px 80px -30px #000; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.consent-btn { border-radius: var(--r-sm); }
+.back-top, .op-top { border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .stat::after, .nav-link::after { transition: none; } }
+
+.features h2.features-title, .features-title .h2-line { text-align: left; }
+
+/* legal pages and cookie card: thin edges and a small red tick instead of thick red bars */
+.legal-card, .legal-note, .consent-in { border-left-width: 1px !important; border-radius: var(--r) !important; }
+.legal-card { position: relative; }
+.legal-card::before { content: ''; position: absolute; top: -1px; left: 22px; width: 38px; height: 3px; background: var(--f1-red); border-radius: 0 0 3px 3px; }
+.legal-note { background: rgba(225, 6, 0, 0.07); border-color: rgba(225, 6, 0, 0.3); }
+.consent-in { border-top: 3px solid var(--f1-red) !important; }
+.toc, .legal-toc { border-radius: var(--r); }
+.legal-card, .legal-card[class] { box-shadow: none !important; border: 1px solid var(--border2) !important; }

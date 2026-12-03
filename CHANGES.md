@@ -126,3 +126,7 @@ The speed upgrade (src/ build, self-hosted fonts, service worker) was rolled bac
   checklist) and `THIRD-PARTY-NOTICES.md`.
 
 - Tracking page: headline +10% again. Pit wall redesigned: live progress bar on top, pulsing status pill, bigger entry field, timeline steps that light up (`js/pitwall.js`).
+
+- New look (F1 identity, refined): `css/refine.css` loaded last on every page. Deeper carbon palette, glass nav with sliding link underline, one shared card style, red corner notch on stat tiles, faded ticker edges, depth on red buttons, red floor light in footer, matching legal pages.
+
+- All-new look (`css/v3.css`, replaces the short-lived `refine.css`): modern F1 broadcast style. Flat deep black with one red glow, upright uppercase headlines, rounded hairline panels, courier-colour dots in timing-tower rows, slim ticker strip, rounded red closing panel, quiet glass nav. The carbon weave, chequered strips, cut corners and italic type are gone.
