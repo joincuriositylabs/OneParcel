@@ -152,3 +152,11 @@ footer { border-top: 1px solid var(--border); }
 .consent-in { border-top: 3px solid var(--f1-red) !important; }
 .toc, .legal-toc { border-radius: var(--r); }
 .legal-card, .legal-card[class] { box-shadow: none !important; border: 1px solid var(--border2) !important; }
+
+/* back-to-top arrow: never on top of the cookie card; sits clear of the phone's home bar */
+body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+.op-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; background: color-mix(in srgb, var(--bg2) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.7); }
+.op-top svg { display: block; }
+
+/* Hindi / Bengali blocks inside the legal pages: use the body font, the display font has no such glyphs */
+[lang="hi"] h3, [lang="bn"] h3 { font-family: var(--sans, system-ui), system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }

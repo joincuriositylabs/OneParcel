@@ -3,7 +3,6 @@
 /* Keyboard focus is always visible (WCAG 2.4.7 / 2.4.11) */
 :focus-visible { outline: 3px solid var(--accent-text, var(--f1-red-text)); outline-offset: 3px; }
 .quick-box input:focus-visible { outline: none; }                 /* its box shows the ring instead (focus-within) */
-.sug-form input:focus-visible, .sug-form select:focus-visible, .sug-form textarea:focus-visible,
 .auto-input-wrap input:focus-visible, .input-wrap input:focus-visible, .bulk-textarea:focus-visible { outline: 3px solid var(--accent-text, var(--f1-red-text)); outline-offset: 2px; }
 main:focus { outline: none; }
 

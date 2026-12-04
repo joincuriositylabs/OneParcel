@@ -20,7 +20,6 @@
 | Flow | Who receives it | Notes |
 |---|---|---|
 | Tracking numbers, pasted links, SMS text | Nobody (processed in the browser) | When a visitor presses Track, the **courier's** website receives the number. Their policy applies. |
-| Suggestions form | Web3Forms, then your email inbox | Needs the ticked consent box. Sign or accept Web3Forms' data processing agreement (they publish one). Your access key is public by design. |
 | Page requests | Vercel (host) | Standard server logs (IP address). Accept Vercel's data processing addendum (in your Vercel account settings). |
 | Visit statistics | Vercel Web Analytics | Only after consent. Page addresses on OneParcel never contain a tracking number (the only parameter is `?courier=`). |
 | Camera | Nobody (analysed on the device) | Permission is requested by the browser. |
@@ -47,7 +46,7 @@ The site is written for Indian visitors (rupees, UPI, Hindi and Bengali, Indian 
 * **Unsupported claims removed or softened (English, Hindi and Bengali):** "Always accurate, always up-to-date", "pulls tracking information directly from each courier's own system" (not true: it opens the courier's page), "no delays", "never lose your place", "will always be ad-free", "100% free and ad-free forever", "no middlemen", "Live shipment tracking", "Ads, ever". The site now says only what it does: it opens the official courier page, shows no ads today, and keeps tracking numbers in the browser.
 * **Still on the site and true only while they stay true:** "15 couriers" (counted automatically), "3 languages", **"4 team members" (you stated this; keep it accurate)**, "0 ads".
 * **Opinion in the Support text** was reduced to neutral wording (it used to call other tracking sites a "bloated, ad-filled mess").
-* **Business details:** the legal pages name the service, "CuriosityLabs", and a contact route (the Suggestions form, which reaches your inbox) with a grievance contact. **Missing and recommended: registered/legal entity name (or "sole proprietor"), a postal address, a public email address.** Add them in `tools/make-legal.py` (the `BIZ` block) and run it. Some laws and payment/app-store rules expect them.
+* **Business details:** the legal pages name the service, "CuriosityLabs", and a contact route (the CuriosityLabs feedback site, https://feedbackcuriositylabs.vercel.app/) with a grievance contact. **Missing and recommended: registered/legal entity name (or "sole proprietor"), a postal address, a public email address.** Add them in `tools/make-legal.py` (the `BIZ` block) and run it. Some laws and payment/app-store rules expect them.
 
 ## 5. Accessibility
 
@@ -72,7 +71,7 @@ Automated checks (axe-core, WCAG 2.0/2.1/2.2 A and AA rules plus best practices)
 1. [ ] Confirm India is the right governing law and that you operate as an individual (or name the legal entity).
 2. [ ] Add a public email address and postal address if you have them (`BIZ` in `tools/make-legal.py`).
 3. [ ] Confirm you can keep the promises written in the policies: acknowledge messages in 3 working days and resolve in 30; answer refund requests in 7 days and pay within 7 working days; delete form messages within about 12 months. Change the numbers if not.
-4. [ ] Accept the data processing terms of Vercel and Web3Forms, and check your email provider's.
+4. [ ] Accept the data processing terms of Vercel. The feedback site is separate: give it its own privacy notice and check it follows the DPDP Act.
 5. [ ] After deploying: confirm there are no cookies (see section 1) and that the analytics script does not load until "Allow analytics" is pressed.
 6. [ ] Talk to an accountant about tax on support payments, and to your bank about using a personal UPI ID for this.
 8. [ ] Plan Hindi and Bengali versions of the legal pages (needed under India's new law from May 2027).
@@ -83,5 +82,18 @@ Automated checks (axe-core, WCAG 2.0/2.1/2.2 A and AA rules plus best practices)
 ## 8. What could not be verified here
 
 * I could not browse your live site or Vercel account, so cookies set by the host, Vercel's current retention settings and your analytics settings are unchecked.
-* I could not confirm Web3Forms' storage practices beyond its published documents, or current NPCI rules on personal UPI IDs.
+* I could not confirm current NPCI rules on personal UPI IDs.
 * Legal text is general-purpose and not tailored by a lawyer; it cannot cover every country.
+
+
+## DPDP Act, 2023 (India): what was updated, and what a lawyer should still check
+
+Updated on 4 December 2026 (privacy page, cookie card, `tools/make-legal.py`).
+
+* **Timeline (checked 4 Dec 2026):** the DPDP Rules, 2025 were notified on 13 November 2025. Rules on the Data Protection Board took effect at once; Rule 4 (Consent Managers) applies from 13 November 2026; the main Data Fiduciary duties (notice, consent, security, breach, rights, children) apply from **13 May 2027**. The government has talked about shortening this, but no amendment had been notified as of the latest sources. Re-check before relying on it.
+* **Notice (Rule 3):** the privacy page has a stand-alone notice (section "Notice under India's DPDP Act") with an itemised table: data, specific purpose, how to withdraw and use rights, how to complain to the Board. It is also given in Hindi and Bengali.
+* **Consent:** the analytics card and the form tick box are separate, specific and clear-affirmative; "No thanks" has equal weight; withdrawal is one click in the footer ("Privacy settings"); the saved record has the notice version.
+* **Rights:** information (s.11), correction/erasure (s.12), grievance redressal (s.13, answered within 90 days at most), nomination (s.14), withdrawal of consent (s.6), and the user's duties (s.15).
+* **Children (s.9):** the form asks for confirmation of 18+ or parental agreement. No tracking, behavioural monitoring or targeted ads.
+* **Breach:** the policy promises to inform the Board and affected people. Have a short written breach plan ready (what to do, who to tell, within what time).
+* **Open points for a lawyer:** (1) the feedback site is outside this repo: make sure it has its own DPDP notice, consent and 18+ handling; (2) whether the stated 90 days and our 30-day aim match your intent; (3) which person is named as the point of contact (Rule 9 asks for contact details of a person who can answer questions; the page names the CuriosityLabs team through the form, so consider adding a named person and an email); (4) the sentence "OneParcel already follows them" is a promise: keep it true; (5) data processors (Vercel) should be bound by contract (s.8(2)); keep their terms on file; (6) Data Protection Board complaint route: add its official address once you have confirmed it.

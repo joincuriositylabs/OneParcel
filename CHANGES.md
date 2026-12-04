@@ -1,3 +1,15 @@
+# Latest (feedback link)
+
+- "Suggestions" in the footer now opens https://feedbackcuriositylabs.vercel.app/ in a new tab.
+- Removed the old suggestions page, its script and styles, the Web3Forms connection (also from the Content-Security-Policy) and all form text from the language files.
+- Legal pages now describe contact through the feedback site and no longer mention Web3Forms or a form. `tools/legal-skeleton.html` replaces `suggest.html` as the shell for generating them.
+
+# Latest (DPDP Act update, 4 December 2026)
+
+- Privacy policy: new stand-alone notice under India's DPDP Act, 2023 (itemised table, plain language, also in Hindi and Bengali), rewritten rights, children, breach, transfers, complaints (Data Protection Board of India) and retention.
+- Cookie card: states the choice is yours under the DPDP Act, links to the notice, saves the notice version with your answer.
+- Grievance: acknowledged within 3 working days, answered within 30 days aim, never more than 90.
+
 # Latest (motion and polish)
 
 - Page loader: the OP mark draws itself, then the page fades in (`css/motion.css`, `js/motion.js`). Shorter after the first page of a visit. Skipped for reduced-motion and "Pause animations".

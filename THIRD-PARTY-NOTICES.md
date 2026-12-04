@@ -24,7 +24,6 @@ The copyright notice and full licence text of each font are in [`fonts/LICENSES.
 | Service | Used for | Terms |
 |---|---|---|
 | Vercel (hosting, and Web Analytics only if the visitor allows it) | Serving the site | https://vercel.com/legal |
-| Web3Forms | Delivering Suggestions-form messages to the owner's inbox | https://web3forms.com/privacy |
 
 ## Open point
 

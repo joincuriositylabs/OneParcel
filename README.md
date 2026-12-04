@@ -45,7 +45,7 @@ OneParcel never stores or processes your parcel data on a server. Your tracking 
 - **Deep links:** `/track?courier=delhivery` opens the tracker with that courier already selected.
 - **Courier-specific help:** clear notes where a courier needs extra steps (a CAPTCHA on Xpressbees and DTDC, BlueDart's site being occasionally unavailable, couriers that must be tracked on their own site).
 
-- A **Suggestions** page: a form that sends ideas, courier requests and bug reports straight to the team via Web3Forms.
+- A **Suggestions** link in the footer that opens the [CuriosityLabs feedback site](https://feedbackcuriositylabs.vercel.app/) for ideas, courier requests and bug reports.
 
 **Experience**
 - **Three languages:** English, Hindi (हिन्दी) and Bengali (বাংলা), chosen automatically from the browser and switchable in one tap.
@@ -106,8 +106,7 @@ node tests/detect.test.js
 |---|---|
 | **Front end** | Plain HTML, CSS and JavaScript. No framework, no bundler, no transpiler |
 | **Runtime dependencies** | None. Everything is hosted on this site, including the fonts and the [jsQR](https://github.com/cozmo/jsQR) fallback used by the scanner in browsers without a built-in `BarcodeDetector` (`js/vendor/`) |
-| **Hosting** | Vercel (static), clean URLs (`/track`, `/suggest`) |
-| **Forms** | [Web3Forms](https://web3forms.com) |
+| **Hosting** | Vercel (static), clean URLs (`/track`) |
 | **Analytics** | Vercel Web Analytics, loaded **only after the visitor allows it** (see [Privacy and data](#privacy-and-data)) |
 | **Fonts** | Syne, DM Sans, DM Mono and Noto Sans (Hindi, Bengali), self-hosted in `fonts/` (SIL Open Font License). No request goes to Google |
 | **Storage** | `localStorage` only (see [Privacy](#privacy-and-data)) |
@@ -120,7 +119,6 @@ No build step means what you see in the repository is exactly what is deployed.
 oneparcel/
 ├── index.html            Landing page
 ├── track.html            Tracker: Auto Detection card, courier picker, tracker card
-├── suggest.html          Suggestions form
 ├── css/
 │   ├── base.css          Design tokens, resets, page background
 │   ├── nav.css           Header and footer
@@ -132,7 +130,6 @@ oneparcel/
 │   ├── modals.css        Scanner and dialogs
 │   ├── features.css      Shared components
 │   ├── support.css       Support page
-│   ├── suggest.css       Suggestions form
 │   └── f1.css            Racing theme shared by every page (overrides tokens)
 ├── js/
 │   ├── i18n.js           Translations (EN, HI, BN) and language menu
@@ -147,7 +144,6 @@ oneparcel/
 │   ├── landing.js        Landing page: headline word, courier grid, timing board, ticker, counters
 │   ├── quick.js          Homepage "Detect & track" box
 │   ├── support.js        UPI payment flow
-│   ├── suggest.js        Suggestions form (with consent box)
 │   ├── consent.js        Analytics choice: nothing loads until the visitor allows it
 │   ├── a11y.js           Pause animations, keyboard help for the language menu and scanner
 │   ├── vendor/jsQR.js    Barcode fallback (Apache-2.0), hosted here, never from a CDN
@@ -194,7 +190,6 @@ node tests/detect.test.js
 
 | What | Where | Notes |
 |---|---|---|
-| Suggestions inbox | `js/suggest.js` (`WEB3FORMS_KEY`) | A Web3Forms access key. It is public by design and can only send messages to its owner's inbox |
 | Analytics | `js/consent.js` | Vercel Web Analytics loads only after the visitor presses "Allow analytics". Remove the `consent.js` script tags to disable it completely |
 | Colours and tokens | `css/base.css`, `css/f1.css` | The racing theme overrides the base tokens |
 | Courier colours and links | `js/couriers.js` | One entry per courier |
@@ -282,7 +277,6 @@ Current versions of Chrome, Edge, Firefox and Safari (desktop, Android and iOS).
 
 Ideas, courier requests and bug reports are welcome, from anyone:
 
-- **Quick:** use the [Suggestions page](suggest.html) on the site.
 - **Code:** open an issue first for anything bigger than a small fix, so we can agree on the approach.
 
 Ground rules for code changes:

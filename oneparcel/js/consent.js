@@ -5,7 +5,7 @@
 (function () {
   const KEY = 'op_consent';
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v.analytics === 'boolean' ? v : null; } catch { return null; } };
-  const save = analytics => { try { localStorage.setItem(KEY, JSON.stringify({ analytics, t: Date.now(), v: 1 })); } catch {} };
+  const save = analytics => { try { localStorage.setItem(KEY, JSON.stringify({ analytics, t: Date.now(), v: 2, notice: '2026-12-04' })); } catch {} };
 
   let loaded = false;
   function loadAnalytics() {
@@ -34,7 +34,7 @@
         '<div class="consent-actions">' +
           '<button type="button" class="consent-btn" id="opConsentAllow"></button>' +
           '<button type="button" class="consent-btn" id="opConsentDeny"></button>' +
-          '<a class="consent-link" id="opConsentLink" href="cookies"></a>' +
+          '<a class="consent-link" id="opConsentLink" href="privacy#dpdp"></a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(box);

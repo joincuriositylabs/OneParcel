@@ -44,7 +44,7 @@ ICON_LINKS = (f'<link rel="icon" type="image/png" sizes="32x32" href="favicon/op
 RED = 'var(--f1-red, #e10600)'
 foot = (f'<svg class="op-lockup" viewBox="{LOCK_VB}" role="img" aria-label="OneParcel">' + INNER % RED +
         f'<path transform="translate(25 164) scale({SCALE})" fill="currentColor" d="{D}"/></svg>')
-for p in ['index.html', 'track.html', 'suggest.html', 'privacy.html', 'terms.html', 'cookies.html']:
+for p in ['index.html', 'track.html', 'privacy.html', 'terms.html', 'cookies.html']:
     h = open(p, encoding=E).read()
     # header: the lockup inside the logo link; footer: the same lockup, larger
     h = re.sub(r'(<a class="nav-logo"[^>]*>\s*)<svg.*?</svg>', lambda m: m.group(1) + foot.replace('class="op-lockup"', 'class="op-lockup nav-lockup"', 1), h, count=1, flags=re.S)

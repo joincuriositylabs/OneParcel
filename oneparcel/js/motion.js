@@ -30,7 +30,11 @@
   var top = document.createElement('button'); top.type = 'button'; top.className = 'op-top'; top.setAttribute('aria-label', 'Back to top');
   top.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg>';
   document.body.appendChild(bar); document.body.appendChild(top);
-  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  top.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var awb = document.getElementById('awb');          // tracker page: land in the number field
+    if (awb) setTimeout(function () { try { awb.focus({ preventScroll: true }); } catch (e) { awb.focus(); } }, 600);
+  });
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
