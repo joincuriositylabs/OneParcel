@@ -1,3 +1,11 @@
+# Latest (stats)
+
+- Home stats (Couriers, Languages, Team members, Ads): removed the grow/pop at the end of the count-up. The numbers now count up and stay the same size.
+
+# Latest (CuriosityLabs logo)
+
+- Footer: the CuriosityLabs mark is now the new rocket-and-planet logo (`logo/curiositylabs-mark.svg`, traced to a sharp SVG, white on the card's black tile). Same file is used on every page.
+
 # Latest (feedback link)
 
 - "Suggestions" in the footer now opens https://feedbackcuriositylabs.vercel.app/ in a new tab.

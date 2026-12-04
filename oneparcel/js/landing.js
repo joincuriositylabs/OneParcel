@@ -151,7 +151,7 @@
   if (n) n.dataset.count = entries.length;
 })();
 
-// Telemetry numbers count up from 0 the moment they scroll into view (once), then give a small pop.
+// Telemetry numbers count up from 0 the moment they scroll into view (once), then stay put.
 (function counters() {
   const els = [...document.querySelectorAll('.stat b[data-count]')];
   if (!els.length) return;

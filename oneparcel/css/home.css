@@ -388,10 +388,9 @@ html:not(:lang(en)) .stat span { text-transform: none; letter-spacing: 0.03em; }
 
 .features h2, .features h2.features-title, .features-title .h2-line { text-align: left; }
 
-/* the number gives a small pop when its count finishes */
-.stat b.done { animation: statPop 0.45s ease; }
-@keyframes statPop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .stat b.done { animation: none; } }
+/* the number counts up and then simply stays: no pop or growth when the count finishes */
+.stat b { font-variant-numeric: tabular-nums; }
+.stat b.done { animation: none; transform: none; }
 
 
 /* narrow phones: the courier grid is a single column so the position number never squeezes the name */
