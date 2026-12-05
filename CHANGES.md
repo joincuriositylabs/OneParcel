@@ -1,3 +1,15 @@
+# Latest (suggestions link)
+
+- Footer "Suggestions" link (and the matching link in the privacy page) now opens https://feedbackcuriositylabs.vercel.app/?tool=oneparcel.
+
+# Latest (loader)
+
+- Loading screen: "A CuriosityLabs Product" now fades in under the OP logo on every page.
+
+# Latest (header)
+
+- Header made smooth: the live background blur behind the fixed bar (re-drawn on every scroll frame) is replaced by a solid dark/light bar; on phones the links/button swap no longer animates widths while you scroll; the fit-to-width check now runs only when the screen width really changes (not when the browser bar slides) and at most once per frame.
+
 # Latest (stats)
 
 - Home stats (Couriers, Languages, Team members, Ads): removed the grow/pop at the end of the count-up. The numbers now count up and stay the same size.

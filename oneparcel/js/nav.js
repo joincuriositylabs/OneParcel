@@ -43,7 +43,13 @@
   }
 
   fit();
-  window.addEventListener('resize', fit);
+  // Scrolling on a phone fires "resize" whenever the browser bar slides away; only a real width change needs a refit
+  let lastW = window.innerWidth, queued = false;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW || queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; lastW = window.innerWidth; fit(); });
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 

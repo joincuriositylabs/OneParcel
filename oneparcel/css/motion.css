@@ -21,6 +21,8 @@
 .op-loader-logo .d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: opDraw 0.95s var(--ease-io) forwards; }
 .op-loader-logo .d2 { animation-delay: 0.22s; }
 .op-loader-logo .d3 { animation-delay: 0.5s; animation-duration: 0.55s; }
+.op-loader-by { margin-top: -6px; font-family: var(--mono, ui-monospace, monospace); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text2, #9a9aa6); opacity: 0; animation: opLoaderBy 0.5s ease 0.7s forwards; }
+@keyframes opLoaderBy { to { opacity: 1; } }
 .op-loader-bar { position: relative; width: min(46vw, 210px); height: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
 .op-loader-bar::after {
   content: ''; position: absolute; inset: 0; width: 45%;
@@ -90,6 +92,7 @@ img, svg { image-rendering: auto; }
   body { animation: none; }
   .rv { opacity: 1; transform: none; transition: none; }
   .op-loader-logo, .op-loader-bar::after { animation: none; }
+  .op-loader-by { animation: none; opacity: 1; }
   .op-loader-logo .d { stroke-dashoffset: 0; animation: none; }
   .courier-btn:hover, .feat-card:hover, .stat:hover { transform: none; }
 }
@@ -97,4 +100,5 @@ html.motion-paused { scroll-behavior: auto; }
 html.motion-paused body { animation: none; }
 html.motion-paused .rv { opacity: 1; transform: none; }
 html.motion-paused .op-loader-logo, html.motion-paused .op-loader-bar::after { animation: none; }
+html.motion-paused .op-loader-by { animation: none; opacity: 1; }
 html.motion-paused .op-loader-logo .d { stroke-dashoffset: 0; }

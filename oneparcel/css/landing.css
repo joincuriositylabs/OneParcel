@@ -212,12 +212,12 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .nav-right { flex: 0 0 auto; }
   .nav-links {
     flex: 0 0 auto; justify-content: flex-end; max-width: var(--links-w, 320px); overflow: hidden;
-    transition: max-width 0.3s ease, opacity 0.25s ease, visibility 0s;
+    transition: opacity 0.25s ease, visibility 0s;
   }
   .nav-link { flex-shrink: 0; }
   html:not(.at-top) .nav-links {
     max-width: 0; opacity: 0; visibility: hidden; pointer-events: none;
-    transition: max-width 0.3s ease, opacity 0.2s ease, visibility 0s linear 0.3s;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
   }
   html:not(.ready) .nav-links { transition: none; }   /* no movement while the page is still loading */
 
@@ -225,13 +225,13 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .nav-cta {
     display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; margin-left: 4px;
     font-size: 14px; white-space: nowrap; max-width: var(--cta-w, 150px); overflow: hidden;
-    transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.25s ease, transform 0.25s ease,
+    transition: opacity 0.25s ease, transform 0.25s ease,
                 background-color var(--glide) ease-in-out, color var(--glide) ease-in-out, filter 0.15s;
   }
   html.at-top .nav-cta {
     max-width: 0; padding-left: 0; padding-right: 0; margin-left: 0;
     opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none;
-    transition: max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.2s ease, transform 0.2s ease,
+    transition: opacity 0.2s ease, transform 0.2s ease,
                 visibility 0s linear 0.3s, background-color var(--glide) ease-in-out, color var(--glide) ease-in-out;
   }
   html:not(.ready) .nav-cta { transition: none; }   /* no movement while the page is still loading */

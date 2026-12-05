@@ -16,7 +16,7 @@ os.chdir(ROOT)
 
 UPDATED = '4 December 2026'
 LABS = '<a href="https://joincuriositylabs.vercel.app" target="_blank" rel="noopener noreferrer">CuriosityLabs</a>'
-FORM = '<a href="https://feedbackcuriositylabs.vercel.app/" target="_blank" rel="noopener noreferrer">CuriosityLabs feedback site</a>'
+FORM = '<a href="https://feedbackcuriositylabs.vercel.app/?tool=oneparcel" target="_blank" rel="noopener noreferrer">CuriosityLabs feedback site</a>'
 
 BIZ = f'''<dl class="biz">
   <dt>Service</dt><dd>OneParcel, a free tool that opens the official tracking pages of couriers</dd>
@@ -95,7 +95,7 @@ PRIVACY = dict(
 <h3 id="camera">Camera (barcode scanner)</h3>
 <p>If you tap the scan button, your browser asks for permission to use your camera. The camera picture is analysed on your device to find a barcode or QR code. It is not recorded, saved or uploaded. If your browser has no built-in barcode reader, the page loads a small QR-reading script that is hosted on this website (jsQR). You can refuse the permission and type the number instead.</p>
 <h3 id="form">Feedback and contact</h3>
-<p>OneParcel has no form of its own. The &ldquo;Suggestions&rdquo; link in the footer and the contact routes on these pages open the <a href="https://feedbackcuriositylabs.vercel.app/" target="_blank" rel="noopener noreferrer">CuriosityLabs feedback site</a>, a separate site run by the same operator. Whatever you write there is handled under that site&rsquo;s own notice, not through OneParcel, and OneParcel does not receive it.</p>
+<p>OneParcel has no form of its own. The &ldquo;Suggestions&rdquo; link in the footer and the contact routes on these pages open the <a href="https://feedbackcuriositylabs.vercel.app/?tool=oneparcel" target="_blank" rel="noopener noreferrer">CuriosityLabs feedback site</a>, a separate site run by the same operator. Whatever you write there is handled under that site&rsquo;s own notice, not through OneParcel, and OneParcel does not receive it.</p>
 <h3 id="analytics">Visit statistics (only if you allow them)</h3>
 <p>If you press &ldquo;Allow analytics&rdquo;, the site loads <strong>Vercel Web Analytics</strong>, which counts visits. It records things like the page that was opened, the page you came from, your approximate country, and your device type, browser and operating system. Vercel describes this analytics as cookie-free and not tracking you across other websites. Tracking numbers are never part of it, because no page address on OneParcel ever contains one. The question appears by itself on your first visit. If you press &ldquo;No thanks&rdquo;, analytics is never loaded. A &ldquo;Do Not Track&rdquo; or &ldquo;Global Privacy Control&rdquo; signal from your browser never switches it on.</p>
 <h3 id="hosting">Hosting</h3>
