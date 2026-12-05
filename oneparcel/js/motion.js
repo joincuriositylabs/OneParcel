@@ -10,7 +10,8 @@
 
   // ── 1. loader: draws the OP mark, leaves once the page is ready (shorter after the first page of a visit)
   var started = performance.now();
-  var MIN = reduce ? 0 : (seen ? 380 : 1050);
+  var MIN = reduce ? 0 : (seen ? 650 : 1500);   // long enough for the whole animation to play, every time
+  if (seen && loader) loader.classList.add('quick');   // later pages of a visit play the same animation, just faster
   var hidden = false;
   function hideLoader() {
     if (hidden || !loader) return;
@@ -22,8 +23,15 @@
       setTimeout(function () { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 700);
     }, wait);
   }
-  if (document.readyState === 'complete') hideLoader(); else window.addEventListener('load', hideLoader);
-  setTimeout(hideLoader, 4000);
+  // Don't wait for the window 'load' event (images and other files make it take anywhere from instant to many seconds):
+  // the page is ready once it is parsed and its fonts are in, and the loader never stays longer than MAX.
+  var MAX = 2200;
+  function whenReady() {
+    var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fonts.then(hideLoader, hideLoader);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenReady); else whenReady();
+  setTimeout(hideLoader, MAX);
 
   // ── 2. scroll progress + back to top
   var bar = document.createElement('div'); bar.className = 'op-progress'; bar.setAttribute('aria-hidden', 'true');

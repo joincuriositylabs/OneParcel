@@ -13,7 +13,7 @@
   background: var(--bg, #0a0a0b);
   transition: opacity 0.45s var(--ease-io), visibility 0s linear 0.45s;
   /* safety net: if scripts fail, the loader still leaves by itself */
-  animation: opLoaderFailsafe 0.01s linear 5s forwards;
+  animation: opLoaderFailsafe 0.01s linear 3.5s forwards;
 }
 .op-loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
 .op-loader-logo { width: min(46vw, 210px); height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(225, 6, 0, 0.35)); animation: opLogoPulse 1.6s ease-in-out infinite; }
@@ -21,6 +21,10 @@
 .op-loader-logo .d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: opDraw 0.95s var(--ease-io) forwards; }
 .op-loader-logo .d2 { animation-delay: 0.22s; }
 .op-loader-logo .d3 { animation-delay: 0.5s; animation-duration: 0.55s; }
+.op-loader.quick .op-loader-logo .d { animation-duration: 0.45s; }
+.op-loader.quick .op-loader-logo .d2 { animation-delay: 0.1s; }
+.op-loader.quick .op-loader-logo .d3 { animation-delay: 0.22s; animation-duration: 0.3s; }
+.op-loader.quick .op-loader-by { animation-delay: 0.3s; animation-duration: 0.25s; }
 .op-loader-by { margin-top: -6px; font-family: var(--mono, ui-monospace, monospace); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text2, #9a9aa6); opacity: 0; animation: opLoaderBy 0.5s ease 0.7s forwards; }
 @keyframes opLoaderBy { to { opacity: 1; } }
 .op-loader-bar { position: relative; width: min(46vw, 210px); height: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
