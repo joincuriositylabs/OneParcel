@@ -10,8 +10,7 @@
 
   // ── 1. loader: draws the OP mark, leaves once the page is ready (shorter after the first page of a visit)
   var started = performance.now();
-  var MIN = reduce ? 0 : (seen ? 650 : 1500);   // long enough for the whole animation to play, every time
-  if (seen && loader) loader.classList.add('quick');   // later pages of a visit play the same animation, just faster
+  var MIN = reduce ? 0 : 1400;   // the same full animation on every page, every time
   var hidden = false;
   function hideLoader() {
     if (hidden || !loader) return;

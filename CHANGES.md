@@ -1,6 +1,6 @@
 # Latest (loader timing)
 
-- Loading screen now takes a steady time: it no longer waits for every image/file to finish (that made it anywhere from instant to very slow). It leaves when the page and fonts are ready, after the full animation has played (about 1.5s on the first page of a visit, about 0.65s on later pages with the same animation sped up), and never later than 2.2s.
+- Loading screen: same original animation on every page, always shown for 1.4s (no sped-up version), and it no longer waits for every image/file to finish. Never later than 2.2s.
 
 # Latest (suggestions link)
 
