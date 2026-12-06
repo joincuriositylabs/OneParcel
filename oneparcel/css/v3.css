@@ -161,3 +161,37 @@ body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hi
 
 /* Hindi / Bengali blocks inside the legal pages: use the body font, the display font has no such glyphs */
 [lang="hi"] h3, [lang="bn"] h3 { font-family: var(--sans, system-ui), system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
+
+/* PHONES: same cards as the website; only the way you read them changes (swipe sideways instead of a long scroll) */
+@media (max-width: 699px) {
+  #couriers .ledger, #how .how, .features .features-grid {
+    display: grid !important;
+    grid-auto-flow: column;
+    gap: 12px !important;
+    margin-left: -1.1rem; margin-right: -1.1rem;
+    padding: 4px 1.1rem 14px !important;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 1.1rem;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  #couriers .ledger::-webkit-scrollbar, #how .how::-webkit-scrollbar, .features .features-grid::-webkit-scrollbar { display: none; }
+  #couriers .ledger > *, #how .how > *, .features .features-grid > * { scroll-snap-align: start; }
+
+  /* Sector 01: the website's courier cards, two rows */
+  #couriers .ledger { grid-template-rows: repeat(2, max-content); align-content: start; grid-template-columns: none !important; grid-auto-columns: 168px; }
+  #couriers .ledger-row:nth-child(even) { transform: none; }
+  #couriers .ledger-row { height: 72px; box-sizing: border-box; }
+  #couriers .ledger-name { font-size: 15px; }
+
+  /* Sectors 02 and 03: the website's cards, one wide card at a time with the next one peeking in */
+  #how .how { grid-template-rows: none; grid-template-columns: none !important; grid-auto-columns: 82%; align-items: stretch; }
+  .features .features-grid { grid-template-columns: none !important; grid-auto-columns: 80%; align-items: stretch; }
+}
+
+/* hero buttons on phones: "Open full tracker" and "See couriers" sit side by side, each on one line */
+@media (max-width: 699px) {
+  .hero.landing .hero-actions { flex-direction: row !important; align-items: stretch; gap: 10px; flex-wrap: nowrap; }
+  .hero.landing .hero-actions .btn { flex: 1 1 0 !important; min-width: 0; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; font-size: 14px; }
+  html:not(:lang(en)) .hero.landing .hero-actions .btn { white-space: normal; line-height: 1.2; }
+}
+@media (max-width: 360px) { .hero.landing .hero-actions .btn { font-size: 12.5px; padding-left: 6px !important; padding-right: 6px !important; } }

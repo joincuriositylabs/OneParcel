@@ -1,3 +1,11 @@
+# Latest (hero buttons on phones)
+
+- "Open full tracker" and "See couriers" now sit side by side on one row on phones, each label on a single line (checked down to 320px wide). In Hindi/Bengali the labels may wrap if they need to.
+
+# Latest (phone layouts)
+
+- Phones keep the website's exact card design and all text. Only the reading layout changes: Sector 01 courier cards, Sector 02 steps and Sector 03 features are sideways swipe rows (cards snap one at a time with the next one peeking in). Hero buttons "Open full tracker" / "See couriers" sit on one row. Tablets and desktop are unchanged.
+
 # Latest (hero track)
 
 - Removed the 5-6 dashes (the dashed start line) from the race-track drawing behind the hero. The track and the lapping car stay.
