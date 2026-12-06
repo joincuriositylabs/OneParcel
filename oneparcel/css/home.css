@@ -97,8 +97,7 @@
   pointer-events: none;
 }
 .circuit-glow { fill: none; stroke: var(--accent-color, var(--f1-red)); stroke-width: 16; stroke-linejoin: round; opacity: 0.16; }
-.circuit-line { fill: none; stroke: var(--accent-color, var(--f1-red)); stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 2 0; }
-.circuit-start { stroke: var(--text); stroke-width: 5; stroke-dasharray: 5 5; opacity: 0.85; }
+.circuit-line { fill: none; stroke: var(--accent-color, var(--f1-red)); stroke-width: 4; stroke-linejoin: round; }
 .circuit-car { fill: #fff; stroke: var(--accent-color, var(--f1-red)); stroke-width: 3; }
 
 /* the timing board (wide screens only) */

@@ -1,3 +1,7 @@
+# Latest (hero track)
+
+- Removed the 5-6 dashes (the dashed start line) from the race-track drawing behind the hero. The track and the lapping car stay.
+
 # Latest (loader timing)
 
 - Loading screen: same original animation on every page, always shown for 1.4s (no sped-up version), and it no longer waits for every image/file to finish. Never later than 2.2s.
