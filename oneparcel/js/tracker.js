@@ -177,16 +177,29 @@ input.addEventListener('click', () => { if (input.readOnly && !input.value) open
 onLangChange(renderCopyBtn);
 
 // ── SHARE ──
-function shareTracking() {
+// Shares a OneParcel link with the courier selected and the number filled in, not the courier's own website.
+function shareLink(courier, val) {
+  return location.origin + location.pathname + '?courier=' + encodeURIComponent(courier) + '&awb=' + encodeURIComponent(val);
+}
+
+async function shareTracking() {
   const val = input.value.trim();
   if (!val) { err.textContent = t('errShare'); return; }
-  const url = couriers[activeCourier].url(val);
-  try {
-    navigator.clipboard.writeText(url);
-    const copied = document.getElementById('shareCopied');
-    copied.style.display = 'inline';
-    setTimeout(() => { copied.style.display = 'none'; }, 2500);
-  } catch { window.open(url, '_blank', 'noopener,noreferrer'); }
+  err.textContent = '';
+  const url = shareLink(activeCourier, val);
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  if (!ok) { window.prompt(t('shareBtn'), url); return; }
+  const copied = document.getElementById('shareCopied');
+  copied.style.display = 'inline';
+  setTimeout(() => { copied.style.display = 'none'; }, 2500);
 }
 
 // ── TRACK ──
@@ -210,8 +223,17 @@ function track() {
 
 // ── INIT ──
 document.addEventListener('DOMContentLoaded', () => {
-  const fromUrl = new URLSearchParams(location.search).get('courier');
-  if (fromUrl && couriers[fromUrl]) selectCourier(fromUrl);
+  const params = new URLSearchParams(location.search);
+  const fromUrl = params.get('courier');
+  if (fromUrl && couriers[fromUrl]) {
+    selectCourier(fromUrl);
+    // a shared link carries the number too: fill it in so the page opens ready to track
+    const awb = (params.get('awb') || '').trim().slice(0, 80);
+    if (awb) {
+      input.value = awb;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
   else initEmpty();
 });
 
