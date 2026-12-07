@@ -1,3 +1,9 @@
+# Latest (tracking page redesign)
+
+- Courier picker is now a grid of tiles, each with a large team-colour code and the courier name; the 01/02/03 progress bar is removed from the pit wall.
+
+- Tracking page redesigned in the homepage's timing-board style (`css/track-board.css`, loaded last, only on `track.html`): left-aligned headline, auto detection as one bar with the button beside the box, the courier picker as one board with hairline rows and a team-colour code, and a console on the right with a top edge in the chosen courier's colour. No script changes; all buttons, ids and languages work as before.
+
 # Latest (hero buttons on phones)
 
 - "Open full tracker" and "See couriers" now sit side by side on one row on phones, each label on a single line (checked down to 320px wide). In Hindi/Bengali the labels may wrap if they need to.

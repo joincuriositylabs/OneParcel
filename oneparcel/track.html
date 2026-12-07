@@ -59,8 +59,9 @@
 <link rel="stylesheet" href="css/legal.css"/>
 <link rel="stylesheet" href="css/motion.css"/>
 <link rel="stylesheet" href="css/v3.css"/>
+<link rel="stylesheet" href="css/track-board.css"/>
 </head>
-<body>
+<body class="track-page">
 <div class="op-loader" id="opLoader" role="presentation" aria-hidden="true">
   <svg class="op-loader-logo" viewBox="28.5 8 242 101" focusable="false"><g transform="translate(8.6 0)"><g transform="translate(40 0) skewX(-20)" fill="none" stroke="#e10600" stroke-linejoin="miter"><rect class="d d1" pathLength="1" x="18" y="36" width="68" height="62" rx="29" stroke-width="19"/><path class="d d2" pathLength="1" d="M120 106V44h44a23 23 0 0 1 0 46H120" stroke-width="19"/><path class="d d3" pathLength="1" d="M22 16H224" stroke-width="14"/></g></g></svg>
   <div class="op-loader-by" lang="en" translate="no">A CuriosityLabs Product</div>
@@ -149,52 +150,52 @@
   <!-- COURIER SELECTOR -->
   <div class="sector sector-page"><span class="sector-num"><span data-i18n="secWord">Sector</span> 02</span><span class="sector-name" data-i18n="secGrid">The Grid</span></div>
   <div class="courier-selector">
-    <button class="courier-btn" style="--c:#0066CC" id="btn-bluedart" onclick="selectCourierAnimated('bluedart')">
+    <button class="courier-btn" style="--c:#0066CC" id="btn-bluedart" data-code="BLU" onclick="selectCourierAnimated('bluedart')">
       <span class="courier-dot" style="background:#0066CC;"></span>BlueDart
     </button>
-    <button class="courier-btn" style="--c:#0EA5E9" id="btn-dtdc" onclick="selectCourierAnimated('dtdc')">
+    <button class="courier-btn" style="--c:#0EA5E9" id="btn-dtdc" data-code="DTD" onclick="selectCourierAnimated('dtdc')">
       <span class="courier-dot" style="background:#0EA5E9;"></span>DTDC
     </button>
-    <button class="courier-btn" style="--c:#E31837" id="btn-delhivery" onclick="selectCourierAnimated('delhivery')">
+    <button class="courier-btn" style="--c:#E31837" id="btn-delhivery" data-code="DEL" onclick="selectCourierAnimated('delhivery')">
       <span class="courier-dot" style="background:#E31837;"></span>Delhivery
     </button>
-    <button class="courier-btn" style="--c:#0f9d58" id="btn-ekart" onclick="selectCourierAnimated('ekart')">
+    <button class="courier-btn" style="--c:#0f9d58" id="btn-ekart" data-code="EKA" onclick="selectCourierAnimated('ekart')">
       <span class="courier-dot" style="background:#0f9d58;"></span>Ekart
     </button>
-    <button class="courier-btn" style="--c:#FFCC00" id="btn-dhl" onclick="selectCourierAnimated('dhl')">
+    <button class="courier-btn" style="--c:#FFCC00" id="btn-dhl" data-code="DHL" onclick="selectCourierAnimated('dhl')">
       <span class="courier-dot" style="background:#FFCC00;"></span>DHL
     </button>
-    <button class="courier-btn" style="--c:#F97316" id="btn-xpressbees" onclick="selectCourierAnimated('xpressbees')">
+    <button class="courier-btn" style="--c:#F97316" id="btn-xpressbees" data-code="XPR" onclick="selectCourierAnimated('xpressbees')">
       <span class="courier-dot" style="background:#F97316;"></span>Xpressbees
     </button>
-    <button class="courier-btn" style="--c:#9F2089" id="btn-valmo" onclick="selectCourierAnimated('valmo')">
+    <button class="courier-btn" style="--c:#9F2089" id="btn-valmo" data-code="VAL" onclick="selectCourierAnimated('valmo')">
       <span class="courier-dot" style="background:#9F2089;"></span>Valmo
     </button>
-    <button class="courier-btn" style="--c:#4D148C" id="btn-fedex" onclick="selectCourierAnimated('fedex')">
+    <button class="courier-btn" style="--c:#4D148C" id="btn-fedex" data-code="FED" onclick="selectCourierAnimated('fedex')">
       <span class="courier-dot" style="background:#4D148C;"></span>FedEx
     </button>
-    <button class="courier-btn" style="--c:#E31837" id="btn-aramex" onclick="selectCourierAnimated('aramex')">
+    <button class="courier-btn" style="--c:#E31837" id="btn-aramex" data-code="ARA" onclick="selectCourierAnimated('aramex')">
       <span class="courier-dot" style="background:#E31837;"></span>Aramex
     </button>
-    <button class="courier-btn" style="--c:#C79A60" id="btn-ups" onclick="selectCourierAnimated('ups')">
+    <button class="courier-btn" style="--c:#C79A60" id="btn-ups" data-code="UPS" onclick="selectCourierAnimated('ups')">
       <span class="courier-dot" style="background:#C79A60;"></span>UPS
     </button>
-    <button class="courier-btn" style="--c:#FF9900" id="btn-amazon" onclick="selectCourierAnimated('amazon')">
+    <button class="courier-btn" style="--c:#FF9900" id="btn-amazon" data-code="AMA" onclick="selectCourierAnimated('amazon')">
       <span class="courier-dot" style="background:#FF9900;"></span>Amazon Shipping
     </button>
-    <button class="courier-btn" style="--c:#C41E5A" id="btn-picoxpress" onclick="selectCourierAnimated('picoxpress')">
+    <button class="courier-btn" style="--c:#C41E5A" id="btn-picoxpress" data-code="PIC" onclick="selectCourierAnimated('picoxpress')">
       <span class="courier-dot" style="background:#C41E5A;"></span>Pico Xpress
     </button>
-    <button class="courier-btn" style="--c:#84CC16" id="btn-blitz" onclick="selectCourierAnimated('blitz')">
+    <button class="courier-btn" style="--c:#84CC16" id="btn-blitz" data-code="BLI" onclick="selectCourierAnimated('blitz')">
       <span class="courier-dot" style="background:#84CC16;"></span>Blitz
     </button>
-    <button class="courier-btn" style="--c:#14B8A6" id="btn-shadowfax" onclick="selectCourierAnimated('shadowfax')">
+    <button class="courier-btn" style="--c:#14B8A6" id="btn-shadowfax" data-code="SHA" onclick="selectCourierAnimated('shadowfax')">
       <span class="courier-dot" style="background:#14B8A6;"></span>Shadowfax
     </button>
-    <button class="courier-btn" style="--c:#C1272D" id="btn-indiapost" onclick="selectCourierAnimated('indiapost')">
+    <button class="courier-btn" style="--c:#C1272D" id="btn-indiapost" data-code="IND" onclick="selectCourierAnimated('indiapost')">
       <span class="courier-dot" style="background:#C1272D;"></span>India Post
     </button>
-    <button class="courier-btn" style="--c:#6D4AFF" id="btn-shiprocket" onclick="selectCourierAnimated('shiprocket')">
+    <button class="courier-btn" style="--c:#6D4AFF" id="btn-shiprocket" data-code="SHI" onclick="selectCourierAnimated('shiprocket')">
       <span class="courier-dot" style="background:#6D4AFF;"></span>Shiprocket
     </button>
   </div>
