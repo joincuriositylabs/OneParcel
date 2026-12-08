@@ -193,18 +193,18 @@ async function copyText(text) {
   return ok;
 }
 
-// Copies the link; on phones and tablets it also opens the device's share sheet (WhatsApp, Messages, Mail...).
+// Phones and tablets: open the device's share sheet only (WhatsApp, Messages, Mail...).
+// Desktop, or any browser without a share sheet: copy the link and show "Link copied".
 async function shareTracking() {
   const val = input.value.trim();
   if (!val) { err.textContent = t('errShare'); return; }
   err.textContent = '';
   const url = shareLink(activeCourier, val);
-  // both start in the same tap, because browsers only allow the share sheet straight after a tap
-  const copying = copyText(url);
-  const sheet = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;   // share sheet on phones and tablets only, not desktop browsers
-  if (sheet) navigator.share({ title: couriers[activeCourier].name + ' · OneParcel', url }).catch(() => {});
-  const ok = await copying;
-  if (!ok) { if (!sheet) window.prompt(t('shareBtn'), url); return; }
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: couriers[activeCourier].name + ' · OneParcel', url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }   // closed the sheet: do nothing; any other failure falls through to copying
+  }
+  if (!(await copyText(url))) { window.prompt(t('shareBtn'), url); return; }
   const copied = document.getElementById('shareCopied');
   copied.style.display = 'inline';
   setTimeout(() => { copied.style.display = 'none'; }, 2500);
