@@ -1,5 +1,7 @@
 # Latest (tracking page redesign)
 
+- After a courier's page opens (Track, bulk, Recent, quick track, auto-detect), a small card asks "Found your parcel?" with **Give feedback** (opens the feedback form) and **Refer a friend** (`js/postTrack.js`). It waits until the person is back on the tab, shows once, then stays away for 7 days if closed or 30 days if used. The only thing saved is that date (`op_ask`, now listed in the Cookie policy). Translated in English, Hindi and Bengali.
+
 - Scroll bar is red (#b3140f) on every page (`css/v3.css`).
 
 - New "Refer a friend" button in the footer of every page (`js/refer.js`). On phones and tablets it opens the share sheet with a short message and `/?ref=friend`; on desktop it copies that link and shows "Link copied". Translated in English, Hindi and Bengali.

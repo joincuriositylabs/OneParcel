@@ -201,3 +201,22 @@ body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hi
 .footer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0.25rem 0 0.9rem; }
 .footer-actions .footer-suggest { margin: 0; }
 .footer-refer { background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+
+/* ── after-tracking card: feedback + refer a friend ── */
+.ask {
+  position: fixed; right: 20px; bottom: 84px; z-index: 70; width: min(360px, calc(100vw - 32px)); padding: 18px 18px 16px;
+  background: var(--bg2); border: 1px solid var(--border2); border-top: 3px solid var(--f1-red); border-radius: 8px;
+  box-shadow: 0 28px 60px -26px rgba(0, 0, 0, 0.75); opacity: 0; transform: translateY(14px); transition: opacity 0.22s, transform 0.22s;
+}
+.ask.on { opacity: 1; transform: none; }
+.ask-x { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 6px; color: var(--text2); font-size: 22px; line-height: 1; cursor: pointer; }
+.ask-x:hover { color: var(--text); background: var(--bg3); }
+.ask-title { margin: 0 34px 4px 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--text); }
+.ask-text { margin: 0 0 14px; color: var(--text2); font-size: 14px; line-height: 1.45; }
+.ask-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ask-btn { flex: 1 1 140px; min-height: 44px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--border2); background: none; color: var(--text); font: inherit; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; }
+.ask-btn:hover { background: var(--bg3); }
+.ask-primary { background: var(--f1-red); border-color: var(--f1-red); color: #fff; }
+.ask-primary:hover { background: var(--f1-red-dark); border-color: var(--f1-red-dark); }
+@media (max-width: 639px) { .ask { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .ask { transition: none; transform: none; } }
