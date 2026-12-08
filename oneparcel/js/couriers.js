@@ -239,6 +239,17 @@ const couriers = {
   },
 };
 
+// Every link out to a courier carries utm_source, so the courier can see the visit came from OneParcel
+// (the links open with noreferrer, so this is the only way they can tell). Change the value here if the site moves.
+const UTM_SOURCE = 'oneparcel.vercel.app';
+function withUtm(u) {
+  if (typeof u !== 'string' || /[?&]utm_source=/.test(u)) return u;
+  const h = u.indexOf('#');
+  const base = h < 0 ? u : u.slice(0, h), hash = h < 0 ? '' : u.slice(h);
+  return base + (base.includes('?') ? '&' : '?') + 'utm_source=' + UTM_SOURCE + hash;
+}
+Object.values(couriers).forEach(c => { const raw = c.url; c.url = (...a) => withUtm(raw(...a)); });
+
 
 // ── Readable colours from a courier colour (WCAG AA: 4.5:1 for normal text) ──
 function _rgb(hex) { hex = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)); }
