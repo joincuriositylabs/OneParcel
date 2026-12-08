@@ -182,21 +182,29 @@ function shareLink(courier, val) {
   return location.origin + location.pathname + '?courier=' + encodeURIComponent(courier) + '&awb=' + encodeURIComponent(val);
 }
 
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
+
+// Copies the link; on phones and tablets it also opens the device's share sheet (WhatsApp, Messages, Mail...).
 async function shareTracking() {
   const val = input.value.trim();
   if (!val) { err.textContent = t('errShare'); return; }
   err.textContent = '';
   const url = shareLink(activeCourier, val);
-  let ok = false;
-  try { await navigator.clipboard.writeText(url); ok = true; }
-  catch {
-    const ta = document.createElement('textarea');
-    ta.value = url; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px';
-    document.body.appendChild(ta); ta.select();
-    try { ok = document.execCommand('copy'); } catch {}
-    ta.remove();
-  }
-  if (!ok) { window.prompt(t('shareBtn'), url); return; }
+  // both start in the same tap, because browsers only allow the share sheet straight after a tap
+  const copying = copyText(url);
+  const sheet = !!navigator.share && window.matchMedia('(pointer: coarse)').matches;   // share sheet on phones and tablets only, not desktop browsers
+  if (sheet) navigator.share({ title: couriers[activeCourier].name + ' · OneParcel', url }).catch(() => {});
+  const ok = await copying;
+  if (!ok) { if (!sheet) window.prompt(t('shareBtn'), url); return; }
   const copied = document.getElementById('shareCopied');
   copied.style.display = 'inline';
   setTimeout(() => { copied.style.display = 'none'; }, 2500);

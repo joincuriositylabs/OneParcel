@@ -1,5 +1,7 @@
 # Latest (tracking page redesign)
 
+- "Share tracking link" copies the link and on phones and tablets also opens the device share sheet (WhatsApp, Messages, Mail...). On desktop it only copies the link and shows "Link copied".
+
 - Every link out to a courier now ends in `utm_source=oneparcel.vercel.app` (added once in `js/couriers.js`, so Track, bulk, Recent, quick track and auto-detect all get it). Change `UTM_SOURCE` there if the domain changes.
 
 - "Share tracking link" now copies a OneParcel link (`track.html?courier=bluedart&awb=...`) instead of the courier's own website. Opening it selects the courier and fills in the number, ready to track.
