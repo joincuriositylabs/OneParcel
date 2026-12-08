@@ -1,5 +1,11 @@
 # Latest (tracking page redesign)
 
+- Scroll bar is red (#b3140f) on every page (`css/v3.css`).
+
+- New "Refer a friend" button in the footer of every page (`js/refer.js`). On phones and tablets it opens the share sheet with a short message and `/?ref=friend`; on desktop it copies that link and shows "Link copied". Translated in English, Hindi and Bengali.
+
+- The courier name list is removed from the footer of every page.
+
 - "Share tracking link" copies the link and on phones and tablets opens only the device share sheet (WhatsApp, Messages, Mail...), with no copying. On desktop it copies the link and shows "Link copied".
 
 - Every link out to a courier now ends in `utm_source=oneparcel.vercel.app` (added once in `js/couriers.js`, so Track, bulk, Recent, quick track and auto-detect all get it). Change `UTM_SOURCE` there if the domain changes.
