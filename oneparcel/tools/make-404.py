@@ -11,9 +11,10 @@ h = re.sub(r'<title>.*?</title>', '<title>Page not found · OneParcel</title>\n<
 h = h.replace('<meta name="viewport" content="width=device-width, initial-scale=1.0"/>', '<meta name="viewport" content="width=device-width, initial-scale=1.0"/>\n<base href="/"/>', 1)
 h = h.replace('<a class="skip-link" href="#main"', '<a class="skip-link" href="#main" onclick="document.getElementById(\'main\').focus();return false"', 1)
 main = '''<main id="main" tabindex="-1" class="support nf">
-  <p class="nf-code" aria-hidden="true">404</p>
+  <p class="nf-code" aria-hidden="true">4<span class="nf-wheel">0</span>4</p>
   <h1 data-i18n="nfTitle">Wrong turn.</h1>
   <p class="support-lead" data-i18n="nfText">This page is not on the grid. Track your parcel from the tracker instead.</p>
+  <p class="nf-joke" role="status"></p>
   <div class="nf-actions"><a class="nf-btn nf-primary" href="track" data-i18n="navTrack">Track a parcel</a><a class="nf-btn" href="./" data-i18n="nfHome">Back to home</a></div>
 </main>'''
 h, n = re.subn(r'<main id="main".*?</main>', lambda m: main, h, count=1, flags=re.S); assert n == 1

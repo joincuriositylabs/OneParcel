@@ -231,3 +231,19 @@ body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hi
 .nf-btn:hover { background: var(--bg3); }
 .nf-primary { background: var(--f1-red); border-color: var(--f1-red); color: #fff; }
 .nf-primary:hover { background: var(--f1-red-dark); border-color: var(--f1-red-dark); }
+
+/* ── easter eggs ── */
+.op-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 80; max-width: min(92vw, 460px); padding: 12px 18px; text-align: center; font-size: 14px; line-height: 1.4;
+  color: var(--text); background: var(--bg2); border: 1px solid var(--border2); border-left: 3px solid var(--f1-red); border-radius: 8px; box-shadow: 0 20px 50px -22px rgba(0, 0, 0, 0.75);
+  opacity: 0; transform: translate(-50%, 14px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.op-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.op-rain { position: fixed; top: -12vh; z-index: 79; pointer-events: none; animation: opFall linear forwards; }
+@keyframes opFall { to { transform: translateY(125vh) rotate(var(--r, 360deg)); } }
+.op-stripe { position: fixed; top: 0; left: -30%; width: 30%; height: 4px; z-index: 90; background: var(--f1-red); pointer-events: none; animation: opStripe 0.8s ease-in forwards; }
+@keyframes opStripe { to { left: 110%; } }
+.op-spin { animation: opWheel 0.9s ease-out; transform-origin: center; }
+@keyframes opWheel { to { transform: rotate(720deg); } }
+.nf-code { cursor: pointer; user-select: none; -webkit-user-select: none; }
+.nf-wheel { display: inline-block; }
+.nf-wheel.go { animation: opWheel 0.9s ease-out; }
+.nf-joke { min-height: 1.5em; margin: 0.9rem 0 0; color: var(--text2); font-size: 15px; font-style: italic; }

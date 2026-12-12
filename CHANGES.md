@@ -1,5 +1,14 @@
 # Latest (tracking page redesign)
 
+- **Easter eggs** (all in `js/nav.js`, no extra files; nothing is saved or sent; English, Hindi and Bengali; skipped animations when "Pause animations" is on or the device asks for reduced motion):
+  - Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes it rain parcels.
+  - Typing "vroom" (outside a box) sends a red racing stripe across the top.
+  - Five quick clicks on the footer logo: "Box, box, box!" and the logo spins.
+  - Silly tracking numbers (1234567890, all zeros, same digit repeated) get a joke, and tracking still goes ahead.
+  - 404 page: click the big 404 to spin the 0 and get a new joke each time.
+  - The tab title says "Come back! Your parcel misses you" when you switch away (not on the legal or 404 pages).
+  - A friendly note in the browser console.
+
 - **404 page:** `404.html` is a branded "Wrong turn." page (red 404, Track a parcel and Back to home buttons, header and footer, dark and light, English/Hindi/Bengali). Vercel shows it automatically for any address that does not exist, including deep ones like `/a/b/c`. It is built by `tools/make-404.py` from the frame of the terms page (run by `tools/make-seo.py`, so run `make-legal.py` first, then `make-seo.py`).
 
 - **Launch-day checks:** all pages, in dark and light, English/Hindi/Bengali, desktop and phone: no script errors, failed requests or security-policy blocks. All 16 couriers, bulk, recents, QR, keyboard use, language and theme tested; 24 detection unit tests pass.
