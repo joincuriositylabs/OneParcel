@@ -179,7 +179,8 @@ onLangChange(renderCopyBtn);
 // ── SHARE ──
 // Shares a OneParcel link with the courier selected and the number filled in, not the courier's own website.
 function shareLink(courier, val) {
-  return location.origin + location.pathname + '?courier=' + encodeURIComponent(courier) + '&awb=' + encodeURIComponent(val);
+  // the number goes after the #, which browsers never send to a server
+  return location.origin + location.pathname + '?courier=' + encodeURIComponent(courier) + '#awb=' + encodeURIComponent(val);
 }
 
 async function copyText(text) {
@@ -232,17 +233,26 @@ function track() {
 // ── INIT ──
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search);
-  const fromUrl = params.get('courier');
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const fromUrl = params.get('courier');   // a shared link names its courier here
+  const awb = (hash.get('awb') || params.get('awb') || '').trim().slice(0, 80);
+  if (hash.has('awb') || params.has('awb')) {   // the number is read once, then taken out of the address bar and history
+    params.delete('awb');
+    try { history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); } catch {}
+  }
   if (fromUrl && couriers[fromUrl]) {
     selectCourier(fromUrl);
     // a shared link carries the number too: fill it in so the page opens ready to track
-    const awb = (params.get('awb') || '').trim().slice(0, 80);
     if (awb) {
       input.value = awb;
       input.dispatchEvent(new Event('input', { bubbles: true }));
     }
+  } else {
+    initEmpty();
+    // a number with no courier: let Auto Detection work out which courier it is
+    const box = document.getElementById('autoIn');
+    if (awb && box && typeof window.autoDetect === 'function') { box.value = awb; window.autoDetect(); }
   }
-  else initEmpty();
 });
 
 function initEmpty() {

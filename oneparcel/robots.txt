@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oneparcel.vercel.app/sitemap/sitemap.xml

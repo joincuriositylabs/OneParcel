@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../css/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#0a0a0b;color:#f4f4f6;font-family:'DM Sans',sans-serif;position:relative;overflow:hidden}
+.glow{position:absolute;right:-220px;top:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(225,6,0,.34),transparent 62%)}
+.logo{position:absolute;left:72px;top:56px;height:92px}
+h1{position:absolute;left:72px;top:172px;font-family:'Syne',sans-serif;font-weight:800;font-size:74px;line-height:1.04;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+h1 span{color:#e10600}
+p{position:absolute;left:72px;top:446px;font-size:27px;color:#a1a1aa;width:900px;line-height:1.35}
+.row{position:absolute;left:72px;right:72px;bottom:52px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #26262c;padding-top:26px}
+.codes{display:flex;gap:20px;font:800 22px 'Syne',sans-serif}
+.url{font:500 19px 'DM Mono',monospace;color:#a1a1aa;letter-spacing:.04em}
+</style></head><body><div class="glow"></div>
+<img class="logo" src="../logo/oneparcel-logo-white.png" alt="">
+<h1>Track every<br>courier in<br><span>one place</span></h1>
+<p>Paste a number, link or SMS. We find the courier for you.</p>
+<div class="row"><div class="codes" id="codes"></div><div class="url">oneparcel.vercel.app</div></div>
+<script>
+const c=[['BLU','#0066CC'],['DTD','#0EA5E9'],['DEL','#E11D48'],['EKA','#16A34A'],['DHL','#FFCC00'],['XPR','#F97316'],['VAL','#A21CAF'],['FED','#5B21B6']];
+document.getElementById('codes').innerHTML=c.map(x=>`<span style="color:${x[1]}">${x[0]}</span>`).join('');
+</script></body></html>

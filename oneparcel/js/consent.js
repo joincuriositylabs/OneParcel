@@ -61,6 +61,7 @@
     save(yes);
     hide();
     if (yes) loadAnalytics();
+    else if (loaded) { location.reload(); return; }     // said yes earlier, now no: reload so the analytics script already running here stops
     const opener = document.getElementById('opPrivacyBtn');
     if (opener && document.activeElement && box && box.contains(document.activeElement)) opener.focus({ preventScroll: true });
   }
@@ -77,5 +78,7 @@
     if (e.target.closest('#opPrivacyBtn')) { show(true); }
   });
   if (typeof onLangChange === 'function') onLangChange(text);
+  // the same choice changed in another tab: stop analytics here too
+  window.addEventListener('storage', e => { if (e.key === KEY && loaded && !(read() || {}).analytics) location.reload(); });
   window.opConsent = { open: () => show(true), granted: () => (read() || {}).analytics === true };
 })();

@@ -1,5 +1,20 @@
 # Latest (tracking page redesign)
 
+- **404 page:** `404.html` is a branded "Wrong turn." page (red 404, Track a parcel and Back to home buttons, header and footer, dark and light, English/Hindi/Bengali). Vercel shows it automatically for any address that does not exist, including deep ones like `/a/b/c`. It is built by `tools/make-404.py` from the frame of the terms page (run by `tools/make-seo.py`, so run `make-legal.py` first, then `make-seo.py`).
+
+- **Launch-day checks:** all pages, in dark and light, English/Hindi/Bengali, desktop and phone: no script errors, failed requests or security-policy blocks. All 16 couriers, bulk, recents, QR, keyboard use, language and theme tested; 24 detection unit tests pass.
+- **Shared links no longer send the number to the host:** "Share tracking link" now makes `track?courier=bluedart#awb=...`. Browsers never send the part after `#` to a server, and the page removes it from the address bar after reading it. Old `?awb=` links still work. The privacy policy now describes share links and the `utm_source` label on courier links.
+- **Legal pages:** `tools/legal-skeleton.html` now has the current footer (Refer a friend, no courier list). Before this, rebuilding the legal pages with `tools/make-legal.py` would have brought the old footer back.
+- Tile codes (BLU, DTD...) are hidden from screen readers, so each tile is read as just the courier name.
+
+- **Cookie banner:** saying "No thanks" after earlier saying "Allow" now stops analytics straight away (the page reloads, and other open tabs follow). Before, the analytics script that was already running kept going until the visitor left the page. A first-time "No thanks" never loaded analytics and still doesn't.
+- **Sitemap folder:** the sitemap is now `sitemap/sitemap.xml` (listed in `robots.txt`). There are no separate per-courier pages: the site uses the one `track` page.
+
+- **Speed:** the new styles and scripts were folded into files the pages already load (track styles into `css/track-v2.css`, refer/after-tracking scripts into `js/nav.js`), so they add no extra requests. Measured on a throttled phone, the track page now loads as fast as the original.
+- **Search and sharing:** every page has a description, canonical address and share-preview tags (title, text and a 1200x630 image, `logo/og-image.png`), so shared links look right in WhatsApp, Instagram and Google. Adds `sitemap.xml` and `robots.txt`.
+- **Number only:** `track?awb=...` with no courier runs Auto Detection on the number.
+- Refresh the search tags, sitemap and robots.txt with `python3 tools/make-seo.py` after changing a page title or the site address (it holds `BASE`). Rebuild the legal pages with `tools/make-legal.py` first, then run `make-seo.py`. The preview image comes from `tools/og-source.html`.
+
 - After a courier's page opens (Track, bulk, Recent, quick track, auto-detect), a small card asks "Found your parcel?" with **Give feedback** (opens the feedback form) and **Refer a friend** (`js/postTrack.js`). It waits until the person is back on the tab, shows once, then stays away for 7 days if closed or 30 days if used. The only thing saved is that date (`op_ask`, now listed in the Cookie policy). Translated in English, Hindi and Bengali.
 
 - Scroll bar is red (#b3140f) on every page (`css/v3.css`).

@@ -129,3 +129,107 @@
 .track-cols .tracker-card.idle .steps { opacity: 1; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .track-cols .chip-dot, .track-cols .step-num { animation: none !important; } }
 html.motion-paused .track-cols .chip-dot, html.motion-paused .track-cols .step-num { animation: none !important; }
+
+/* ═══ track page: timing-board design (scoped to body.track-page) ═══ */
+/* Track page: timing-board design. Loaded last, applies only to body.track-page (track.html).
+   Same F1 language as the homepage: one courier board, hairline rows, a team-colour edge, a console on the right. */
+
+body.track-page { --tw: 1160px; }
+@media (min-width: 1380px) { body.track-page { --tw: 1240px; } }
+
+/* ── headline block: left-aligned with the columns below ── */
+body.track-page .hero:not(.landing) { justify-content: flex-start; min-height: 0; padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+body.track-page .hero:not(.landing) .hero-tag,
+body.track-page .hero:not(.landing) h1,
+body.track-page .hero:not(.landing) .hero-sub { width: 100%; max-width: var(--tw); text-align: left; }
+body.track-page .hero:not(.landing) .hero-tag { background: none !important; border: 0 !important; padding: 0; justify-content: flex-start; color: var(--text2) !important; margin-bottom: 0.9rem; }
+body.track-page .hero:not(.landing) h1 { font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1; }
+body.track-page .hero:not(.landing) h1 > span:first-child { margin-left: 0; }
+body.track-page:has(#trackerCard.idle) .hero h1 .accent { color: var(--f1-red-text); }
+body.track-page .hero:not(.landing) .hero-sub { margin: 0 0 0.2rem; min-height: 0; }
+
+/* ── columns ── */
+body.track-page .track-cols { max-width: var(--tw); }
+body.track-page .track-cols .sector-page { margin: 1.5rem 0 0.75rem; }
+
+/* ── auto detection: one bar, input and button on the same line ── */
+body.track-page .track-cols .auto-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: stretch;
+  padding: 1.2rem 1.4rem 1.3rem; background: var(--bg2); border: 1px solid var(--border2);
+  border-top: 3px solid var(--f1-red); border-radius: 8px !important; box-shadow: none;
+}
+body.track-page .auto-card .auto-head, body.track-page .auto-card .auto-title, body.track-page .auto-card .auto-sub,
+body.track-page .auto-card .auto-err, body.track-page .auto-card .auto-result { grid-column: 1 / -1; }
+body.track-page .auto-card .auto-badge { background: none; border: 0; padding: 0; color: var(--f1-red-text); font-size: 11px; letter-spacing: 0.12em; }
+body.track-page .auto-card .auto-title { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); letter-spacing: -0.02em; margin: 0.35rem 0 0.4rem; }
+body.track-page .auto-card .auto-sub { color: var(--text2); max-width: none; margin-bottom: 0.9rem; }
+body.track-page .auto-card .auto-err { margin: 0; min-height: 0; }
+body.track-page .auto-card .auto-err:not(:empty) { margin-top: 8px; }
+body.track-page .auto-card .auto-input-wrap { grid-column: 1; }
+body.track-page .auto-card .auto-input-wrap input { min-height: 52px; border-radius: 6px !important; }
+body.track-page .auto-card .auto-btn { grid-column: 2; width: auto; min-height: 52px; padding: 0 1.7rem; background: var(--f1-red); color: #fff; border: 0; border-radius: 6px !important; white-space: nowrap; }
+body.track-page .auto-card .auto-btn:hover { background: var(--f1-red-dark); }
+@media (max-width: 639px) {
+  body.track-page .track-cols .auto-card { grid-template-columns: minmax(0, 1fr); padding: 1.15rem 1.1rem 1.2rem; }
+  body.track-page .auto-card .auto-btn { grid-column: 1; margin-top: 10px; }
+}
+
+/* ── the grid: courier tiles, big team-colour code, name underneath ── */
+body.track-page .track-cols .courier-selector {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: none; margin: 0;
+  background: none; border: 0; border-radius: 0; overflow: visible;
+}
+body.track-page .track-cols .courier-btn:last-child:nth-child(3n+1) { grid-column: auto; }
+body.track-page .track-cols .courier-btn {
+  position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; row-gap: 5px;
+  min-height: 84px; padding: 13px 14px !important; border: 1px solid var(--border2) !important; border-radius: 8px !important;
+  background: var(--bg2); color: var(--text2); font-size: 13px; font-weight: 500; text-align: left; line-height: 1.2;
+  transform: none; box-shadow: none; overflow: hidden;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+body.track-page .track-cols .courier-btn::before {
+  content: attr(data-code) !important; content: attr(data-code) / "" !important; flex: none !important; position: static; width: auto; height: auto; margin: 0; min-width: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0;
+  font: 800 24px/1 var(--display); letter-spacing: 0.01em; text-align: left; text-transform: none; color: var(--c);
+}
+body.track-page .track-cols .courier-btn::after {
+  display: block !important; content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: auto; height: 3px; margin: 0; border-radius: 0;
+  background: var(--c); opacity: 0; transform: none; transition: opacity 0.18s;
+}
+body.track-page .track-cols .courier-btn:hover { background: color-mix(in srgb, var(--c) 9%, var(--bg2)); border-color: color-mix(in srgb, var(--c) 55%, var(--border2)) !important; color: var(--text); transform: none; box-shadow: none; }
+body.track-page .track-cols .courier-btn.active-courier { background: color-mix(in srgb, var(--c) 18%, var(--bg2)) !important; border-color: var(--c) !important; color: var(--text); box-shadow: none !important; }
+body.track-page .track-cols .courier-btn.active-courier::after { opacity: 1; }
+@media (max-width: 639px) {
+  body.track-page .track-cols .courier-selector { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  body.track-page .track-cols .courier-btn { min-height: 70px; padding: 11px 12px !important; font-size: 12.5px; }
+  body.track-page .track-cols .courier-btn::before { font-size: 20px; }
+}
+
+/* ── pit wall: a console with a team-colour top edge ── */
+body.track-page .track-cols .tracker-card,
+body.track-page .track-cols .tracker-card:not(.idle) {
+  background: var(--bg2) !important; border: 1px solid var(--border2); border-top: 3px solid var(--accent-color, var(--f1-red));
+  border-radius: 8px !important; box-shadow: 0 28px 60px -34px rgba(0, 0, 0, 0.75) !important; padding: 1.4rem;
+}
+body.track-page .track-cols .tracker-card.idle { border-top-color: var(--border2); }
+body.track-page .track-cols .active-courier-chip { border-radius: 4px; }
+body.track-page .track-cols .input-wrap input { font-family: var(--mono); font-size: 21px; letter-spacing: 0.04em; border-radius: 6px; }
+body.track-page .track-cols .track-btn { height: 58px; border-radius: 6px !important; }
+
+/* ── auto detection row: input, scan, paste and Detect share one 52px line ── */
+body.track-page .auto-card .auto-input-wrap { display: flex; align-items: center; gap: 8px; padding: 0; margin: 0; height: 52px; }
+body.track-page .auto-card .auto-input-wrap input { flex: 1 1 auto; min-width: 0; height: 52px; min-height: 0; margin: 0; }
+body.track-page .auto-card .auto-input-wrap .auto-icon { flex: none; width: 52px; height: 52px; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px !important; }
+body.track-page .auto-card .auto-btn { align-self: center; height: 52px; min-height: 0; margin: 0; }
+@media (max-width: 639px) { body.track-page .auto-card .auto-btn { margin-top: 10px; } }
+
+/* ── headline: "Track your" on its own line, courier + "Shipment" on the next ── */
+body.track-page .hero:not(.landing) h1 > span:first-child { display: block; margin: 0; }
+body.track-page .hero:not(.landing) h1 > span:not(:first-child) { display: inline; margin: 0 0.22em 0 0; }
+body.track-page .hero:not(.landing) h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.02; }
+body.track-page .hero:not(.landing) h1 > span { white-space: normal; max-width: 100%; }
+body.track-page .hero:not(.landing) h1 > span:last-child { display: inline-block; margin-right: 0; }
+@media (max-width: 639px) { body.track-page .hero:not(.landing) h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); } }
+
+/* ── pit wall: no progress bar along the top edge (the numbered steps stay) ── */
+body.track-page .track-cols .tracker-card::after { display: none !important; }

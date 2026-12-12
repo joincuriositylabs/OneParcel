@@ -220,3 +220,14 @@ body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hi
 .ask-primary:hover { background: var(--f1-red-dark); border-color: var(--f1-red-dark); }
 @media (max-width: 639px) { .ask { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: reduce) { .ask { transition: none; transform: none; } }
+
+/* ── 404 page ── */
+.nf { max-width: 1040px; margin: 0 auto; padding: calc(110px + env(safe-area-inset-top, 0px)) 24px 80px; min-height: 62vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.nf-code { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 24vw, 13rem); line-height: 0.85; letter-spacing: -0.02em; color: var(--f1-red); }
+.nf h1 { margin: 0.5rem 0 0.6rem; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -0.01em; }
+.nf .support-lead { max-width: 52ch; margin: 0; }
+.nf-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.6rem; }
+.nf-btn { min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid var(--border2); border-radius: 6px; color: var(--text); font-weight: 600; text-decoration: none; }
+.nf-btn:hover { background: var(--bg3); }
+.nf-primary { background: var(--f1-red); border-color: var(--f1-red); color: #fff; }
+.nf-primary:hover { background: var(--f1-red-dark); border-color: var(--f1-red-dark); }

@@ -43,6 +43,7 @@ STORAGE_ROWS = [
     ('<code>courier_tracker_pinned</code>', 'Numbers you pinned (up to five)', 'Until you unpin them or clear your browser data'),
     ('<code>courier_tracker_labels</code>', 'Names you gave to numbers', 'Until you remove them or clear your browser data'),
     ('<code>op_learn</code>', 'Number &ldquo;shapes&rdquo; (length and first two digits, never the whole number) with the courier you chose, so Auto Detection ranks the likely courier first', 'Until you clear your browser data'),
+    ('<code>op_ask</code>', 'The date after which the feedback and share prompt may appear again (no tracking numbers)', 'Until you clear your browser data'),
     ('<code>pwa_dismissed</code>', 'That you closed an install prompt', 'Until you clear your browser data'),
 ]
 
@@ -90,6 +91,7 @@ PRIVACY = dict(
         ('data', 'What data is involved', f'''
 <h3 id="tracking">Tracking numbers, links and SMS text you type, paste or scan</h3>
 <p>When you type, paste or scan a tracking number, a tracking link or the text of an SMS, code running in <em>your browser</em> reads it to work out which courier it belongs to. This text is not sent to OneParcel or to any server of ours. When you press a Track button, your browser opens the courier&rsquo;s own website and puts the number into that website&rsquo;s address. From then on the courier&rsquo;s website, not OneParcel, receives the number, your IP address and other technical data. Courier websites are run by other companies and have their own privacy policies and cookies.</p>
+<p><strong>Share tracking link.</strong> This button puts the courier and the tracking number into a OneParcel link, after a <code>#</code> sign. Browsers do not send the part after <code>#</code> to any server, so we still do not receive the number when the link is opened. On a phone the link goes to the app you choose; on a computer it is copied to your clipboard. Anyone who gets the link can see the number, so share it only with people you trust. The courier&rsquo;s address also carries a label (<code>utm_source=oneparcel.vercel.app</code>) so the courier can see that the visit came from OneParcel.</p>
 <h3 id="device">Information saved on your device</h3>
 <p>To remember your choices, OneParcel saves small items in your browser&rsquo;s local storage. They stay on your device and are not sent to us. They are listed in full, with their purpose, in our <a href="cookies">Cookie policy</a>.</p>
 <h3 id="camera">Camera (barcode scanner)</h3>
