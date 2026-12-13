@@ -1,10 +1,5 @@
 # Latest (tracking page redesign)
 
-- **Installable app:** added `manifest.webmanifest` (name, colours, three icons including `favicon/op-512.png` and a maskable one) and a link to it on every page. Phones can now "Install app" / "Add to Home screen" with the OP icon, and the install banner code that was already on the site has something to work with.
-- **Share an SMS into OneParcel (Android):** once the app is installed, OneParcel appears in the phone's Share menu. `sw.js` (now a tiny helper, no caching) receives the shared text on the device and opens `/track#share=...`; the tracker runs Auto Detection on it and removes it from the address bar. The text is never sent to a server. The helper is registered only after the app is installed or opened as an app (`js/nav.js`), so ordinary visitors load no service worker. Measured on a throttled phone, registering it for everyone added about 130 ms to first paint on the track page, so it is off by default; to switch it on (it also lets browsers show the in-page install banner), change the line `if (... standalone ...) register();` in `js/nav.js` to `register();`.
-- Privacy and cookie pages now describe the shared-message helper (`tools/make-legal.py`).
-- **Tests you can rerun:** `tests/browser/smoke.py` (52 checks; see `tests/browser/README.md`) plus the existing `tests/detect.test.js`.
-
 - **Easter eggs** (all in `js/nav.js`, no extra files; nothing is saved or sent; English, Hindi and Bengali; skipped animations when "Pause animations" is on or the device asks for reduced motion):
   - Parcel rain: just type `rain`, or triple-click (triple-tap on a phone) the big headline. The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) still works too.
   - Typing "vroom" (outside a box) sends a red racing stripe across the top.

@@ -336,12 +336,3 @@
   // for the curious
   try { console.log('%cOP%c  Peeking at the code? Respect. Your parcel is on its way. 📦', 'background:#e10600;color:#fff;font:800 14px sans-serif;padding:3px 8px;border-radius:4px', 'font:14px sans-serif'); } catch {}
 })();
-
-/* ═══ Installed app: register the small helper that receives text shared into OneParcel ═══
-   Visitors who have not installed the app load no service worker at all, so normal page loads are not touched. */
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  const register = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
-  if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone) register();
-  addEventListener('appinstalled', register);
-})();

@@ -236,8 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const hash = new URLSearchParams(location.hash.slice(1));
   const fromUrl = params.get('courier');   // a shared link names its courier here
   const awb = (hash.get('awb') || params.get('awb') || '').trim().slice(0, 80);
-  const shared = (hash.get('share') || '').trim().slice(0, 2000);   // text shared into the installed app (see sw.js)
-  if (hash.has('awb') || params.has('awb') || hash.has('share')) {   // read once, then taken out of the address bar and history
+  if (hash.has('awb') || params.has('awb')) {   // the number is read once, then taken out of the address bar and history
     params.delete('awb');
     try { history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); } catch {}
   }
@@ -252,8 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEmpty();
     // a number with no courier: let Auto Detection work out which courier it is
     const box = document.getElementById('autoIn');
-    const text = shared || awb;
-    if (text && box && typeof window.autoDetect === 'function') { box.value = text; window.autoDetect(); }
+    if (awb && box && typeof window.autoDetect === 'function') { box.value = awb; window.autoDetect(); }
   }
 });
 
