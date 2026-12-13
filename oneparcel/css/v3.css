@@ -247,3 +247,5 @@ body:has(.consent:not([hidden])) .op-top { opacity: 0 !important; visibility: hi
 .nf-wheel { display: inline-block; }
 .nf-wheel.go { animation: opWheel 0.9s ease-out; }
 .nf-joke { min-height: 1.5em; margin: 0.9rem 0 0; color: var(--text2); font-size: 15px; font-style: italic; }
+.op-disco { animation: opDisco 1.2s linear infinite; }
+@keyframes opDisco { to { filter: hue-rotate(360deg); } }

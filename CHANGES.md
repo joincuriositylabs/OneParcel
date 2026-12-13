@@ -1,10 +1,13 @@
 # Latest (tracking page redesign)
 
 - **Easter eggs** (all in `js/nav.js`, no extra files; nothing is saved or sent; English, Hindi and Bengali; skipped animations when "Pause animations" is on or the device asks for reduced motion):
-  - Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes it rain parcels.
+  - Parcel rain: just type `rain`, or triple-click (triple-tap on a phone) the big headline. The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) still works too.
   - Typing "vroom" (outside a box) sends a red racing stripe across the top.
+  - More typed words (outside a box): `chai` (cups of tea rise), `party` (confetti), `pit` (a pit-stop time), `namaste` (a greeting).
+  - Flip the theme 8 times quickly: disco mode for a few seconds (8 is even, so the theme ends where it started).
+  - Sit idle for 45 seconds on the tracker: a gentle "Still there?" nudge, once per visit.
   - Five quick clicks on the footer logo: "Box, box, box!" and the logo spins.
-  - Silly tracking numbers (1234567890, all zeros, same digit repeated) get a joke, and tracking still goes ahead.
+  - Silly tracking numbers (1234567890, all zeros, same digit repeated) get a joke, and tracking still goes ahead. The joke waits until you are back on the tab (the courier opens in a new tab and takes you away), so you actually see it.
   - 404 page: click the big 404 to spin the 0 and get a new joke each time.
   - The tab title says "Come back! Your parcel misses you" when you switch away (not on the legal or 404 pages).
   - A friendly note in the browser console.

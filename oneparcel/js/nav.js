@@ -183,7 +183,7 @@
 })();
 
 /* ═══ Easter eggs ═══
-   Konami code → parcel rain · type "vroom" · click the footer logo 5 times · silly tracking numbers · funny 404 · tab title when you leave.
+   Parcel rain: type "rain", triple-click the headline, or the Konami code · type "vroom", "chai", "party", "pit" or "namaste" · flip the theme 8 times · idle on the tracker · click the footer logo 5 times · silly tracking numbers · funny 404 · tab title when you leave.
    Nothing here is stored or sent anywhere. Animations are skipped when "Pause animations" is on or the device asks for reduced motion. */
 (function () {
   const lang = () => (document.documentElement.lang || 'en').slice(0, 2);
@@ -197,14 +197,18 @@
     el.textContent = msg; el.classList.add('on');
     clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('on'), 3800);
   }
-  function rain() {
+  function rain(list = ['📦'], n = 26) {
     if (calm()) return;
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
-      s.className = 'op-rain'; s.setAttribute('aria-hidden', 'true'); s.textContent = '📦';
+      s.className = 'op-rain'; s.setAttribute('aria-hidden', 'true'); s.textContent = list[Math.floor(Math.random() * list.length)];
       s.style.cssText = 'left:' + (Math.random() * 96) + 'vw;font-size:' + (22 + Math.random() * 26) + 'px;animation-duration:' + (2.2 + Math.random() * 2) + 's;animation-delay:' + (Math.random() * 1.2) + 's;--r:' + ((Math.random() < .5 ? -1 : 1) * (180 + Math.random() * 360)) + 'deg';
       document.body.appendChild(s); setTimeout(() => s.remove(), 5600);
     }
+  }
+  function parcelRain() {
+    rain();
+    toast(say("It's raining parcels! 📦 None of these are yours, sorry.", 'पार्सल की बारिश! 📦 पर इनमें से कोई आपका नहीं है।', 'পার্সেল বৃষ্টি! 📦 তবে এগুলোর একটাও আপনার না।'));
   }
   function stripe() {
     if (calm()) return;
@@ -217,12 +221,54 @@
   document.addEventListener('keydown', e => {
     if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     seq.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); seq = seq.slice(-KONAMI.length);
-    if (seq.join() === KONAMI.join()) { seq = []; rain(); toast(say("It's raining parcels! 📦 None of these are yours, sorry.", 'पार्सल की बारिश! 📦 पर इनमें से कोई आपका नहीं है।', 'পার্সেল বৃষ্টি! 📦 তবে এগুলোর একটাও আপনার না।')); }
+    if (seq.join() === KONAMI.join()) { seq = []; parcelRain(); }
     if (e.key.length === 1) {
-      word = (word + e.key.toLowerCase()).slice(-5);
-      if (word === 'vroom') { word = ''; stripe(); toast(say('Vroom vroom! 🏎️ Your parcel wishes it was this fast.', 'वरूम वरूम! 🏎️ आपका पार्सल भी इतना तेज़ होना चाहता है।', 'ভুম ভুম! 🏎️ আপনার পার্সেলও এত জোরে ছুটতে চায়।')); }
+      word = (word + e.key.toLowerCase()).slice(-8);
+      if (word.endsWith('rain')) { word = ''; parcelRain(); }
+      else if (word.endsWith('chai')) { word = ''; rain(['☕'], 14); toast(say('Chai break! ☕ Couriers keep moving, you relax.', 'चाय का समय! ☕ कूरियर चलते रहेंगे, आप आराम कीजिए।', 'চায়ের বিরতি! ☕ কুরিয়ার চলছে, আপনি জিরিয়ে নিন।')); }
+      else if (word.endsWith('party')) { word = ''; rain(['🎉', '🎊', '✨'], 30); toast(say('Party time! 🎉 Parcel or no parcel.', 'पार्टी टाइम! 🎉 पार्सल आए या न आए।', 'পার্টি টাইম! 🎉 পার্সেল আসুক বা না আসুক।')); }
+      else if (word.endsWith('namaste')) { word = ''; toast(say('Namaste 🙏 Welcome to OneParcel!', 'नमस्ते 🙏 OneParcel में आपका स्वागत है!', 'নমস্কার 🙏 OneParcel-এ স্বাগতম!')); }
+      else if (word.endsWith('pit')) { word = ''; const t = (1.9 + Math.random() * 1.5).toFixed(1); toast(say('Pit stop done in ' + t + ' seconds 🔧 Four tyres, zero drama.', 'पिट स्टॉप ' + t + ' सेकंड में पूरा 🔧 चार टायर, ज़ीरो ड्रामा।', 'পিট স্টপ শেষ ' + t + ' সেকেন্ডে 🔧 চারটা টায়ার, কোনো ঝামেলা নেই।')); }
+      else if (word.endsWith('vroom')) { word = ''; stripe(); toast(say('Vroom vroom! 🏎️ Your parcel wishes it was this fast.', 'वरूम वरूम! 🏎️ आपका पार्सल भी इतना तेज़ होना चाहता है।', 'ভুম ভুম! 🏎️ আপনার পার্সেলও এত জোরে ছুটতে চায়।')); }
     }
   });
+
+  // triple-click (or triple-tap) the big headline: parcel rain, works on phones too
+  let hits = [];
+  document.addEventListener('click', e => {
+    if (!(e.target.closest && e.target.closest('main h1, .hero h1'))) return;
+    const now = Date.now(); hits = hits.filter(t => now - t < 1200); hits.push(now);
+    if (hits.length >= 3) { hits = []; parcelRain(); }
+  });
+
+  // flip the theme 8 times in a row: disco (8 is even, so the theme ends up where it started)
+  let flips = [];
+  document.addEventListener('click', e => {
+    if (!(e.target.closest && e.target.closest('#themeToggle'))) return;
+    const now = Date.now(); flips = flips.filter(t => now - t < 4000); flips.push(now);
+    if (flips.length >= 8) {
+      flips = [];
+      const root = document.documentElement;
+      if (!calm()) { root.classList.add('op-disco'); setTimeout(() => root.classList.remove('op-disco'), 4500); }
+      toast(say('Stop flipping the lights! 🪩 Fine, disco mode.', 'बत्ती जलाना-बुझाना बंद करो! 🪩 ठीक है, डिस्को मोड।', 'বাতি জ্বালানো-নেভানো থামান! 🪩 ঠিক আছে, ডিস্কো মোড।'));
+    }
+  });
+
+  // quiet for 45 seconds on the tracker: a nudge, once per visit
+  if (document.getElementById('awb')) {
+    let idle, nudged = false;
+    const wait = () => {
+      clearTimeout(idle);
+      if (nudged) return;
+      idle = setTimeout(() => {
+        if (document.hidden) return;
+        nudged = true;
+        toast(say('Still there? Your parcel will not track itself 😄', 'अभी यहीं हैं? पार्सल अपने आप ट्रैक नहीं होगा 😄', 'এখনও আছেন? পার্সেল নিজে নিজে ট্র্যাক হবে না 😄'));
+      }, window.__opIdleMs || 45000);
+    };
+    ['pointerdown', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach(ev => addEventListener(ev, wait, { passive: true }));
+    wait();
+  }
 
   // footer logo: five quick clicks
   let clicks = [];
@@ -237,17 +283,28 @@
     }
   });
 
-  // silly tracking numbers: a joke, then tracking carries on as normal
+  // silly tracking numbers: a joke, then tracking carries on as normal.
+  // The courier opens in a new tab and takes you away, so if that happens the joke waits and shows when you come back.
+  function toastWhenVisible(msg) {
+    setTimeout(() => {
+      if (!document.hidden) return toast(msg);
+      const back = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', back); setTimeout(() => toast(msg), 400); } };
+      document.addEventListener('visibilitychange', back);
+    }, 300);
+  }
   const open0 = window.open;
   window.open = function () {
+    let msg = '';
     try {
       const box = document.getElementById('awb'), n = box ? box.value.replace(/\D/g, '') : '';
       if (n.length >= 5) {
-        if (/^(\d)\1+$/.test(n)) toast(n[0] === '0' ? say('All zeros? Even our detective needs something to work with 🕵️', 'सिर्फ़ ज़ीरो? हमारे जासूस को भी कुछ तो चाहिए 🕵️', 'শুধু শূন্য? আমাদের গোয়েন্দারও তো কিছু লাগে 🕵️') : say('Same digit all the way down? Bold. We will still try 😄', 'हर अंक एक जैसा? हिम्मत की बात है, फिर भी कोशिश करते हैं 😄', 'সব অঙ্ক একই? সাহস আছে! তবু চেষ্টা করছি 😄'));
-        else if ('12345678901234567890'.includes(n) || '09876543210'.includes(n)) toast(say('That looks like a luggage lock code 🔒 We will try it anyway.', 'यह तो किसी सूटकेस के ताले का कोड लगता है 🔒 फिर भी कोशिश करते हैं।', 'এটা তো সুটকেসের তালার কোড মনে হচ্ছে 🔒 তবু চেষ্টা করছি।'));
+        if (/^(\d)\1+$/.test(n)) msg = n[0] === '0' ? say('All zeros? Even our detective needs something to work with 🕵️', 'सिर्फ़ ज़ीरो? हमारे जासूस को भी कुछ तो चाहिए 🕵️', 'শুধু শূন্য? আমাদের গোয়েন্দারও তো কিছু লাগে 🕵️') : say('Same digit all the way down? Bold. We will still try 😄', 'हर अंक एक जैसा? हिम्मत की बात है, फिर भी कोशिश करते हैं 😄', 'সব অঙ্ক একই? সাহস আছে! তবু চেষ্টা করছি 😄');
+        else if ('12345678901234567890'.includes(n) || '09876543210'.includes(n)) msg = say('That looks like a luggage lock code 🔒 We will try it anyway.', 'यह तो किसी सूटकेस के ताले का कोड लगता है 🔒 फिर भी कोशिश करते हैं।', 'এটা তো সুটকেসের তালার কোড মনে হচ্ছে 🔒 তবু চেষ্টা করছি।');
       }
     } catch {}
-    return open0.apply(this, arguments);
+    const w = open0.apply(this, arguments);
+    if (msg) toastWhenVisible(msg);
+    return w;
   };
 
   // 404 page: click the big number
